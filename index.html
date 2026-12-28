@@ -1,93 +1,194 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090817">
-<title>إلى مريم، يا قلبي ❤️</title>
+<title>مريم | حكايتنا بين النجوم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
-:root{--pink:#ff9fc8;--rose:#ff5e9d;--gold:#f6d99b;--ink:#090817}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#fff;font-family:Cairo, sans-serif;overflow-x:hidden}
-#sky{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 110%,#4c1e55 0,transparent 48%),radial-gradient(ellipse at 15% 15%,#1d2350 0,transparent 40%),linear-gradient(160deg,#080817,#15112d 55%,#090817)}
-#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
-.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite alternate;opacity:.6}
-@keyframes twinkle{to{opacity:.12;transform:scale(.55)}}
-header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:15px 6%;background:linear-gradient(#090817cc,transparent);backdrop-filter:blur(7px)}
-.brand{font-family:Amiri,serif;color:var(--gold);font-size:22px}.music{border:1px solid #ffffff35;background:#ffffff10;color:#fff;border-radius:30px;padding:9px 15px;cursor:pointer}
-section{min-height:100vh;padding:100px 7% 70px;display:flex;align-items:center;justify-content:center;position:relative}
-.hero{text-align:center;flex-direction:column}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
-h1{font:700 clamp(48px,10vw,100px) Amiri,serif;margin:12px 0;color:#ffe0ed;text-shadow:0 0 35px #ff6ba977}
-.hero p{max-width:650px;line-height:2.2;color:#e8ddea;font-size:17px}
-.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(110deg,#ff8fbd,#e84c91);color:#2b1024;border:0;border-radius:40px;padding:14px 27px;font:700 15px Cairo;cursor:pointer;box-shadow:0 8px 35px #ef5b9b45;transition:.25s}
-.btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px #ef5b9b70}
-.scroll{position:absolute;bottom:25px;color:#c8b6d5;font-size:12px;opacity:.7}
-.heart{font-size:36px;display:inline-block;animation:pulse 1.8s infinite;filter:drop-shadow(0 0 16px #ff579d)}
-@keyframes pulse{50%{transform:scale(1.18)}}
-.wrap{width:min(900px,100%);text-align:center}.section-title{font:700 clamp(32px,6vw,55px) Amiri,serif;color:#ffe1ed;margin:0 0 15px}.sub{color:#cdbdd2;line-height:2;margin:0 auto 32px;max-width:650px}
-.glass{background:linear-gradient(135deg,#ffffff12,#ffffff05);border:1px solid #ffffff20;border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:0 25px 80px #0005;backdrop-filter:blur(12px)}
-.letter{font:400 clamp(21px,3.5vw,30px)/2 Amiri,serif;color:#fff0f6;white-space:pre-line}
-.signature{color:var(--gold);font:700 24px Amiri;margin-top:20px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:28px}
-.tile{padding:25px 20px;border-radius:22px;background:#ffffff0d;border:1px solid #ffffff1a;transition:.3s;cursor:pointer}
-.tile:hover{transform:translateY(-6px);background:#ffffff16;border-color:#ff9fc866}
-.tile .emoji{font-size:32px}.tile h3{color:#ffd8e8;font:700 22px Amiri;margin:10px 0}.tile p{color:#d6c9dc;line-height:1.9;font-size:14px;margin:0}
-.envelopes .tile{min-height:180px}.hidden-note{display:none;color:#ffe9f2!important;margin-top:12px!important}
-.photo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
-.photo{height:240px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(145deg,#4a315d,#e28caf 55%,#f7d7ad);display:flex;align-items:center;justify-content:center;font-size:62px;box-shadow:inset 0 0 50px #1b0d2b88}
-.photo:nth-child(2){background:linear-gradient(145deg,#142c54,#8c76b8 55%,#f2b8d0)}.photo:nth-child(3){background:linear-gradient(145deg,#48203f,#dc8c9c 55%,#f6d99b)}
-.photo span{filter:drop-shadow(0 5px 15px #260d2a)}
-.final{font:400 clamp(25px,4vw,38px)/2 Amiri,serif;color:#fff0f6}.small{font-size:12px;color:#bbaec6;margin-top:24px}
-.modal{position:fixed;inset:0;background:#05040ddd;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal .glass{max-width:560px;text-align:center}.close{float:left;background:none;border:0;color:white;font-size:24px;cursor:pointer}
-.float-heart{position:fixed;bottom:-40px;pointer-events:none;z-index:2;animation:floatUp 7s linear forwards;opacity:.7}
-@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
-footer{text-align:center;padding:30px;color:#a99bb4;font-size:12px}
-@media(max-width:600px){section{padding:95px 6% 65px}.photo-strip{grid-template-columns:1fr}.photo{height:190px}.hero p{font-size:15px}}
-</style></head>
+:root{--bg:#090817;--pink:#ff9ec9;--rose:#f45c9b;--gold:#f5dda2;--lav:#cbb4ff;--text:#fff5fb;--muted:#cbbdd5;--glass:#ffffff0d;--line:#ffffff24}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;background:var(--bg);color:var(--text);font-family:Cairo,sans-serif;overflow-x:hidden}button,input,textarea{font:inherit}
+#space{position:fixed;inset:0;z-index:-5;background:radial-gradient(ellipse at 50% 110%,#5a2456 0,transparent 50%),radial-gradient(ellipse at 8% 15%,#20285a 0,transparent 38%),radial-gradient(ellipse at 92% 40%,#39204d 0,transparent 38%),linear-gradient(150deg,#070713,#15112e 58%,#090817)}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:-4;pointer-events:none}.aurora{position:fixed;inset:-35%;z-index:-3;pointer-events:none;filter:blur(75px);opacity:.2;background:conic-gradient(from 100deg,transparent,#8b4e9e,#ed6da9,transparent,#344b9b,transparent);animation:aurora 30s linear infinite}
+@keyframes aurora{to{transform:rotate(360deg)}}.progress{position:fixed;z-index:25;top:0;right:0;height:3px;width:0;background:linear-gradient(90deg,var(--gold),var(--pink),var(--lav))}
+header{position:fixed;z-index:20;top:0;left:0;right:0;padding:13px clamp(14px,5vw,70px);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(#090817e8,transparent);backdrop-filter:blur(10px)}
+.brand{font:700 24px Amiri;color:var(--gold)}nav{display:flex;gap:17px;font-size:12px;color:#e3d5e8}nav a{color:inherit;text-decoration:none}nav a:hover{color:var(--gold)}.tools{display:flex;gap:8px}.smallbtn{border:1px solid var(--line);border-radius:30px;padding:8px 13px;color:white;background:#ffffff10;cursor:pointer;font-size:12px}
+section{min-height:88vh;padding:110px clamp(18px,7vw,95px) 75px;display:flex;align-items:center;justify-content:center;position:relative}.hero{min-height:100vh;text-align:center;overflow:hidden;flex-direction:column}
+.orbit{position:absolute;width:min(360px,78vw);aspect-ratio:1;border:1px solid #ffb5d522;border-radius:50%;top:48%;left:50%;transform:translate(-50%,-50%);box-shadow:0 0 80px #b64b9b18,inset 0 0 60px #a44d9b12;animation:spin 28s linear infinite}.orbit:before,.orbit:after{content:"";position:absolute;inset:12%;border:1px solid #c6a4ff25;border-radius:50%;transform:rotate(55deg) scaleX(.48)}.orbit:after{inset:-10%;transform:rotate(-35deg) scaleX(.42);border-color:#f7dca322}@keyframes spin{to{rotate:360deg}}
+.hero-inner{position:relative;z-index:2;max-width:800px}.eyebrow{color:var(--gold);font-size:10px;letter-spacing:3px;font-weight:700}.hero h1{font:700 clamp(68px,13vw,135px)/1.1 Amiri;margin:10px 0;color:#ffe3ef;text-shadow:0 0 28px #ff85bb88,0 0 80px #c37dff44}.hero p{font:400 clamp(20px,3vw,29px)/2 Amiri;color:#f5ddeb;max-width:730px;margin:14px auto 26px;white-space:pre-line}
+.btn{border:0;border-radius:35px;padding:13px 23px;cursor:pointer;font-weight:800;font-size:13px;transition:.25s}.primary{color:#321226;background:linear-gradient(110deg,#ffd4e5,#ff82b8 55%,#e98acb);box-shadow:0 8px 35px #ee64a844}.ghost{color:white;background:#ffffff0c;border:1px solid #ffffff35}.btn:hover{transform:translateY(-4px);box-shadow:0 12px 35px #ef5b9b55}.hero-actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}.scrollhint{position:absolute;bottom:24px;color:#bbaac8;font-size:11px;animation:bob 3s infinite}@keyframes bob{50%{transform:translateY(-8px)}}
+.wrap{width:min(980px,100%);text-align:center}.head{margin-bottom:30px}.head h2{font:700 clamp(36px,6vw,58px) Amiri;color:#ffe1ed;margin:8px 0}.sub{max-width:680px;margin:0 auto;color:var(--muted);line-height:2;font-size:14px}
+.glass{position:relative;overflow:hidden;background:linear-gradient(135deg,#ffffff14,#ffffff06);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,5vw,48px);box-shadow:0 25px 90px #0005;backdrop-filter:blur(15px)}.glass:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff08 50%,transparent 70%);transform:translateX(100%);animation:shine 9s infinite;pointer-events:none}@keyframes shine{55%,100%{transform:translateX(-100%)}}
+.letter{font:400 clamp(21px,3.2vw,29px)/2.05 Amiri;color:#fff0f6;white-space:pre-line;min-height:130px}.signature{font:700 24px Amiri;color:var(--gold);margin-top:16px}
+.dots{display:flex;justify-content:center;gap:7px;margin:22px 0 15px}.dot{width:7px;height:7px;border-radius:50%;background:#ffffff40}.dot.active{background:var(--pink);box-shadow:0 0 10px var(--pink)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.card{padding:23px 16px;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ffffff06);border:1px solid #ffffff1c;transition:.3s;cursor:pointer}.card:hover{transform:translateY(-7px);border-color:#ffb4d477;box-shadow:0 15px 35px #0004}.emoji{font-size:34px}.card h3{font:700 22px Amiri;color:#ffdaea;margin:9px 0 5px}.card p{font-size:12px;color:#d7c9df;line-height:1.9;margin:0}
+.counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:25px}.unit{border:1px solid #ffffff1b;background:#ffffff0b;border-radius:19px;padding:18px 8px}.num{font:700 clamp(30px,6vw,48px) Cairo;color:#ffe0ed;text-shadow:0 0 18px #ff7fb855;direction:ltr}.unit label{font-size:11px;color:#cdbdd5}
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:28px}.photo{height:260px;border-radius:22px;overflow:hidden;border:1px solid #ffffff2a;position:relative;background:radial-gradient(circle at 50% 35%,#f8c6df,#8e5b9e 38%,#171633 80%);display:grid;place-items:center}.photo:nth-child(2){background:radial-gradient(circle at 50% 35%,#ffe6b5,#7c77a9 38%,#10172f 80%)}.photo:nth-child(3){background:radial-gradient(circle at 50% 35%,#ffb5cb,#a44d7d 38%,#17112c 80%)}.photo img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.photo .placeholder{font-size:65px;filter:drop-shadow(0 0 20px #fff9)}.photo .caption{position:absolute;bottom:12px;right:12px;left:12px;text-shadow:0 2px 10px #000;font:700 20px Amiri}
+.envelopes{grid-template-columns:repeat(4,1fr)}.note-preview{display:none;margin-top:20px;text-align:right}.note-preview.show{display:block;animation:fade .4s}.note-preview h3{font:700 26px Amiri;color:var(--gold)}.note-preview p{font:21px/2 Amiri;white-space:pre-line}@keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.wish{max-width:650px;margin:25px auto 0}.wish input{width:100%;border:1px solid #ffffff2b;background:#ffffff0c;border-radius:15px;padding:15px;color:white;text-align:center;outline:none}.wish-result{font:22px Amiri;color:var(--gold);min-height:38px;margin-top:12px}
+.final-heart{font-size:55px;animation:pulse 1.8s infinite;filter:drop-shadow(0 0 22px #ff66a9)}@keyframes pulse{50%{transform:scale(1.16)}}.final-text{font:clamp(26px,4vw,40px)/1.9 Amiri;color:#fff0f6;white-space:pre-line}
+footer{text-align:center;color:#aa9bb7;padding:35px;font-size:11px}.float{position:fixed;bottom:-40px;z-index:10;pointer-events:none;animation:rise linear forwards}@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
+.modal{display:none;position:fixed;inset:0;z-index:50;background:#03030bdd;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{width:min(650px,100%);max-height:90vh;overflow:auto}.close{float:left;background:none;border:0;color:white;font-size:25px;cursor:pointer}
+#admin{display:none;position:fixed;inset:0;z-index:60;background:#080713f5;backdrop-filter:blur(14px);overflow:auto;padding:20px}.adminbox{max-width:900px;margin:25px auto;background:#17132a;border:1px solid #ffffff26;border-radius:24px;padding:22px}.adminhead{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:#17132a;padding:5px 0 15px;z-index:2}.adminhead h2{font:700 27px Amiri;color:#ffe0ed;margin:0}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px;text-align:right}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#dfcde5}.field input,.field textarea{width:100%;background:#ffffff0d;border:1px solid #ffffff25;color:white;border-radius:12px;padding:11px;outline:none}.field textarea{min-height:75px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--pink)}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.hint{font-size:11px;color:#b9a9c5;line-height:1.8}.filelist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fileitem{border:1px solid #ffffff20;border-radius:12px;padding:9px}.fileitem img{width:100%;height:90px;object-fit:cover;border-radius:8px}.fileitem button{margin-top:6px}.toast{position:fixed;z-index:80;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#251b3b;border:1px solid #ffffff2b;padding:11px 17px;border-radius:30px;font-size:12px;transition:.3s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:800px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.envelopes{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){section{min-height:auto;padding:100px 17px 70px}.hero{min-height:100svh}.counter{gap:6px}.unit{padding:13px 4px}.gallery{grid-template-columns:1fr 1fr}.photo{height:190px}.photo:first-child{grid-column:span 2;height:210px}.admin-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.filelist{grid-template-columns:repeat(2,1fr)}header{padding:11px 13px}.brand{font-size:20px}.smallbtn{padding:7px 10px}}
+</style>
+</head>
 <body>
-<div id="sky"></div><div id="stars"></div>
-<header><div class="brand">حكاية قلبين ✦</div><button class="music" id="musicBtn">♫ شغّلي موسيقى هادية</button></header>
-<section class="hero" id="home">
-<div class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</div><div class="heart">♡</div>
-<h1>مريم</h1><p>يا قلبي… عملتلك عالم صغير وسط النجوم، فيه كلام يمكن ميتقالش كل يوم، بس حقيقي موجود جوايا طول الوقت.</p>
-<button class="btn" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">افتحي حكايتنا <span>♥</span></button>
-<div class="scroll">انزلي براحتك… لسه في مفاجآت ↓</div>
-</section>
-<section id="letter"><div class="wrap"><div class="eyebrow">FROM MY HEART TO YOURS</div><h2 class="section-title">رسالة ليكي يا قلبي</h2><div class="glass"><div class="letter">يا مريم…
-
-يمكن مش بعرف أرتّب الكلام كل مرة، بس في حاجة واحدة متأكد منها: إنك غالية عندي بطريقة أكبر من أي وصف.
-
-بحب ضحكتك، وتفاصيلك الصغيرة، والطريقة اللي وجودك بيخلّي بيها اليوم ألطف. 
-مش لازم يكون في مناسبة عشان أقولك إنك مميزة… أنا بس حبيت أفكّرك إنك تستاهلي كلام حلو، واهتمام، وفرحة من القلب.
-
-أتمنى أفضل سبب صغير في ابتسامتك، وأكون دايمًا جنبك بالحب والصدق والحنية.</div><div class="signature">من قلبي ليكي، بكل الحب ❤️</div></div></div></section>
-<section id="reasons"><div class="wrap"><div class="eyebrow">LITTLE THINGS, BIG FEELINGS</div><h2 class="section-title">حاجات بحبها فيكي</h2><p class="sub">مش محتاج سبب واحد… دي شوية تفاصيل من حاجات كتير بتخلّيكي مميزة.</p><div class="grid">
-<div class="tile"><div class="emoji">✨</div><h3>روحك الحلوة</h3><p>الطاقة الجميلة اللي بتسيبيها في أي مكان.</p></div>
-<div class="tile"><div class="emoji">🌷</div><h3>طيبة قلبك</h3><p>الحنية اللي فيكي والاهتمام بالتفاصيل.</p></div>
-<div class="tile"><div class="emoji">🌙</div><h3>وجودك</h3><p>مجرد إنك موجودة بيخلّي حاجات كتير أهدى.</p></div>
-<div class="tile"><div class="emoji">💗</div><h3>ضحكتك</h3><p>تفصيلة صغيرة، بس قادرة تغيّر يوم كامل.</p></div>
-</div></div></section>
-<section id="memories"><div class="wrap"><div class="eyebrow">A DREAMY LITTLE GALLERY</div><h2 class="section-title">عالم شبهك</h2><p class="sub">حتى من غير صور، حبيت أسيبلك شوية مشاهد كأنها من حكاية خيالية.</p><div class="photo-strip"><div class="photo"><span>🌌</span></div><div class="photo"><span>🌙</span></div><div class="photo"><span>🌹</span></div></div></div></section>
-<section id="letters"><div class="wrap"><div class="eyebrow">OPEN WHEN YOU NEED IT</div><h2 class="section-title">ظروف صغيرة… جواها كلام كبير</h2><p class="sub">اختاري ظرف وافتحيه، يمكن تلاقي جواه الكلمة اللي محتاجاها في اللحظة دي.</p><div class="grid envelopes">
-<div class="tile" onclick="openNote(0)"><div class="emoji">💌</div><h3>لما تكوني زعلانة</h3><p>افتحي رسالتك</p></div>
-<div class="tile" onclick="openNote(1)"><div class="emoji">💕</div><h3>لما تشتاقيلي</h3><p>افتحي رسالتك</p></div>
-<div class="tile" onclick="openNote(2)"><div class="emoji">🌸</div><h3>لما تنسي إنك جميلة</h3><p>افتحي رسالتك</p></div>
-<div class="tile" onclick="openNote(3)"><div class="emoji">⭐</div><h3>لما تحتاجي تبتسمي</h3><p>افتحي رسالتك</p></div>
-</div></div></section>
-<section id="forever"><div class="wrap"><div class="heart">♥</div><div class="eyebrow">ONE LAST THING</div><h2 class="section-title">وعد صغير</h2><div class="glass"><div class="final">يا مريم، أتمنى دايمًا تفضلي شايفة نفسك بعيني… جميلة، غالية، وتستاهلي كل حاجة حلوة في الدنيا.</div><div class="signature">إنتِ حكاية حلوة يا قلبي ✨</div><p class="small">اتعمل العالم ده مخصوص عشانك، مريم.</p></div><button class="btn" style="margin-top:25px" onclick="sprinkle()">ابعتي للسماء أمنية ✨</button></div></section>
-<footer>صُنع بحب خصيصًا لمريم ♡</footer>
-<div class="modal" id="modal" onclick="if(event.target===this)closeNote()"><div class="glass"><button class="close" onclick="closeNote()">×</button><div class="heart">♡</div><h2 class="section-title" id="noteTitle"></h2><p class="letter" id="noteText"></p><button class="btn" onclick="closeNote()">وصلت لقلبي ❤️</button></div></div>
+<div id="space"></div><div class="aurora"></div><canvas id="stars"></canvas><div class="progress" id="progress"></div>
+<header><div class="brand" id="brand">حكاية مريم ✦</div><nav><a href="#letter">رسالتنا</a><a href="#counter">عدادنا</a><a href="#gallery">صورنا</a><a href="#reasons">تفاصيلك</a><a href="#letters">خطابات</a></nav><div class="tools"><button class="smallbtn" id="musicBtn">♫ الموسيقى</button><button class="smallbtn" onclick="openAdmin()">⚙️</button></div></header>
+<section class="hero" id="home"><div class="orbit"></div><div class="hero-inner"><div class="eyebrow">A UNIVERSE MADE FOR YOU</div><div style="font-size:32px;margin:10px">✧ 🌙 ✧</div><h1 id="heroName">مريم</h1><p id="heroText">يا قلبي… عملتلك عالم صغير وسط النجوم، فيه كلام يمكن ميتقالش كل يوم بس حقيقي موجود جوايا طول اليوم</p><div class="hero-actions"><button class="btn primary" onclick="go('letter')">ابدئي الحكاية ♡</button><button class="btn ghost" onclick="heartRain()">مطر قلوب ✨</button></div></div><div class="scrollhint">كل نجمة هنا شايلة كلمة حلوة ليكي ↓</div></section>
+<section id="letter"><div class="wrap"><div class="head"><div class="eyebrow">FROM MY HEART</div><h2 id="letterHeading">رسالة ليكي يا قلبي</h2><p class="sub" id="letterIntro">كل صفحة فيها كلمة من قلبي… اضغطي التالي عشان تكملي.</p></div><div class="glass"><div class="letter" id="letterBody"></div><div class="dots" id="letterDots"></div><div class="signature" id="letterSign">من قلبي ليكي، بكل الحب ❤️</div><div style="margin-top:20px;display:flex;justify-content:center;gap:10px"><button class="btn ghost" id="prevLetter" onclick="prevPage()">السابق</button><button class="btn primary" id="nextLetter" onclick="nextPage()">التالي ♥</button></div></div></div></section>
+<section id="counter"><div class="wrap"><div class="head"><div class="eyebrow">EVERY SECOND IS A STORY</div><h2 id="counterHeading">3 سنين من الحكاية ❤️</h2><p class="sub" id="counterIntro">وكل يوم فيهم ليه مكانه في قلبي.</p></div><div class="glass"><div class="counter"><div class="unit"><div class="num" id="days">000</div><label>يوم</label></div><div class="unit"><div class="num" id="hours">00</div><label>ساعة</label></div><div class="unit"><div class="num" id="minutes">00</div><label>دقيقة</label></div><div class="unit"><div class="num" id="seconds">00</div><label>ثانية</label></div></div><p class="sub" style="margin-top:22px" id="counterFoot">وكل ثانية جاية… أتمنى تكون أحلى من اللي قبلها ✨</p></div></div></section>
+<section id="gallery"><div class="wrap"><div class="head"><div class="eyebrow">OUR LITTLE GALLERY</div><h2 id="galleryHeading">لحظات تستاهل تتعلّق</h2><p class="sub" id="galleryIntro">ضيف صوركم من لوحة التحكم، وخلي كل صورة تحكي ذكرى.</p></div><div class="gallery" id="galleryGrid"><div class="photo"><span class="placeholder">🌌</span><span class="caption">حكايتنا</span></div><div class="photo"><span class="placeholder">🌙</span><span class="caption">ليالينا</span></div><div class="photo"><span class="placeholder">🌹</span><span class="caption">أجمل تفاصيلنا</span></div></div></div></section>
+<section id="reasons"><div class="wrap"><div class="head"><div class="eyebrow">THE LITTLE THINGS</div><h2 id="reasonsHeading">تفاصيلك اللي بتنور</h2><p class="sub" id="reasonsIntro">حاجات صغيرة، بس عندي بالدنيا كلها.</p></div><div class="grid" id="reasonGrid"></div></div></section>
+<section id="letters"><div class="wrap"><div class="head"><div class="eyebrow">OPEN WHEN YOU NEED IT</div><h2 id="secretHeading">ظروف صغيرة… جواها كلام كبير</h2><p class="sub" id="secretIntro">اختاري الظرف اللي شبه إحساسك وافتحيه 💌</p></div><div class="grid envelopes" id="envelopeGrid"></div><div class="glass note-preview" id="notePreview"><h3 id="noteTitle"></h3><p id="noteText"></p></div></div></section>
+<section id="wish"><div class="wrap"><div class="head"><div class="eyebrow">MAKE A WISH</div><h2 id="wishHeading">أمنية بين النجوم</h2><p class="sub" id="wishIntro">اكتبي أمنية نفسك فيها وخليها تطير للسما ✨</p></div><div class="glass wish"><input id="wishInput" maxlength="120" placeholder="أمنيتك إيه يا مريم؟"><button class="btn primary" style="margin-top:15px" onclick="sendWish()">ابعتيها للنجوم ✨</button><div class="wish-result" id="wishResult"></div></div></div></section>
+<section id="final"><div class="wrap"><div class="final-heart">♥</div><div class="eyebrow">ONE LAST THING</div><h2 id="finalHeading">وعد صغير</h2><div class="glass"><div class="final-text" id="finalText">يا مريم، أتمنى دايمًا تفضلي شايفة نفسك بعيني… جميلة، غالية، وتستاهلي كل حاجة حلوة في الدنيا.</div><div class="signature" id="finalSign">إنتِ حكاية حلوة يا قلبي ✨</div></div><button class="btn primary" style="margin-top:24px" onclick="heartRain()">اضغطي هنا عشان الدنيا تمطر قلوب ❤️</button><div style="margin-top:18px"><button class="smallbtn" onclick="secretSurprise()">♡ اضغطي على قلبي لوحدك ♡</button></div></div></section>
+<footer id="footer">صُنع بحب مخصوص لمريم ♡</footer>
+<div class="modal" id="surpriseModal" onclick="if(event.target===this)closeSurprise()"><div class="glass modalbox"><button class="close" onclick="closeSurprise()">×</button><div class="final-heart">💗</div><h2 id="surpriseTitle">سر صغير ليكي</h2><p class="letter" id="surpriseText">لو وصلتي لحد هنا، فعايزك تعرفي إنك غالية عندي أكتر من أي كلام… ودي هدية صغيرة من قلبي لقلبك.</p></div></div>
+<div id="admin"><div class="adminbox"><div class="adminhead"><h2>لوحة التحكم الخاصة بالموقع ⚙️</h2><button class="smallbtn" onclick="closeAdmin()">إغلاق ✕</button></div><p class="hint" id="cloudStatus">الموقع متصل بمزامنة Firebase عند تفعيل قاعدة البيانات والتخزين.</p><div class="admin-grid" id="textFields"></div><hr style="border-color:#ffffff20;margin:22px 0"><h3 style="font:700 22px Amiri;color:#ffdaea">عداد علاقتكم</h3><div class="admin-grid"><div class="field"><label>تاريخ بداية العلاقة</label><input type="date" id="startDate"></div><div class="field"><label>عنوان العداد</label><input id="counterTitleEdit"></div></div><p class="hint">تم ضبط البداية افتراضيًا على تاريخ قبل 3 سنوات من اليوم. غيّره للتاريخ الحقيقي عشان العداد يبقى دقيق.</p><hr style="border-color:#ffffff20;margin:22px 0"><h3 style="font:700 22px Amiri;color:#ffdaea">صور الذكريات 📸</h3><div class="field"><label>اختاري صور من جهازك (يمكن اختيار أكثر من صورة)</label><input type="file" id="photoUpload" accept="image/*" multiple></div><p class="hint">الصور تُرفع إلى Firebase Storage وتظهر لكل زوار الموقع بعد الحفظ.</p><div class="filelist" id="photoList"></div><div class="admin-actions"><button class="btn primary" onclick="saveAll()">حفظ كل التعديلات</button><button class="btn ghost" onclick="resetAll()">استعادة النصوص الافتراضية</button></div></div></div>
+<div class="toast" id="toast"></div>
 <script>
-const stars=document.getElementById('stars');for(let i=0;i<125;i++){let s=document.createElement('i');s.className='star';let z=Math.random()*2.8+1;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;--d:${1.5+Math.random()*4}s`;stars.appendChild(s)}
-const notes=[
-['لما تكوني زعلانة','خدي نفس يا قلبي… ومهما كان اليوم تقيل، افتكري إنك مش مطالبة تكوني قوية طول الوقت. من حقك ترتاحي وتزعلي وتاخدي وقتك. أتمنى أكون دايمًا مساحة أمان وراحة ليكي.'],
-['لما تشتاقيلي','بصي للسما… يمكن إحنا بعيد عن بعض في اللحظة دي، بس في نفس السما نجوم كتير بتفكّرني إن المسافات مش بتغيّر مكانة حد في القلب. وأنا ببعتلك حضن كبير من هنا.'],
-['لما تنسي إنك جميلة','إنتِ مش جميلة بس في شكلك؛ إنتِ جميلة في روحك، في طريقتك، في قلبك، وفي التفاصيل اللي يمكن إنتِ مش واخدة بالك منها. متقلليش أبدًا من نفسك يا مريم.'],
-['لما تحتاجي تبتسمي','مهمتك دلوقتي بسيطة: ابتسمي ولو ابتسامة صغيرة 😊 لأن في حد بيتمنى يشوفك مبسوطة، وبيحب يشوف النور اللي في عينيكي.']
+const DEFAULT={
+heroName:'مريم',heroText:'يا قلبي… عملتلك عالم صغير وسط النجوم، فيه كلام يمكن ميتقالش كل يوم بس حقيقي موجود جوايا طول اليوم',
+letterHeading:'رسالة ليكي يا قلبي',letterIntro:'كل صفحة فيها كلمة من قلبي… اضغطي التالي عشان تكملي.',letterSign:'من قلبي ليكي، بكل الحب ❤️',
+counterHeading:'3 سنين من الحكاية ❤️',counterIntro:'وكل يوم فيهم ليه مكانه في قلبي.',counterFoot:'وكل ثانية جاية… أتمنى تكون أحلى من اللي قبلها ✨',
+galleryHeading:'لحظات تستاهل تتعلّق',galleryIntro:'ضيف صوركم من لوحة التحكم، وخلي كل صورة تحكي ذكرى.',
+reasonsHeading:'تفاصيلك اللي بتنور',reasonsIntro:'حاجات صغيرة، بس عندي بالدنيا كلها.',
+secretHeading:'ظروف صغيرة… جواها كلام كبير',secretIntro:'اختاري الظرف اللي شبه إحساسك وافتحيه 💌',
+wishHeading:'أمنية بين النجوم',wishIntro:'اكتبي أمنية نفسك فيها وخليها تطير للسما ✨',
+finalHeading:'وعد صغير',finalText:'يا مريم، أتمنى دايمًا تفضلي شايفة نفسك بعيني… جميلة، غالية، وتستاهلي كل حاجة حلوة في الدنيا.',finalSign:'إنتِ حكاية حلوة يا قلبي ✨',
+surpriseTitle:'سر صغير ليكي',surpriseText:'لو وصلتي لحد هنا، فعايزك تعرفي إنك غالية عندي أكتر من أي كلام… ودي هدية صغيرة من قلبي لقلبك.'
+};
+const LETTERS=[
+'يا مريم…\n\nيمكن مش بعرف أرتّب الكلام كل مرة، بس في حاجة واحدة متأكد منها: إنك غالية عندي بطريقة أكبر من أي وصف.\n\nوحبيت أعملك العالم الصغير ده عشان أقولك إنك مميزة عندي.',
+'بحب ضحكتك، وتفاصيلك الصغيرة، والطريقة اللي وجودك بيخلّي بيها اليوم ألطف.\n\nيمكن حاجات كتير تبان بسيطة، بس هي عندي أجمل تفاصيل.',
+'ثلاث سنين فيهم أيام حلوة وأيام صعبة، ضحك وكلام وذكريات… وكل ده جزء من حكايتنا اللي أتمنى تفضل تكبر بالحب والاهتمام.',
+'أتمنى أفضل سبب صغير في ابتسامتك، وأكون دايمًا جنبك بالحب والصدق والحنية.\n\nكل سنة وإنتِ أقرب لقلبي يا قلبي ❤️'
 ];
-function openNote(i){document.getElementById('noteTitle').textContent=notes[i][0];document.getElementById('noteText').textContent=notes[i][1];document.getElementById('modal').classList.add('show')}
-function closeNote(){document.getElementById('modal').classList.remove('show')}
-function sprinkle(){for(let i=0;i<28;i++){let h=document.createElement('div');h.className='float-heart';h.textContent=['♡','♥','✦','✨'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*24)+'px';h.style.color=['#ff9fc8','#f6d99b','#fff'][i%3];document.body.appendChild(h);setTimeout(()=>h.remove(),7200)}}
-let audioCtx=null,oscillators=[],playing=false;
-function toggleMusic(){const b=document.getElementById('musicBtn');if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();let master=audioCtx.createGain();master.gain.value=.035;master.connect(audioCtx.destination);[261.63,329.63,392,493.88].forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f/2;g.gain.value=[.5,.25,.18,.12][i];o.connect(g);g.connect(master);o.start();oscillators.push(o)});playing=true;b.textContent='♫ الموسيقى تعمل — إيقاف'}else if(playing){audioCtx.suspend();playing=false;b.textContent='♫ شغّلي الموسيقى'}else{audioCtx.resume();playing=true;b.textContent='♫ الموسيقى تعمل — إيقاف'}}
-document.getElementById('musicBtn').addEventListener('click',toggleMusic);
-</script></body></html>
+const REASONS=[['✨','روحك الحلوة','الطاقة الجميلة اللي بتسيبيها في أي مكان.'],['🌷','طيبة قلبك','الحنية اللي فيكي والاهتمام بالتفاصيل.'],['🌙','وجودك','مجرد إنك موجودة بيخلّي حاجات كتير أهدى.'],['💗','ضحكتك','تفصيلة صغيرة، بس قادرة تغيّر يوم كامل.']];
+const NOTES=[['💌','لما تكوني زعلانة','خدي نفس يا قلبي… ومهما كان اليوم تقيل، افتكري إنك مش مطالبة تكوني قوية طول الوقت. من حقك ترتاحي وتاخدي وقتك. أتمنى أكون دايمًا مساحة أمان وراحة ليكي.'],['💕','لما تشتاقيلي','بصي للسما… يمكن نكون بعيد عن بعض في اللحظة دي، بس في نفس السما نجوم كتير بتفكّرني إن المسافات مش بتغيّر مكانة حد في القلب. ببعتلك حضن كبير من هنا.'],['🌸','لما تنسي إنك جميلة','إنتِ مش جميلة بس في شكلك؛ إنتِ جميلة في روحك، في طريقتك، في قلبك، وفي التفاصيل اللي يمكن إنتِ مش واخدة بالك منها. متقلليش أبدًا من نفسك يا مريم.'],['⭐','لما تحتاجي تبتسمي','مهمتك دلوقتي بسيطة: ابتسمي ولو ابتسامة صغيرة 😊 لأن في حد بيتمنى يشوفك مبسوطة وبيحب يشوف النور اللي في عينيكي.']];
+const TEXT_KEYS=Object.keys(DEFAULT);
+let custom={},photos=[],cloudPhotoData={},letterPage=0,startDate='2023-12-28';
+function load(){try{custom=JSON.parse(localStorage.getItem('maryamTexts')||'{}');photos=JSON.parse(localStorage.getItem('maryamPhotos')||'[]');startDate=localStorage.getItem('maryamStart')||startDate}catch(e){custom={};photos=[]}}
+function val(k){return custom[k]??DEFAULT[k]}
+function apply(){TEXT_KEYS.forEach(k=>{let el=document.getElementById(k);if(el)el.textContent=val(k)});renderGallery();renderReasons();renderNotes();renderLetter();$('startDate').value=startDate;$('counterTitleEdit').value=val('counterHeading');$('footer').textContent='صُنع بحب مخصوص لـ '+val('heroName')+' ♡'}
+function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+window.addEventListener('scroll',()=>{let m=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(m?scrollY/m*100:0)+'%'});
+function renderLetter(){$('letterBody').textContent=LETTERS[letterPage];$('letterDots').innerHTML=LETTERS.map((_,i)=>`<span class="dot ${i===letterPage?'active':''}"></span>`).join('');$('prevLetter').disabled=letterPage===0;$('prevLetter').style.opacity=letterPage===0?.35:1;$('nextLetter').textContent=letterPage===LETTERS.length-1?'إعادة من الأول ↺':'التالي ♥'}
+function nextPage(){if(letterPage<LETTERS.length-1){letterPage++;renderLetter();}else{letterPage=0;renderLetter();showToast('كل كلمة في الرسالة ليكي ❤️')}}
+function prevPage(){if(letterPage>0){letterPage--;renderLetter()}}
+function renderReasons(){$('reasonGrid').innerHTML=REASONS.map(x=>`<div class="card" onclick="showToast('${x[2]}')"><div class="emoji">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}
+function renderNotes(){$('envelopeGrid').innerHTML=NOTES.map((x,i)=>`<div class="card" onclick="openNote(${i})"><div class="emoji">${x[0]}</div><h3>${x[1]}</h3><p>افتحي رسالتك ♡</p></div>`).join('')}
+function openNote(i){$('noteTitle').textContent=NOTES[i][1];$('noteText').textContent=NOTES[i][2];$('notePreview').classList.add('show');$('notePreview').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function photoSrc(p){return p.url||p.data||cloudPhotoData[p.id]||''}
+function renderGallery(){let g=$('galleryGrid');let list=photos.map((p,i)=>({p,i})).filter(x=>photoSrc(x.p));if(!list.length){g.innerHTML=['🌌','🌙','🌹'].map((e,i)=>`<div class="photo"><span class="placeholder">${e}</span><span class="caption">${['حكايتنا','ليالينا','أجمل تفاصيلنا'][i]}</span></div>`).join('');return}g.innerHTML=list.map(({p,i})=>`<div class="photo"><img src="${photoSrc(p)}" alt="ذكرى ${i+1}"><span class="caption">${escapeHtml(p.name||'ذكرى حلوة')}</span></div>`).join('')}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function updateCounter(){let then=new Date(startDate+'T00:00:00'),now=new Date();let diff=Math.max(0,now-then),d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;$('days').textContent=String(d).padStart(3,'0');$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0')}
+setInterval(updateCounter,1000);
+function heartRain(){let symbols=['♡','♥','✦','✨','💗','🌸'];for(let i=0;i<42;i++){let e=document.createElement('span');e.className='float';e.textContent=symbols[Math.floor(Math.random()*symbols.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*27)+'px';e.style.color=['#ff9ec9','#f5dda2','#cbb4ff','#fff'][i%4];e.style.animationDuration=(4+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),9500)}}
+function sendWish(){let v=$('wishInput').value.trim();if(!v){showToast('اكتبي أمنيتك الأول يا مريم 💗');return}$('wishResult').textContent='أمنيتك طلعت للسما… يا رب تلاقي طريقها للنور ✨';$('wishInput').value='';heartRain()}
+function secretSurprise(){$('surpriseModal').classList.add('show');heartRain()}function closeSurprise(){$('surpriseModal').classList.remove('show')}
+let toastTimer;function showToast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
+/* Admin text editor */
+function openAdmin(){if(sessionStorage.getItem('maryamAdmin')!=='yes'){let pass=prompt('اكتبي كلمة مرور لوحة التحكم');if(pass!=='Maro'){if(pass!==null)showToast('كلمة المرور غير صحيحة');return}sessionStorage.setItem('maryamAdmin','yes')} $('admin').style.display='block';buildEditor();renderPhotoAdmin()}function closeAdmin(){$('admin').style.display='none'}
+function buildEditor(){let labels={heroName:'الاسم',heroText:'الجملة الرئيسية',letterHeading:'عنوان الرسالة',letterIntro:'مقدمة الرسالة',letterSign:'توقيع الرسالة',counterHeading:'عنوان العداد',counterIntro:'مقدمة العداد',counterFoot:'خاتمة العداد',galleryHeading:'عنوان الصور',galleryIntro:'وصف الصور',reasonsHeading:'عنوان تفاصيلها',reasonsIntro:'وصف التفاصيل',secretHeading:'عنوان الخطابات',secretIntro:'وصف الخطابات',wishHeading:'عنوان الأمنية',wishIntro:'وصف الأمنية',finalHeading:'عنوان النهاية',finalText:'رسالة النهاية',finalSign:'توقيع النهاية',surpriseTitle:'عنوان المفاجأة',surpriseText:'نص المفاجأة'};$('textFields').innerHTML=TEXT_KEYS.map(k=>`<div class="field ${['heroText','finalText','surpriseText'].includes(k)?'full':''}"><label>${labels[k]||k}</label>${['heroText','finalText','surpriseText'].includes(k)?`<textarea data-key="${k}">${escapeHtml(val(k))}</textarea>`:`<input data-key="${k}" value="${escapeHtml(val(k))}">`}</div>`).join('')}
+async function saveAll(){document.querySelectorAll('[data-key]').forEach(el=>custom[el.dataset.key]=el.value);startDate=$('startDate').value||startDate;custom.counterHeading=$('counterTitleEdit').value||custom.counterHeading;try{localStorage.setItem('maryamTexts',JSON.stringify(custom));localStorage.setItem('maryamStart',startDate);try{localStorage.setItem('maryamPhotos',JSON.stringify(photos))}catch(e){}apply();updateCounter();if(window.saveMaryamCloudState){await window.saveMaryamCloudState();showToast('اتحفظت التعديلات والصور على السحابة ❤️')}else{showToast('اتحفظت محليًا؛ فعّل Firebase لإظهارها لكل الناس')}}catch(e){showToast('حصلت مشكلة أثناء الحفظ')}}
+async function resetAll(){if(!confirm('ترجعي النصوص الافتراضية؟ الصور وتاريخ العداد لن يتغيروا.'))return;custom={};localStorage.removeItem('maryamTexts');apply();buildEditor();if(window.saveMaryamCloudState)await window.saveMaryamCloudState();showToast('رجعنا النصوص الافتراضية')}
+function renderPhotoAdmin(){$('photoList').innerHTML=photos.map((p,i)=>`<div class="fileitem"><img src="${photoSrc(p)}"><input style="width:100%;margin-top:6px;background:#ffffff0d;color:white;border:1px solid #ffffff25;padding:6px;border-radius:7px" value="${escapeHtml(p.name||'')}" placeholder="اسم الذكرى" onchange="photos[${i}].name=this.value"><button class="smallbtn" onclick="removePhoto(${i})">حذف الصورة</button></div>`).join('')}
+function removePhoto(i){photos.splice(i,1);renderPhotoAdmin();renderGallery()}
+function newPhotoId(){return 'p_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
+$('photoUpload').addEventListener('change',async e=>{let files=[...e.target.files];for(let f of files){if(!f.type.startsWith('image/'))continue;try{let data=await compressImage(f);photos.push({id:newPhotoId(),data,name:f.name.replace(/\.[^.]+$/,'')});}catch(err){showToast('تعذر إضافة صورة؛ جرّبي صورة أصغر')}}renderPhotoAdmin();renderGallery();e.target.value=''});
+function compressImage(file){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onerror=reject;reader.onload=()=>{let im=new Image();im.onerror=reject;im.onload=()=>{let max=1100,scale=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas'),w=Math.round(im.width*scale),h=Math.round(im.height*scale),q=.76,data='';for(let k=0;k<8;k++){c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);data=c.toDataURL('image/jpeg',q);if(data.length<=650000||w<200)break;w=Math.round(w*.8);h=Math.round(h*.8);q=Math.max(.5,q-.06)}resolve(data)};im.src=reader.result};reader.readAsDataURL(file)})}
+/* ambient synthesized pad, user initiated */
+let audio=null,master=null,on=false;function toggleMusic(){if(!audio){let AC=window.AudioContext||window.webkitAudioContext;if(!AC){showToast('المتصفح لا يدعم الصوت');return}audio=new AC();master=audio.createGain();master.gain.value=.0001;master.connect(audio.destination);[196,246.94,293.66,392].forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.value=[.16,.1,.075,.045][i];o.connect(g);g.connect(master);o.start()});on=true;master.gain.setTargetAtTime(.035,audio.currentTime,1)}else{on=!on;if(on){audio.resume();master.gain.setTargetAtTime(.035,audio.currentTime,1)}else master.gain.setTargetAtTime(.0001,audio.currentTime,.5)}$('musicBtn').textContent=on?'♫ إيقاف':'♫ الموسيقى'}$('musicBtn').addEventListener('click',toggleMusic);
+/* starfield */
+const cv=$('stars'),cx=cv.getContext('2d');let pts=[];function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);pts=Array.from({length:Math.min(180,Math.floor(innerWidth/7))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+.3,p:Math.random()*6,s:.004+Math.random()*.012,a:.2+Math.random()*.7}))}function draw(){cx.clearRect(0,0,innerWidth,innerHeight);pts.forEach(p=>{p.p+=p.s;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=`rgba(255,235,249,${p.a*(.65+.35*Math.sin(p.p))})`;cx.fill()});requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
+load();apply();updateCounter();$('startDate').value=startDate;
+</script>
+<script type="module">
+import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
+import { getFirestore, doc, collection, onSnapshot, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+const firebaseConfig = {
+  apiKey: "AIzaSyB8np56YgLf9Z_ieEGC9C8Dbme55j1BgBo",
+  authDomain: "maryam-love-gift-2026.firebaseapp.com",
+  projectId: "maryam-love-gift-2026",
+  storageBucket: "maryam-love-gift-2026.firebasestorage.app",
+  messagingSenderId: "20635051694",
+  appId: "1:20635051694:web:8ee3c2d4b872835aaa2f3f"
+};
+const statusEl = document.getElementById('cloudStatus');
+const OK_MSG = 'متصل بـ Firebase ✓ التعديلات والصور بتتزامن لكل الزوار.';
+try {
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+  const siteRef = doc(db, 'maryamSite', 'content');
+  const photosCol = collection(db, 'maryamSitePhotos');
+  let cloudReady = false;
+  let pendingAdmin = false;
+  window.saveMaryamCloudState = async () => {
+    if (!cloudReady) throw new Error('cloud not ready');
+    const state = { custom: JSON.parse(JSON.stringify(custom)), startDate, photos: photos.slice() };
+    const cloudPhotos = [];
+    const keepIds = [];
+    for (const photo of state.photos) {
+      if (photo.url) { cloudPhotos.push({ url: photo.url, name: photo.name || '' }); continue; }
+      if (!photo.id) photo.id = newPhotoId();
+      const data = photo.data || cloudPhotoData[photo.id];
+      if (!data || !data.startsWith('data:image/')) continue;
+      if (data.length > 900000) throw new Error('photo too large');
+      await setDoc(doc(db, 'maryamSitePhotos', photo.id), { data, name: photo.name || '', createdAt: Date.now() });
+      cloudPhotoData[photo.id] = data;
+      keepIds.push(photo.id);
+      cloudPhotos.push({ id: photo.id, name: photo.name || '' });
+    }
+    for (const id of Object.keys(cloudPhotoData)) {
+      if (!keepIds.includes(id)) { try { await deleteDoc(doc(db, 'maryamSitePhotos', id)); } catch (e) { console.warn(e); } }
+    }
+    await setDoc(siteRef, { custom: state.custom, startDate: state.startDate, photos: cloudPhotos, updatedAt: Date.now() });
+    photos = cloudPhotos.map(cp => {
+      const local = state.photos.find(sp => sp.id === cp.id);
+      return local && local.data ? { id: cp.id, name: cp.name, data: local.data } : { id: cp.id, name: cp.name };
+    });
+    try { localStorage.setItem('maryamPhotos', JSON.stringify(photos)); } catch (e) {}
+    renderPhotoAdmin(); renderGallery();
+    if (statusEl) statusEl.textContent = OK_MSG;
+  };
+  onSnapshot(photosCol, snap => {
+    const next = {};
+    snap.forEach(d => { const v = d.data(); if (v && typeof v.data === 'string' && v.data.startsWith('data:image/')) next[d.id] = v.data; });
+    cloudPhotoData = next;
+    renderPhotoAdmin(); renderGallery();
+    if (cloudReady && pendingAdmin && statusEl) statusEl.textContent = OK_MSG;
+  }, err => {
+    console.error(err);
+    if (statusEl) statusEl.textContent = 'تعذر الاتصال بـ Firebase. راجع إعدادات Firestore.';
+  });
+  onSnapshot(siteRef, snap => {
+    cloudReady = true;
+    if (!snap.exists()) {
+      if (statusEl) statusEl.textContent = 'Firebase متصل ✓ أول حفظ من لوحة التحكم هيبدأ مزامنة الموقع لكل الزوار.';
+      return;
+    }
+    const data = snap.data();
+    custom = data.custom || {};
+    startDate = data.startDate || '2023-12-28';
+    photos = Array.isArray(data.photos) ? data.photos : [];
+    try { localStorage.setItem('maryamTexts', JSON.stringify(custom)); localStorage.setItem('maryamStart', startDate); localStorage.setItem('maryamPhotos', JSON.stringify(photos)); } catch (e) {}
+    apply(); updateCounter();
+    if (document.getElementById('startDate') && document.getElementById('admin').style.display !== 'block') document.getElementById('startDate').value = startDate;
+    renderPhotoAdmin(); renderGallery();
+    if (statusEl) statusEl.textContent = OK_MSG;
+  }, err => {
+    console.error(err);
+    if (statusEl) statusEl.textContent = 'تعذر الاتصال بـ Firebase. راجع إعدادات Firestore.';
+  });
+} catch (err) {
+  console.error(err);
+  if (statusEl) statusEl.textContent = 'تعذر تشغيل Firebase. تأكد من إعدادات المشروع.';
+}
+</script>
+
+</body></html>
