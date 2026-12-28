@@ -4,6 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#090817">
 <title>مريم | حكايتنا بين النجوم</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -51,6 +52,7 @@ footer{text-align:center;color:#aa9bb7;padding:35px;font-size:11px}.float{positi
 <div id="admin"><div class="adminbox"><div class="adminhead"><h2>لوحة التحكم الخاصة بالموقع ⚙️</h2><button class="smallbtn" onclick="closeAdmin()">إغلاق ✕</button></div><p class="hint" id="cloudStatus">الموقع متصل بمزامنة Firebase عند تفعيل قاعدة البيانات والتخزين.</p><div class="admin-grid" id="textFields"></div><hr style="border-color:#ffffff20;margin:22px 0"><h3 style="font:700 22px Amiri;color:#ffdaea">عداد علاقتكم</h3><div class="admin-grid"><div class="field"><label>تاريخ بداية العلاقة</label><input type="date" id="startDate"></div><div class="field"><label>عنوان العداد</label><input id="counterTitleEdit"></div></div><p class="hint">تم ضبط البداية افتراضيًا على تاريخ قبل 3 سنوات من اليوم. غيّره للتاريخ الحقيقي عشان العداد يبقى دقيق.</p><hr style="border-color:#ffffff20;margin:22px 0"><h3 style="font:700 22px Amiri;color:#ffdaea">صور الذكريات 📸</h3><div class="field"><label>اختاري صور من جهازك (يمكن اختيار أكثر من صورة)</label><input type="file" id="photoUpload" accept="image/*" multiple></div><p class="hint">الصور تُرفع إلى Firebase Storage وتظهر لكل زوار الموقع بعد الحفظ.</p><div class="filelist" id="photoList"></div><div class="admin-actions"><button class="btn primary" onclick="saveAll()">حفظ كل التعديلات</button><button class="btn ghost" onclick="resetAll()">استعادة النصوص الافتراضية</button></div></div></div>
 <div class="toast" id="toast"></div>
 <script>
+const $=id=>document.getElementById(id);
 const DEFAULT={
 heroName:'مريم',heroText:'يا قلبي… عملتلك عالم صغير وسط النجوم، فيه كلام يمكن ميتقالش كل يوم بس حقيقي موجود جوايا طول اليوم',
 letterHeading:'رسالة ليكي يا قلبي',letterIntro:'كل صفحة فيها كلمة من قلبي… اضغطي التالي عشان تكملي.',letterSign:'من قلبي ليكي، بكل الحب ❤️',
