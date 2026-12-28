@@ -22,6 +22,10 @@ section{min-height:88vh;padding:110px clamp(18px,7vw,95px) 75px;display:flex;ali
 .wrap{width:min(980px,100%);text-align:center}.head{margin-bottom:30px}.head h2{font:700 clamp(36px,6vw,58px) Amiri;color:#ffe1ed;margin:8px 0}.sub{max-width:680px;margin:0 auto;color:var(--muted);line-height:2;font-size:14px}
 .glass{position:relative;overflow:hidden;background:linear-gradient(135deg,#ffffff14,#ffffff06);border:1px solid var(--line);border-radius:28px;padding:clamp(22px,5vw,48px);box-shadow:0 25px 90px #0005;backdrop-filter:blur(15px)}.glass:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff08 50%,transparent 70%);transform:translateX(100%);animation:shine 9s infinite;pointer-events:none}@keyframes shine{55%,100%{transform:translateX(-100%)}}
 .letter{font:400 clamp(21px,3.2vw,29px)/2.05 Amiri;color:#fff0f6;white-space:pre-line;min-height:130px}.signature{font:700 24px Amiri;color:var(--gold);margin-top:16px}
+.letter .lw{display:inline-block;opacity:0;transform:translateY(10px);transition:opacity .55s ease,transform .6s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms)}
+.letter.reveal .lw{opacity:1;transform:none}
+.letter.instant .lw{transition:none!important;transition-delay:0ms!important;opacity:1!important;transform:none!important}
+@media (prefers-reduced-motion:reduce){.letter .lw{transition:none;opacity:1;transform:none}}
 .dots{display:flex;justify-content:center;gap:7px;margin:22px 0 15px}.dot{width:7px;height:7px;border-radius:50%;background:#ffffff40}.dot.active{background:var(--pink);box-shadow:0 0 10px var(--pink)}
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:28px}.card{padding:23px 16px;border-radius:22px;background:linear-gradient(145deg,#ffffff12,#ffffff06);border:1px solid #ffffff1c;transition:.3s;cursor:pointer}.card:hover{transform:translateY(-7px);border-color:#ffb4d477;box-shadow:0 15px 35px #0004}.emoji{font-size:34px}.card h3{font:700 22px Amiri;color:#ffdaea;margin:9px 0 5px}.card p{font-size:12px;color:#d7c9df;line-height:1.9;margin:0}
 .counter{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:25px}.unit{border:1px solid #ffffff1b;background:#ffffff0b;border-radius:19px;padding:18px 8px}.num{font:700 clamp(30px,6vw,48px) Cairo;color:#ffe0ed;text-shadow:0 0 18px #ff7fb855;direction:ltr}.unit label{font-size:11px;color:#cdbdd5}
@@ -79,8 +83,55 @@ function val(k){return custom[k]??DEFAULT[k]}
 function apply(){TEXT_KEYS.forEach(k=>{let el=document.getElementById(k);if(el)el.textContent=val(k)});renderGallery();renderReasons();renderNotes();renderLetter();$('startDate').value=startDate;$('counterTitleEdit').value=val('counterHeading');$('footer').textContent='صُنع بحب مخصوص لـ '+val('heroName')+' ♡'}
 function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
 window.addEventListener('scroll',()=>{let m=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(m?scrollY/m*100:0)+'%'});
-function renderLetter(){$('letterBody').textContent=LETTERS[letterPage];$('letterDots').innerHTML=LETTERS.map((_,i)=>`<span class="dot ${i===letterPage?'active':''}"></span>`).join('');$('prevLetter').disabled=letterPage===0;$('prevLetter').style.opacity=letterPage===0?.35:1;$('nextLetter').textContent=letterPage===LETTERS.length-1?'إعادة من الأول ↺':'التالي ♥'}
-function nextPage(){if(letterPage<LETTERS.length-1){letterPage++;renderLetter();}else{letterPage=0;renderLetter();showToast('كل كلمة في الرسالة ليكي ❤️')}}
+let letterInView=false,letterStarted=false,revealDone=false,revealTimer=null,revealTotal=0,letterRendered=-1;
+const letterObserver=new IntersectionObserver(entries=>{entries.forEach(en=>{letterInView=en.isIntersecting;if(letterInView&&!letterStarted&&letterRendered>=0)startLetterReveal()})},{threshold:.25});
+letterObserver.observe(document.getElementById('letter'));
+function updateLetterNav(){
+  $('letterDots').innerHTML=LETTERS.map((_,i)=>`<span class="dot ${i===letterPage?'active':''}"></span>`).join('');
+  $('prevLetter').disabled=letterPage===0;$('prevLetter').style.opacity=letterPage===0?.35:1;
+  $('nextLetter').textContent=(letterStarted&&!revealDone)?'تخطي النص ⏩':(letterPage===LETTERS.length-1?'إعادة من الأول ↺':'التالي ♥');
+}
+function renderLetter(){
+  if(letterRendered===letterPage)return;
+  letterRendered=letterPage;
+  clearTimeout(revealTimer);revealTimer=null;letterStarted=false;revealDone=false;
+  const body=$('letterBody');body.classList.remove('reveal','instant');
+  let html='',delay=0;
+  LETTERS[letterPage].split(/(\n+)/).forEach(tok=>{
+    if(!tok)return;
+    if(tok[0]==='\n'){html+=tok;return}
+    tok.split(/(\s+)/).forEach(part=>{
+      if(!part)return;
+      if(/^\s+$/.test(part)){html+=' ';return}
+      html+=`<span class="lw" style="--d:${delay}ms">${escapeHtml(part)}</span>`;
+      delay+=80+(/[.!?؟…]$/.test(part)?240:/[،,؛;:]$/.test(part)?140:0);
+    });
+  });
+  body.innerHTML=html;
+  revealTotal=delay+650;
+  updateLetterNav();
+  if(letterInView)startLetterReveal();
+}
+function startLetterReveal(){
+  if(letterStarted)return;
+  letterStarted=true;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){finishReveal();return}
+  const body=$('letterBody');
+  revealDone=false;updateLetterNav();
+  void body.offsetWidth;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{if(revealDone||!letterStarted)return;body.classList.add('reveal')}));
+  revealTimer=setTimeout(finishReveal,revealTotal+150);
+}
+function finishReveal(){
+  clearTimeout(revealTimer);revealTimer=null;
+  const body=$('letterBody');body.classList.remove('reveal');body.classList.add('instant');
+  revealDone=true;letterStarted=true;updateLetterNav();
+}
+function nextPage(){
+  if(!revealDone){if(!letterStarted)startLetterReveal();finishReveal();return}
+  if(letterPage<LETTERS.length-1){letterPage++;renderLetter();}
+  else{letterPage=0;renderLetter();showToast('كل كلمة في الرسالة ليكي ❤️')}
+}
 function prevPage(){if(letterPage>0){letterPage--;renderLetter()}}
 function renderReasons(){$('reasonGrid').innerHTML=REASONS.map(x=>`<div class="card" onclick="showToast('${x[2]}')"><div class="emoji">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}
 function renderNotes(){$('envelopeGrid').innerHTML=NOTES.map((x,i)=>`<div class="card" onclick="openNote(${i})"><div class="emoji">${x[0]}</div><h3>${x[1]}</h3><p>افتحي رسالتك ♡</p></div>`).join('')}
