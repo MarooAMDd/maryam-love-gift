@@ -10,8 +10,8 @@
 <style>
 :root{--ink:#0f0a18;--plum:#22132e;--wine:#4c1736;--rose:#e8608f;--blush:#ffd6e0;--pink:#f4a8c2;--gold:#e9c98c;--gold-deep:#c8965c;--lav:#cbb4ff;--text:#fdf2ee;--cream:#fdf2ee;--muted:#c9b2c2;--glass:rgba(255,255,255,.045);--line:rgba(233,201,140,.24)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--ink);color:var(--text);font-family:Tajawal,system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden;overflow-x:clip}
+body{margin:0;background:var(--ink);color:var(--text);font-family:Tajawal,system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
 button,input,textarea{font:inherit}
 ::selection{background:rgba(232,96,143,.4);color:#fff}
 #space{position:fixed;inset:0;z-index:-5;background:radial-gradient(ellipse 75% 58% at 50% 110%,#6a2047 0%,transparent 62%),radial-gradient(ellipse 46% 42% at 88% 18%,#341a4a 0%,transparent 62%),radial-gradient(ellipse 50% 44% at 6% 32%,#131f3d 0%,transparent 64%),linear-gradient(165deg,#0a0612 0%,#1a0f2b 55%,#0d0817 100%)}
@@ -19,7 +19,7 @@ button,input,textarea{font:inherit}
 
 
 .progress{position:fixed;z-index:25;top:0;right:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--blush),var(--rose))}
-header{position:fixed;z-index:20;top:0;left:0;right:0;padding:16px clamp(16px,5vw,64px);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,rgba(10,6,18,.93),rgba(10,6,18,.55) 70%,rgba(10,6,18,0))}
+header{position:fixed;z-index:20;top:0;left:0;right:0;padding:14px clamp(16px,5vw,64px);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(180deg,#150e25 0%,#0e0918 100%);border-bottom:1px solid rgba(233,201,140,.16);box-shadow:0 10px 28px rgba(4,2,10,.38)}
 .brand{font:700 27px/1.35 'Aref Ruqaa',Amiri,serif;color:var(--gold);letter-spacing:.4px;text-shadow:0 2px 22px rgba(233,201,140,.18)}
 nav{display:flex;gap:26px;font-size:13px;font-weight:500;color:#e6d3dd}
 nav a{position:relative;color:inherit;text-decoration:none;padding:4px 0;transition:color .2s}
@@ -59,7 +59,7 @@ section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:n
 .eyebrow::before{background:linear-gradient(90deg,transparent,var(--gold))}
 .eyebrow::after{background:linear-gradient(90deg,var(--gold),transparent)}
 .hero h1{font:700 clamp(78px,15vw,158px)/1.3 'Aref Ruqaa',Amiri,serif;margin:4px 0 0;padding:6px 0 16px;color:#f7d9a8;background:linear-gradient(180deg,#fff3dc 0%,#f3d49c 42%,#dc9e67 78%,#f7dcae 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 8px 30px rgba(232,96,143,.34))}
-.hero p{font:400 clamp(20px,2.6vw,28px)/2 Amiri,serif;color:#f8e8eb;max-width:700px;margin:12px auto 30px;white-space:pre-line}
+.hero p{font:400 clamp(20px,2.6vw,28px)/2 Amiri,serif;color:#f8e8eb;max-width:700px;margin:12px auto 30px;white-space:pre-line;text-wrap:balance}
 .btn{border:0;border-radius:999px;padding:14px 26px;cursor:pointer;font:700 14px/1.4 Tajawal,sans-serif;letter-spacing:.2px;transition:transform .25s,box-shadow .25s,background .25s,border-color .25s,color .25s}
 .primary{color:#2a1024;background:linear-gradient(135deg,#ffe1d6 0%,#f7adc4 46%,#ec7ea6 100%);box-shadow:0 10px 30px rgba(232,96,143,.3),inset 0 1px 0 rgba(255,255,255,.55)}
 .ghost{color:var(--gold);background:rgba(255,255,255,.035);border:1px solid rgba(233,201,140,.42)}
@@ -72,14 +72,16 @@ section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:n
 @keyframes bob{50%{transform:translateY(7px)}}
 .wrap{width:min(1000px,100%);text-align:center}
 .head{margin-bottom:38px}
-.head h2{font:700 clamp(38px,6vw,62px)/1.55 'Aref Ruqaa',Amiri,serif;color:#fff0e6;margin:8px 0 0;padding-bottom:4px;text-shadow:0 2px 30px rgba(232,96,143,.22)}
+.head h2{font:700 clamp(38px,6vw,62px)/1.55 'Aref Ruqaa',Amiri,serif;color:#fff0e6;margin:8px 0 0;padding:0 4px 4px;text-wrap:balance;text-shadow:0 2px 30px rgba(232,96,143,.22)}
 .head .sub{margin-top:8px}
 .head::after{content:"";display:block;width:128px;height:14px;margin:14px auto 0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 14'%3E%3Cg fill='none' stroke='%23e9c98c'%3E%3Cpath d='M4 7h44M80 7h44' opacity='.5'/%3E%3Cpath d='M64 1.5l5 5.5-5 5.5-5-5.5z' fill='%23e9c98c' stroke='none'/%3E%3Ccircle cx='53' cy='7' r='1.5' fill='%23e9c98c' stroke='none'/%3E%3Ccircle cx='75' cy='7' r='1.5' fill='%23e9c98c' stroke='none'/%3E%3C/g%3E%3C/svg%3E") center/contain no-repeat}
 .sub{max-width:640px;margin:0 auto;color:var(--muted);line-height:2;font-size:14.5px}
 .glass{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 45%,rgba(232,96,143,.05)),rgba(26,15,42,.82);border:1px solid rgba(233,201,140,.24);border-radius:28px;padding:clamp(24px,5vw,52px);box-shadow:0 30px 90px rgba(4,2,10,.55),inset 0 1px 0 rgba(255,255,255,.12)}
 .glass::before{content:"";position:absolute;inset:7px;border:1px solid rgba(233,201,140,.13);border-radius:21px;pointer-events:none}
 #letter .glass,#final .glass{background:linear-gradient(165deg,rgba(60,28,58,.92),rgba(31,17,44,.94) 55%,rgba(48,22,48,.94))}
-.letter{font:400 clamp(21px,3vw,28px)/2.1 Amiri,serif;color:#fff4ef;white-space:pre-line;min-height:140px}
+.letter{font:400 clamp(21px,2.9vw,27px)/1.95 Amiri,serif;color:#fff4ef;text-align:right;min-height:140px}
+.letter .lp{margin:0 0 .78em}
+.letter .lp:last-child{margin-bottom:0}
 .signature{font:700 26px/1.6 'Aref Ruqaa',Amiri,serif;color:var(--gold);margin-top:18px}
 .letter .lw{display:inline-block;opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .95s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms)}
 .letter.reveal .lw{opacity:1;transform:none}
@@ -137,7 +139,7 @@ footer{text-align:center;color:#9c8799;padding:44px 20px 56px;font-size:12.5px;l
 .modal.show{display:flex}
 .modalbox{width:min(660px,100%);max-height:90vh;overflow:auto;text-align:center}
 .modalbox h2{font:700 clamp(30px,5vw,42px)/1.4 'Aref Ruqaa',Amiri,serif;color:var(--gold);margin:6px 0 14px}
-.modalbox .letter{font-size:clamp(20px,3vw,25px);text-align:center}
+.modalbox .letter{font-size:clamp(20px,3vw,25px);text-align:center;white-space:pre-line}
 .close{position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(233,201,140,.32);color:var(--gold);font-size:20px;line-height:1;cursor:pointer;transition:.2s}
 .close:hover{background:rgba(232,96,143,.22);border-color:var(--rose)}
 #musicBtn.playing{border-color:rgba(233,201,140,.65);background:rgba(233,201,140,.14);color:#ffe9c4;box-shadow:0 0 22px rgba(233,201,140,.18)}
@@ -214,10 +216,12 @@ footer{text-align:center;color:#9c8799;padding:44px 20px 56px;font-size:12.5px;l
 @media(max-width:560px){
   section{min-height:auto;padding:96px 17px 72px}
   .hero{min-height:100svh;padding-top:104px}
-  .hero h1{font-size:clamp(80px,25vw,124px);filter:none;text-shadow:0 6px 26px rgba(232,96,143,.35)}
+  .hero h1{font-size:clamp(64px,23vw,124px);max-width:100%;filter:none;text-shadow:0 6px 26px rgba(232,96,143,.35)}
   .hero p{font-size:19px}
-  .letter{font-size:20px}
-  .head h2{font-size:clamp(32px,9vw,42px)}
+  html{scroll-padding-top:70px}
+  .letter{font-size:19.5px;line-height:1.95}
+  .letter .lp{margin-bottom:.72em}
+  .head h2{font-size:clamp(30px,8.6vw,40px);line-height:1.6}
   .counter{grid-template-columns:repeat(2,1fr);row-gap:16px}
   .unit:nth-child(3)::before{display:none}
   .unit:nth-child(n+3){border-top:1px solid rgba(233,201,140,.14);padding-top:18px}
@@ -245,7 +249,7 @@ footer{text-align:center;color:#9c8799;padding:44px 20px 56px;font-size:12.5px;l
 <section id="counter"><div class="wrap"><div class="head"><div class="eyebrow">كل يوم ليه حكاية</div><h2 id="counterHeading">3 سنين من الحكاية ❤️</h2><p class="sub" id="counterIntro">وكل يوم فيهم ليه مكانه في قلبي.</p></div><div class="glass"><div class="counter"><div class="unit"><div class="num" id="days">000</div><label>يوم</label></div><div class="unit"><div class="num" id="hours">00</div><label>ساعة</label></div><div class="unit"><div class="num" id="minutes">00</div><label>دقيقة</label></div><div class="unit"><div class="num" id="seconds">00</div><label>ثانية</label></div></div><p class="sub" style="margin-top:22px" id="counterFoot">وكل ثانية جاية… أتمنى تكون أحلى من اللي قبلها ✨</p></div></div></section>
 <section id="gallery"><div class="wrap"><div class="head"><div class="eyebrow">ذكرياتنا</div><h2 id="galleryHeading">لحظات تستاهل تتعلّق</h2><p class="sub" id="galleryIntro">ضيف صوركم من لوحة التحكم، وخلي كل صورة تحكي ذكرى.</p></div><div class="gallery" id="galleryGrid"><div class="photo"><span class="placeholder">🌌</span><span class="caption">حكايتنا</span></div><div class="photo"><span class="placeholder">🌙</span><span class="caption">ليالينا</span></div><div class="photo"><span class="placeholder">🌹</span><span class="caption">أجمل تفاصيلنا</span></div></div></div></section>
 <section id="reasons"><div class="wrap"><div class="head"><div class="eyebrow">تفاصيل صغيرة</div><h2 id="reasonsHeading">تفاصيلك اللي بتنور</h2><p class="sub" id="reasonsIntro">حاجات صغيرة، بس عندي بالدنيا كلها.</p></div><div class="grid" id="reasonGrid"></div></div></section>
-<section id="letters"><div class="wrap"><div class="head"><div class="eyebrow">افتحيها وقت ما تحتاجي</div><h2 id="secretHeading">ظروف صغيرة… جواها كلام كبير</h2><p class="sub" id="secretIntro">اختاري الظرف اللي شبه إحساسك وافتحيه 💌</p></div><div class="grid envelopes" id="envelopeGrid"></div><div class="glass note-preview" id="notePreview"><h3 id="noteTitle"></h3><p id="noteText"></p></div></div></section>
+<section id="letters"><div class="wrap"><div class="head"><div class="eyebrow">افتحيها وقت ما تحتاجي</div><h2 id="secretHeading">ظروف صغيرة جواها كلام كبير</h2><p class="sub" id="secretIntro">اختاري الظرف اللي شبه إحساسك وافتحيه 💌</p></div><div class="grid envelopes" id="envelopeGrid"></div><div class="glass note-preview" id="notePreview"><h3 id="noteTitle"></h3><p id="noteText"></p></div></div></section>
 <section id="wish"><div class="wrap"><div class="head"><div class="eyebrow">اطلبي أمنية</div><h2 id="wishHeading">أمنية بين النجوم</h2><p class="sub" id="wishIntro">اكتبي أمنية نفسك فيها وخليها تطير للسما ✨</p></div><div class="glass wish"><input id="wishInput" maxlength="120" placeholder="أمنيتك إيه يا مريم؟"><button class="btn primary" style="margin-top:15px" onclick="sendWish()">ابعتيها للنجوم ✨</button><div class="wish-result" id="wishResult"></div></div></div></section>
 <section id="final"><div class="wrap"><div class="final-heart">♥</div><div class="eyebrow">آخر حاجة</div><h2 id="finalHeading">وعد صغير</h2><div class="glass"><div class="final-text" id="finalText">يا مريم، أتمنى دايمًا تفضلي شايفة نفسك بعيني… جميلة، غالية، وتستاهلي كل حاجة حلوة في الدنيا.</div><div class="signature" id="finalSign">إنتِ حكاية حلوة يا قلبي ✨</div></div><button class="btn primary" style="margin-top:24px" onclick="heartRain()">اضغطي هنا عشان الدنيا تمطر قلوب ❤️</button><div style="margin-top:18px"><button class="smallbtn" onclick="secretSurprise()">♡ اضغطي على قلبي لوحدك ♡</button></div></div></section>
 <footer id="footer">صُنع بحب مخصوص لمريم ♡</footer>
@@ -274,7 +278,7 @@ letterHeading:'رسالة ليكي يا قلبي',letterIntro:'كل صفحة ف�
 counterHeading:'3 سنين من الحكاية ❤️',counterIntro:'وكل يوم فيهم ليه مكانه في قلبي.',counterFoot:'وكل ثانية جاية… أتمنى تكون أحلى من اللي قبلها ✨',
 galleryHeading:'لحظات تستاهل تتعلّق',galleryIntro:'ضيف صوركم من لوحة التحكم، وخلي كل صورة تحكي ذكرى.',
 reasonsHeading:'تفاصيلك اللي بتنور',reasonsIntro:'حاجات صغيرة، بس عندي بالدنيا كلها.',
-secretHeading:'ظروف صغيرة… جواها كلام كبير',secretIntro:'اختاري الظرف اللي شبه إحساسك وافتحيه 💌',
+secretHeading:'ظروف صغيرة جواها كلام كبير',secretIntro:'اختاري الظرف اللي شبه إحساسك وافتحيه 💌',
 wishHeading:'أمنية بين النجوم',wishIntro:'اكتبي أمنية نفسك فيها وخليها تطير للسما ✨',
 finalHeading:'وعد صغير',finalText:'يا مريم، أتمنى دايمًا تفضلي شايفة نفسك بعيني… جميلة، غالية، وتستاهلي كل حاجة حلوة في الدنيا.',finalSign:'إنتِ حكاية حلوة يا قلبي ✨',
 surpriseTitle:'سر صغير ليكي',surpriseText:'لو وصلتي لحد هنا، فعايزك تعرفي إنك غالية عندي أكتر من أي كلام… ودي هدية صغيرة من قلبي لقلبك.'
@@ -323,15 +327,20 @@ function renderLetter(){
   clearTimeout(revealTimer);revealTimer=null;letterStarted=false;revealDone=false;
   const body=$('letterBody');body.classList.remove('reveal','instant');
   let html='',delay=0;
-  LETTERS[letterPage].split(/(\n+)/).forEach(tok=>{
-    if(!tok)return;
-    if(tok[0]==='\n'){html+=tok;return}
-    tok.split(/(\s+)/).forEach(part=>{
-      if(!part)return;
-      if(/^\s+$/.test(part)){html+=' ';return}
-      html+=`<span class="lw" style="--d:${delay}ms">${escapeHtml(part)}</span>`;
-      delay+=130+(/[.!?؟…]$/.test(part)?400:/[،,؛;:]$/.test(part)?230:0);
+  const paras=String(LETTERS[letterPage]||'').replace(/\r/g,'').split(/\n[ \t]*\n+/).map(p=>p.replace(/^\n+|\n+$/g,'')).filter(p=>p.trim());
+  paras.forEach((para,pi)=>{
+    if(pi)html+='\n';
+    html+='<p class="lp">';
+    para.split('\n').forEach((line,li)=>{
+      if(li)html+='<br>';
+      line.split(/(\s+)/).forEach(part=>{
+        if(!part)return;
+        if(/^\s+$/.test(part)){html+=' ';return}
+        html+=`<span class="lw" style="--d:${delay}ms">${escapeHtml(part)}</span>`;
+        delay+=130+(/[.!?؟…]$/.test(part)?400:/[،,؛;:]$/.test(part)?230:0);
+      });
     });
+    html+='</p>';
   });
   body.innerHTML=html;
   revealTotal=delay+950;
@@ -373,7 +382,7 @@ function renderGallery(){let g=$('galleryGrid');let list=photos.map((p,i)=>({p,i
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function updateCounter(){let then=new Date(startDate+'T00:00:00'),now=new Date();let diff=Math.max(0,now-then),d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;$('days').textContent=String(d).padStart(3,'0');$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0')}
 setInterval(updateCounter,1000);
-function heartRain(){let symbols=['♡','♥','✦','✧','❀'];let colors=['#ffd6e0','#e9c98c','#e8608f','#fff5ef'];for(let i=0;i<30;i++){let e=document.createElement('span');e.className='float';e.textContent=symbols[Math.floor(Math.random()*symbols.length)];e.style.left=Math.random()*100+'vw';e.style.fontSize=(14+Math.random()*25)+'px';e.style.color=colors[i%4];e.style.animationDuration=(4+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),9500)}}
+function heartRain(){let symbols=['♡','♥','✦','✧','❀'];let colors=['#ffd6e0','#e9c98c','#e8608f','#fff5ef'];for(let i=0;i<30;i++){let e=document.createElement('span');e.className='float';e.textContent=symbols[Math.floor(Math.random()*symbols.length)];e.style.left=(5+Math.random()*85)+'vw';e.style.fontSize=(14+Math.random()*25)+'px';e.style.color=colors[i%4];e.style.animationDuration=(4+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),9500)}}
 function sendWish(){let v=$('wishInput').value.trim();if(!v){showToast('اكتبي أمنيتك الأول يا مريم 💗');return}$('wishResult').textContent='أمنيتك طلعت للسما… يا رب تلاقي طريقها للنور ✨';$('wishInput').value='';heartRain()}
 function secretSurprise(){$('surpriseModal').classList.add('show');heartRain()}function closeSurprise(){$('surpriseModal').classList.remove('show')}
 let toastTimer;function showToast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
