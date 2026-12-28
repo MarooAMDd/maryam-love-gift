@@ -35,7 +35,75 @@ section{min-height:88vh;padding:110px clamp(18px,7vw,95px) 75px;display:flex;ali
 .final-heart{font-size:55px;animation:pulse 1.8s infinite;filter:drop-shadow(0 0 22px #ff66a9)}@keyframes pulse{50%{transform:scale(1.16)}}.final-text{font:clamp(26px,4vw,40px)/1.9 Amiri;color:#fff0f6;white-space:pre-line}
 footer{text-align:center;color:#aa9bb7;padding:35px;font-size:11px}.float{position:fixed;bottom:-40px;z-index:10;pointer-events:none;animation:rise linear forwards}@keyframes rise{to{transform:translateY(-115vh) rotate(40deg);opacity:0}}
 .modal{display:none;position:fixed;inset:0;z-index:50;background:#03030bdd;backdrop-filter:blur(8px);align-items:center;justify-content:center;padding:18px}.modal.show{display:flex}.modalbox{width:min(650px,100%);max-height:90vh;overflow:auto}.close{float:left;background:none;border:0;color:white;font-size:25px;cursor:pointer}
-#admin{display:none;position:fixed;inset:0;z-index:60;background:#080713f5;backdrop-filter:blur(14px);overflow:auto;padding:20px}.adminbox{max-width:900px;margin:25px auto;background:#17132a;border:1px solid #ffffff26;border-radius:24px;padding:22px}.adminhead{display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;background:#17132a;padding:5px 0 15px;z-index:2}.adminhead h2{font:700 27px Amiri;color:#ffe0ed;margin:0}.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.field{display:flex;flex-direction:column;gap:6px;text-align:right}.field.full{grid-column:1/-1}.field label{font-size:12px;color:#dfcde5}.field input,.field textarea{width:100%;background:#ffffff0d;border:1px solid #ffffff25;color:white;border-radius:12px;padding:11px;outline:none}.field textarea{min-height:75px;resize:vertical}.field input:focus,.field textarea:focus{border-color:var(--pink)}.admin-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.hint{font-size:11px;color:#b9a9c5;line-height:1.8}.filelist{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.fileitem{border:1px solid #ffffff20;border-radius:12px;padding:9px}.fileitem img{width:100%;height:90px;object-fit:cover;border-radius:8px}.fileitem button{margin-top:6px}.toast{position:fixed;z-index:80;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#251b3b;border:1px solid #ffffff2b;padding:11px 17px;border-radius:30px;font-size:12px;transition:.3s;pointer-events:none}.toast.show{opacity:1;transform:translate(-50%,0)}
+#musicBtn.playing{border-color:#ff9fc8aa;background:#ff9fc81f;color:#ffd9e9;box-shadow:0 0 18px #ff9fc833}
+#admin{display:none;position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 15% 0%,#2a1c4d 0,transparent 50%),radial-gradient(ellipse at 90% 100%,#3a1a3f 0,transparent 45%),#080713f7;backdrop-filter:blur(16px);padding:16px}
+#admin.open{display:flex;align-items:stretch;justify-content:center}
+.admin-shell{width:min(1040px,100%);display:flex;flex-direction:column;background:linear-gradient(180deg,#1a1533f2,#141024f7);border:1px solid #ffffff24;border-radius:26px;box-shadow:0 30px 90px #000a;overflow:hidden}
+.admin-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 20px;border-bottom:1px solid #ffffff14;background:#1a1533e6}
+.admin-title{display:flex;align-items:center;gap:12px;min-width:0}
+.admin-badge{width:44px;height:44px;flex:none;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#ff8fbd33,#8b5cf633);border:1px solid #ffffff24}
+.admin-title h2{font:700 25px Amiri;color:#ffe0ed;margin:0;line-height:1.2}
+#cloudStatus{margin:2px 0 0;font-size:11px;color:#b9a9c5;line-height:1.6}
+.admin-close{width:38px;height:38px;flex:none;border-radius:12px;border:1px solid #ffffff26;background:#ffffff0d;color:#fff;font-size:16px;cursor:pointer;transition:.2s}
+.admin-close:hover{background:#ff5e9d33;border-color:#ff9fc877}
+.admin-tabs{display:flex;gap:7px;padding:12px 16px;overflow-x:auto;border-bottom:1px solid #ffffff14}
+.admin-tab{flex:none;border:1px solid #ffffff1f;background:#ffffff08;color:#d9cbe2;border-radius:999px;padding:8px 14px;font:600 12px Cairo;cursor:pointer;transition:.2s;white-space:nowrap}
+.admin-tab:hover{background:#ffffff14;color:#fff}
+.admin-tab.active{background:linear-gradient(110deg,#ffd4e5,#ff82b8 60%,#e98acb);color:#321226;border-color:transparent;box-shadow:0 6px 20px #ee64a844}
+.admin-body{flex:1;overflow-y:auto;padding:20px 20px 14px}
+.admin-pane{display:none}
+.admin-pane.active{display:block;animation:adminFade .25s ease}
+@keyframes adminFade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.admin-pane-title{display:flex;align-items:center;gap:8px;font:700 22px Amiri;color:#ffe0ed;margin:0 0 4px}
+.admin-pane-sub{font-size:12px;color:#b9a9c5;line-height:1.9;margin:0 0 16px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.field{display:flex;flex-direction:column;gap:6px;text-align:right}
+.field.full{grid-column:1/-1}
+.field label{font-size:12px;color:#e6d6ee;font-weight:600}
+.field input,.field textarea{width:100%;background:#0d0a1c99;border:1px solid #ffffff22;color:white;border-radius:13px;padding:11px 13px;outline:none;transition:border-color .2s,box-shadow .2s;font-size:13px}
+.field input:focus,.field textarea:focus{border-color:var(--pink);box-shadow:0 0 0 3px #ff9fc926}
+.field input[type=date]{color-scheme:dark}
+.field textarea{min-height:96px;resize:vertical;line-height:1.9}
+.field textarea.md{min-height:110px}
+.field textarea.big{min-height:190px;font-size:14px}
+.field input::placeholder,.field textarea::placeholder{color:#8f82a0}
+.admin-section{margin-top:22px;padding-top:18px;border-top:1px dashed #ffffff1c}
+.admin-section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.admin-section-head h3{font:700 19px Amiri;color:#ffdaea;margin:0}
+.admin-add{border:1px dashed #ff9fc877;background:#ff9fc814;color:#ffd0e3;border-radius:12px;padding:8px 14px;font:600 12px Cairo;cursor:pointer;transition:.2s}
+.admin-add:hover{background:#ff9fc826}
+.letter-card,.list-card{background:#ffffff07;border:1px solid #ffffff17;border-radius:18px;padding:14px;margin-bottom:12px}
+.letter-card-head,.list-card-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.letter-card-head span,.list-card-head span{font-size:12px;color:#e8cfe8;font-weight:700;letter-spacing:.3px}
+.iconbtn{border:1px solid #ffffff26;background:#ffffff0d;color:#fff;border-radius:10px;padding:6px 11px;font-size:12px;cursor:pointer;transition:.2s;font-family:Cairo}
+.iconbtn:hover{background:#ff5e9d2b;border-color:#ff9fc877}
+.iconbtn:disabled{opacity:.35;cursor:not-allowed}
+.iconbtn.danger:hover{background:#ff3b5c33;border-color:#ff7b9077}
+.row-3{display:grid;grid-template-columns:86px 1fr;gap:10px}
+.uploadbox{display:flex;align-items:center;justify-content:center;gap:10px;text-align:center;border:1.5px dashed #ff9fc866;background:linear-gradient(135deg,#ff9fc810,#8b5cf610);border-radius:18px;padding:22px 16px;cursor:pointer;color:#ffd6e7;font-weight:600;font-size:13px;transition:.2s}
+.uploadbox:hover{background:linear-gradient(135deg,#ff9fc81c,#8b5cf61c);border-color:#ff9fc8aa}
+.uploadbox input{display:none}
+.filelist{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.fileitem{border:1px solid #ffffff20;background:#ffffff07;border-radius:16px;padding:9px;display:flex;flex-direction:column;gap:7px}
+.fileitem img{width:100%;height:110px;object-fit:cover;border-radius:10px}
+.fileitem input{width:100%;background:#0d0a1c99;color:white;border:1px solid #ffffff22;padding:8px 10px;border-radius:10px;outline:none;font-size:12px;text-align:center}
+.fileitem .iconbtn{text-align:center}
+.song-item{display:flex;align-items:center;gap:12px;background:#ffffff07;border:1px solid #ffffff17;border-radius:16px;padding:12px 14px;margin-bottom:10px;flex-wrap:wrap}
+.song-ico{width:42px;height:42px;flex:none;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,#ff8fbd33,#8b5cf633);font-size:20px;border:1px solid #ffffff1e}
+.song-info{flex:1;min-width:170px;display:flex;flex-direction:column;gap:5px}
+.song-info input{background:#0d0a1c99;border:1px solid #ffffff22;color:#fff;border-radius:10px;padding:8px 10px;outline:none;font-size:13px;width:100%}
+.song-info input:focus{border-color:var(--pink)}
+.song-meta{font-size:11px;color:#a999b8}
+.song-actions{display:flex;gap:7px}
+.url-add{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;margin-top:12px}
+.admin-savebar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:13px 20px;border-top:1px solid #ffffff14;background:#141024f2}
+.admin-savebar .save-hint{margin-right:auto}
+.admin-savebar .btn{font-size:13px;padding:12px 20px}
+.admin-savebar .btn[disabled]{opacity:.6;pointer-events:none}
+.toast{position:fixed;z-index:80;bottom:22px;left:50%;transform:translate(-50%,20px);opacity:0;background:#251b3b;border:1px solid #ffffff2b;padding:11px 17px;border-radius:30px;font-size:12px;transition:.3s;pointer-events:none;max-width:90vw;text-align:center}.toast.show{opacity:1;transform:translate(-50%,0)}
+@media(max-width:700px){.url-add{grid-template-columns:1fr}}
+@media(max-width:560px){#admin{padding:8px}.admin-top{padding:12px 14px}.admin-title h2{font-size:20px}.admin-badge{width:38px;height:38px;font-size:19px}.admin-body{padding:14px}.admin-savebar{padding:11px 14px}.admin-savebar .save-hint{display:none}.admin-savebar .btn{flex:1;justify-content:center}}
+
 @media(max-width:800px){nav{display:none}.grid{grid-template-columns:repeat(2,1fr)}.envelopes{grid-template-columns:repeat(2,1fr)}}
 @media(max-width:560px){section{min-height:auto;padding:100px 17px 70px}.hero{min-height:100svh}.counter{gap:6px}.unit{padding:13px 4px}.gallery{grid-template-columns:1fr 1fr}.photo{height:190px}.photo:first-child{grid-column:span 2;height:210px}.admin-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.filelist{grid-template-columns:repeat(2,1fr)}header{padding:11px 13px}.brand{font-size:20px}.smallbtn{padding:7px 10px}}
 </style>
@@ -53,7 +121,21 @@ footer{text-align:center;color:#aa9bb7;padding:35px;font-size:11px}.float{positi
 <section id="final"><div class="wrap"><div class="final-heart">♥</div><div class="eyebrow">ONE LAST THING</div><h2 id="finalHeading">وعد صغير</h2><div class="glass"><div class="final-text" id="finalText">يا مريم، أتمنى دايمًا تفضلي شايفة نفسك بعيني… جميلة، غالية، وتستاهلي كل حاجة حلوة في الدنيا.</div><div class="signature" id="finalSign">إنتِ حكاية حلوة يا قلبي ✨</div></div><button class="btn primary" style="margin-top:24px" onclick="heartRain()">اضغطي هنا عشان الدنيا تمطر قلوب ❤️</button><div style="margin-top:18px"><button class="smallbtn" onclick="secretSurprise()">♡ اضغطي على قلبي لوحدك ♡</button></div></div></section>
 <footer id="footer">صُنع بحب مخصوص لمريم ♡</footer>
 <div class="modal" id="surpriseModal" onclick="if(event.target===this)closeSurprise()"><div class="glass modalbox"><button class="close" onclick="closeSurprise()">×</button><div class="final-heart">💗</div><h2 id="surpriseTitle">سر صغير ليكي</h2><p class="letter" id="surpriseText">لو وصلتي لحد هنا، فعايزك تعرفي إنك غالية عندي أكتر من أي كلام… ودي هدية صغيرة من قلبي لقلبك.</p></div></div>
-<div id="admin"><div class="adminbox"><div class="adminhead"><h2>لوحة التحكم الخاصة بالموقع ⚙️</h2><button class="smallbtn" onclick="closeAdmin()">إغلاق ✕</button></div><p class="hint" id="cloudStatus">الموقع متصل بمزامنة Firebase عند تفعيل قاعدة البيانات والتخزين.</p><div class="admin-grid" id="textFields"></div><hr style="border-color:#ffffff20;margin:22px 0"><h3 style="font:700 22px Amiri;color:#ffdaea">عداد علاقتكم</h3><div class="admin-grid"><div class="field"><label>تاريخ بداية العلاقة</label><input type="date" id="startDate"></div><div class="field"><label>عنوان العداد</label><input id="counterTitleEdit"></div></div><p class="hint">تم ضبط البداية افتراضيًا على تاريخ قبل 3 سنوات من اليوم. غيّره للتاريخ الحقيقي عشان العداد يبقى دقيق.</p><hr style="border-color:#ffffff20;margin:22px 0"><h3 style="font:700 22px Amiri;color:#ffdaea">صور الذكريات 📸</h3><div class="field"><label>اختاري صور من جهازك (يمكن اختيار أكثر من صورة)</label><input type="file" id="photoUpload" accept="image/*" multiple></div><p class="hint">الصور تُضغط وتُحفظ في Firebase (Firestore) وتظهر لكل زوار الموقع بعد الضغط على حفظ.</p><div class="filelist" id="photoList"></div><div class="admin-actions"><button class="btn primary" onclick="saveAll()">حفظ كل التعديلات</button><button class="btn ghost" onclick="resetAll()">استعادة النصوص الافتراضية</button></div></div></div>
+<div id="admin" aria-hidden="true">
+  <div class="admin-shell">
+    <div class="admin-top">
+      <div class="admin-title"><span class="admin-badge">⚙️</span><div><h2>لوحة التحكم</h2><p id="cloudStatus">الموقع متصل بمزامنة Firebase…</p></div></div>
+      <button class="admin-close" onclick="closeAdmin()" title="إغلاق" aria-label="إغلاق">✕</button>
+    </div>
+    <div class="admin-tabs" id="adminTabs"></div>
+    <div class="admin-body" id="adminBody"></div>
+    <div class="admin-savebar">
+      <button class="btn primary" id="saveBtn" onclick="saveAll()">💾 حفظ كل التعديلات</button>
+      <button class="btn ghost" onclick="resetAll()">↺ استعادة النصوص الافتراضية</button>
+      <span class="hint save-hint">التعديلات بتظهر لكل الزوار بعد الحفظ</span>
+    </div>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 const $=id=>document.getElementById(id);
@@ -68,23 +150,37 @@ wishHeading:'أمنية بين النجوم',wishIntro:'اكتبي أمنية ن
 finalHeading:'وعد صغير',finalText:'يا مريم، أتمنى دايمًا تفضلي شايفة نفسك بعيني… جميلة، غالية، وتستاهلي كل حاجة حلوة في الدنيا.',finalSign:'إنتِ حكاية حلوة يا قلبي ✨',
 surpriseTitle:'سر صغير ليكي',surpriseText:'لو وصلتي لحد هنا، فعايزك تعرفي إنك غالية عندي أكتر من أي كلام… ودي هدية صغيرة من قلبي لقلبك.'
 };
-const LETTERS=[
+const DEFAULT_LETTERS=[
 'يا مريم…\n\nيمكن مش بعرف أرتّب الكلام كل مرة، بس في حاجة واحدة متأكد منها: إنك غالية عندي بطريقة أكبر من أي وصف.\n\nوحبيت أعملك العالم الصغير ده عشان أقولك إنك مميزة عندي.',
 'بحب ضحكتك، وتفاصيلك الصغيرة، والطريقة اللي وجودك بيخلّي بيها اليوم ألطف.\n\nيمكن حاجات كتير تبان بسيطة، بس هي عندي أجمل تفاصيل.',
 'ثلاث سنين فيهم أيام حلوة وأيام صعبة، ضحك وكلام وذكريات… وكل ده جزء من حكايتنا اللي أتمنى تفضل تكبر بالحب والاهتمام.',
 'أتمنى أفضل سبب صغير في ابتسامتك، وأكون دايمًا جنبك بالحب والصدق والحنية.\n\nكل سنة وإنتِ أقرب لقلبي يا قلبي ❤️'
 ];
-const REASONS=[['✨','روحك الحلوة','الطاقة الجميلة اللي بتسيبيها في أي مكان.'],['🌷','طيبة قلبك','الحنية اللي فيكي والاهتمام بالتفاصيل.'],['🌙','وجودك','مجرد إنك موجودة بيخلّي حاجات كتير أهدى.'],['💗','ضحكتك','تفصيلة صغيرة، بس قادرة تغيّر يوم كامل.']];
-const NOTES=[['💌','لما تكوني زعلانة','خدي نفس يا قلبي… ومهما كان اليوم تقيل، افتكري إنك مش مطالبة تكوني قوية طول الوقت. من حقك ترتاحي وتاخدي وقتك. أتمنى أكون دايمًا مساحة أمان وراحة ليكي.'],['💕','لما تشتاقيلي','بصي للسما… يمكن نكون بعيد عن بعض في اللحظة دي، بس في نفس السما نجوم كتير بتفكّرني إن المسافات مش بتغيّر مكانة حد في القلب. ببعتلك حضن كبير من هنا.'],['🌸','لما تنسي إنك جميلة','إنتِ مش جميلة بس في شكلك؛ إنتِ جميلة في روحك، في طريقتك، في قلبك، وفي التفاصيل اللي يمكن إنتِ مش واخدة بالك منها. متقلليش أبدًا من نفسك يا مريم.'],['⭐','لما تحتاجي تبتسمي','مهمتك دلوقتي بسيطة: ابتسمي ولو ابتسامة صغيرة 😊 لأن في حد بيتمنى يشوفك مبسوطة وبيحب يشوف النور اللي في عينيكي.']];
+const DEFAULT_REASONS=[['✨','روحك الحلوة','الطاقة الجميلة اللي بتسيبيها في أي مكان.'],['🌷','طيبة قلبك','الحنية اللي فيكي والاهتمام بالتفاصيل.'],['🌙','وجودك','مجرد إنك موجودة بيخلّي حاجات كتير أهدى.'],['💗','ضحكتك','تفصيلة صغيرة، بس قادرة تغيّر يوم كامل.']];
+const DEFAULT_NOTES=[['💌','لما تكوني زعلانة','خدي نفس يا قلبي… ومهما كان اليوم تقيل، افتكري إنك مش مطالبة تكوني قوية طول الوقت. من حقك ترتاحي وتاخدي وقتك. أتمنى أكون دايمًا مساحة أمان وراحة ليكي.'],['💕','لما تشتاقيلي','بصي للسما… يمكن نكون بعيد عن بعض في اللحظة دي، بس في نفس السما نجوم كتير بتفكّرني إن المسافات مش بتغيّر مكانة حد في القلب. ببعتلك حضن كبير من هنا.'],['🌸','لما تنسي إنك جميلة','إنتِ مش جميلة بس في شكلك؛ إنتِ جميلة في روحك، في طريقتك، في قلبك، وفي التفاصيل اللي يمكن إنتِ مش واخدة بالك منها. متقلليش أبدًا من نفسك يا مريم.'],['⭐','لما تحتاجي تبتسمي','مهمتك دلوقتي بسيطة: ابتسمي ولو ابتسامة صغيرة 😊 لأن في حد بيتمنى يشوفك مبسوطة وبيحب يشوف النور اللي في عينيكي.']];
 const TEXT_KEYS=Object.keys(DEFAULT);
 let custom={},photos=[],cloudPhotoData={},letterPage=0,startDate='2023-12-28';
+let LETTERS=DEFAULT_LETTERS.slice(),REASONS=DEFAULT_REASONS.map(x=>x.slice()),NOTES=DEFAULT_NOTES.map(x=>x.slice()),songs=[];
 function load(){try{custom=JSON.parse(localStorage.getItem('maryamTexts')||'{}');photos=JSON.parse(localStorage.getItem('maryamPhotos')||'[]');startDate=localStorage.getItem('maryamStart')||startDate}catch(e){custom={};photos=[]}}
 function val(k){return custom[k]??DEFAULT[k]}
-function apply(){TEXT_KEYS.forEach(k=>{let el=document.getElementById(k);if(el)el.textContent=val(k)});renderGallery();renderReasons();renderNotes();renderLetter();$('startDate').value=startDate;$('counterTitleEdit').value=val('counterHeading');$('footer').textContent='صُنع بحب مخصوص لـ '+val('heroName')+' ♡'}
+function syncContent(){
+  const ls=Array.isArray(custom.letters)?custom.letters.filter(x=>typeof x==='string'&&x.trim()):[];
+  LETTERS=ls.length?ls.slice():DEFAULT_LETTERS.slice();
+  REASONS=(Array.isArray(custom.reasons)&&custom.reasons.length?custom.reasons:DEFAULT_REASONS).map(x=>Array.isArray(x)?[x[0]||'✨',x[1]||'',x[2]||'']:[x.e||'✨',x.t||'',x.x||'']);
+  NOTES=(Array.isArray(custom.notes)&&custom.notes.length?custom.notes:DEFAULT_NOTES).map(x=>Array.isArray(x)?[x[0]||'💌',x[1]||'',x[2]||'']:[x.e||'💌',x.t||'',x.x||'']);
+  if(letterPage>=LETTERS.length)letterPage=0;
+}
+function apply(){
+  syncContent();
+  TEXT_KEYS.forEach(k=>{let el=document.getElementById(k);if(el)el.textContent=val(k)});
+  renderGallery();renderReasons();renderNotes();renderLetter();updateLetterNav();
+  $('footer').textContent='صُنع بحب مخصوص لـ '+val('heroName')+' ♡';
+  syncSongsPlayer();
+}
 function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
 window.addEventListener('scroll',()=>{let m=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(m?scrollY/m*100:0)+'%'});
-let letterInView=false,letterStarted=false,revealDone=false,revealTimer=null,revealTotal=0,letterRendered=-1;
-const letterObserver=new IntersectionObserver(entries=>{entries.forEach(en=>{letterInView=en.isIntersecting;if(letterInView&&!letterStarted&&letterRendered>=0)startLetterReveal()})},{threshold:.25});
+let letterInView=false,letterStarted=false,revealDone=false,revealTimer=null,revealTotal=0,letterRendered=null;
+const letterObserver=new IntersectionObserver(entries=>{entries.forEach(en=>{letterInView=en.isIntersecting;if(letterInView&&!letterStarted&&letterRendered!==null)startLetterReveal()})},{threshold:.25});
 letterObserver.observe(document.getElementById('letter'));
 function updateLetterNav(){
   $('letterDots').innerHTML=LETTERS.map((_,i)=>`<span class="dot ${i===letterPage?'active':''}"></span>`).join('');
@@ -92,8 +188,9 @@ function updateLetterNav(){
   $('nextLetter').textContent=(letterStarted&&!revealDone)?'تخطي النص ⏩':(letterPage===LETTERS.length-1?'إعادة من الأول ↺':'التالي ♥');
 }
 function renderLetter(){
-  if(letterRendered===letterPage)return;
-  letterRendered=letterPage;
+  const key=letterPage+'\u0001'+LETTERS[letterPage];
+  if(letterRendered===key)return;
+  letterRendered=key;
   clearTimeout(revealTimer);revealTimer=null;letterStarted=false;revealDone=false;
   const body=$('letterBody');body.classList.remove('reveal','instant');
   let html='',delay=0;
@@ -133,9 +230,10 @@ function nextPage(){
   else{letterPage=0;renderLetter();showToast('كل كلمة في الرسالة ليكي ❤️')}
 }
 function prevPage(){if(letterPage>0){letterPage--;renderLetter()}}
-function renderReasons(){$('reasonGrid').innerHTML=REASONS.map(x=>`<div class="card" onclick="showToast('${x[2]}')"><div class="emoji">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}
-function renderNotes(){$('envelopeGrid').innerHTML=NOTES.map((x,i)=>`<div class="card" onclick="openNote(${i})"><div class="emoji">${x[0]}</div><h3>${x[1]}</h3><p>افتحي رسالتك ♡</p></div>`).join('')}
-function openNote(i){$('noteTitle').textContent=NOTES[i][1];$('noteText').textContent=NOTES[i][2];$('notePreview').classList.add('show');$('notePreview').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function renderReasons(){$('reasonGrid').innerHTML=REASONS.map((x,i)=>`<div class="card" onclick="showReason(${i})"><div class="emoji">${escapeHtml(x[0])}</div><h3>${escapeHtml(x[1])}</h3><p>${escapeHtml(x[2])}</p></div>`).join('')}
+function showReason(i){if(REASONS[i])showToast(REASONS[i][2])}
+function renderNotes(){$('envelopeGrid').innerHTML=NOTES.map((x,i)=>`<div class="card" onclick="openNote(${i})"><div class="emoji">${escapeHtml(x[0])}</div><h3>${escapeHtml(x[1])}</h3><p>افتحي رسالتك ♡</p></div>`).join('')}
+function openNote(i){const n=NOTES[i];if(!n)return;$('noteTitle').textContent=n[1];$('noteText').textContent=n[2];$('notePreview').classList.add('show');$('notePreview').scrollIntoView({behavior:'smooth',block:'nearest'})}
 function photoSrc(p){return p.url||p.data||cloudPhotoData[p.id]||''}
 function renderGallery(){let g=$('galleryGrid');let list=photos.map((p,i)=>({p,i})).filter(x=>photoSrc(x.p));if(!list.length){g.innerHTML=['🌌','🌙','🌹'].map((e,i)=>`<div class="photo"><span class="placeholder">${e}</span><span class="caption">${['حكايتنا','ليالينا','أجمل تفاصيلنا'][i]}</span></div>`).join('');return}g.innerHTML=list.map(({p,i})=>`<div class="photo"><img src="${photoSrc(p)}" alt="ذكرى ${i+1}"><span class="caption">${escapeHtml(p.name||'ذكرى حلوة')}</span></div>`).join('')}
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
@@ -145,25 +243,259 @@ function heartRain(){let symbols=['♡','♥','✦','✨','💗','🌸'];for(let
 function sendWish(){let v=$('wishInput').value.trim();if(!v){showToast('اكتبي أمنيتك الأول يا مريم 💗');return}$('wishResult').textContent='أمنيتك طلعت للسما… يا رب تلاقي طريقها للنور ✨';$('wishInput').value='';heartRain()}
 function secretSurprise(){$('surpriseModal').classList.add('show');heartRain()}function closeSurprise(){$('surpriseModal').classList.remove('show')}
 let toastTimer;function showToast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
-/* Admin text editor */
-function openAdmin(){if(sessionStorage.getItem('maryamAdmin')!=='yes'){let pass=prompt('اكتبي كلمة مرور لوحة التحكم');if(pass!=='Maro'){if(pass!==null)showToast('كلمة المرور غير صحيحة');return}sessionStorage.setItem('maryamAdmin','yes')} $('admin').style.display='block';buildEditor();renderPhotoAdmin()}function closeAdmin(){$('admin').style.display='none'}
-function buildEditor(){let labels={heroName:'الاسم',heroText:'الجملة الرئيسية',letterHeading:'عنوان الرسالة',letterIntro:'مقدمة الرسالة',letterSign:'توقيع الرسالة',counterHeading:'عنوان العداد',counterIntro:'مقدمة العداد',counterFoot:'خاتمة العداد',galleryHeading:'عنوان الصور',galleryIntro:'وصف الصور',reasonsHeading:'عنوان تفاصيلها',reasonsIntro:'وصف التفاصيل',secretHeading:'عنوان الخطابات',secretIntro:'وصف الخطابات',wishHeading:'عنوان الأمنية',wishIntro:'وصف الأمنية',finalHeading:'عنوان النهاية',finalText:'رسالة النهاية',finalSign:'توقيع النهاية',surpriseTitle:'عنوان المفاجأة',surpriseText:'نص المفاجأة'};$('textFields').innerHTML=TEXT_KEYS.map(k=>`<div class="field ${['heroText','finalText','surpriseText'].includes(k)?'full':''}"><label>${labels[k]||k}</label>${['heroText','finalText','surpriseText'].includes(k)?`<textarea data-key="${k}">${escapeHtml(val(k))}</textarea>`:`<input data-key="${k}" value="${escapeHtml(val(k))}">`}</div>`).join('')}
-async function saveAll(){document.querySelectorAll('[data-key]').forEach(el=>custom[el.dataset.key]=el.value);startDate=$('startDate').value||startDate;custom.counterHeading=$('counterTitleEdit').value||custom.counterHeading;try{localStorage.setItem('maryamTexts',JSON.stringify(custom));localStorage.setItem('maryamStart',startDate);try{localStorage.setItem('maryamPhotos',JSON.stringify(photos))}catch(e){}apply();updateCounter();if(window.saveMaryamCloudState){await window.saveMaryamCloudState();showToast('اتحفظت التعديلات والصور على السحابة ❤️')}else{showToast('اتحفظت محليًا؛ فعّل Firebase لإظهارها لكل الناس')}}catch(e){showToast('حصلت مشكلة أثناء الحفظ')}}
-async function resetAll(){if(!confirm('ترجعي النصوص الافتراضية؟ الصور وتاريخ العداد لن يتغيروا.'))return;custom={};localStorage.removeItem('maryamTexts');apply();buildEditor();if(window.saveMaryamCloudState)await window.saveMaryamCloudState();showToast('رجعنا النصوص الافتراضية')}
-function renderPhotoAdmin(){$('photoList').innerHTML=photos.map((p,i)=>`<div class="fileitem"><img src="${photoSrc(p)}"><input style="width:100%;margin-top:6px;background:#ffffff0d;color:white;border:1px solid #ffffff25;padding:6px;border-radius:7px" value="${escapeHtml(p.name||'')}" placeholder="اسم الذكرى" onchange="photos[${i}].name=this.value"><button class="smallbtn" onclick="removePhoto(${i})">حذف الصورة</button></div>`).join('')}
+/* ===== Admin panel ===== */
+const FIELD_LABELS={heroName:'الاسم',heroText:'الجملة الرئيسية',letterHeading:'عنوان الرسالة',letterIntro:'مقدمة الرسالة',letterSign:'توقيع الرسالة',counterHeading:'عنوان العداد',counterIntro:'مقدمة العداد',counterFoot:'خاتمة العداد',galleryHeading:'عنوان الصور',galleryIntro:'وصف الصور',reasonsHeading:'عنوان التفاصيل',reasonsIntro:'وصف التفاصيل',secretHeading:'عنوان الخطابات',secretIntro:'وصف الخطابات',wishHeading:'عنوان الأمنية',wishIntro:'وصف الأمنية',finalHeading:'عنوان النهاية',finalText:'رسالة النهاية',finalSign:'توقيع النهاية',surpriseTitle:'عنوان المفاجأة',surpriseText:'نص المفاجأة'};
+const LONG_KEYS=['heroText','letterIntro','counterIntro','counterFoot','galleryIntro','reasonsIntro','secretIntro','wishIntro','finalText','surpriseText'];
+const ADMIN_TABS=[
+  {id:'home',icon:'🏠',title:'الرئيسية',sub:'الاسم والجملة اللي بتظهر أول ما الموقع يفتح.',fields:['heroName','heroText']},
+  {id:'letter',icon:'💌',title:'الرسالة',sub:'عنوان الرسالة وتوقيعها، وكل صفحات الرسالة. اقسمي كلامك براحتك على صفحات قد ما تحبي.',fields:['letterHeading','letterIntro','letterSign'],letters:true},
+  {id:'counter',icon:'⏳',title:'العداد',sub:'تاريخ بداية الحكاية وعناوين العداد.',fields:['counterHeading','counterIntro','counterFoot'],date:true},
+  {id:'photos',icon:'📸',title:'الصور',sub:'عنوان معرض الصور ورفع صور الذكريات.',fields:['galleryHeading','galleryIntro'],photos:true},
+  {id:'reasons',icon:'✨',title:'تفاصيلك',sub:'الكروت اللي بتحكي حاجات بحبها فيكي.',fields:['reasonsHeading','reasonsIntro'],reasons:true},
+  {id:'notes',icon:'✉️',title:'الخطابات',sub:'الظروف الصغيرة والرسايل اللي جواها.',fields:['secretHeading','secretIntro'],notes:true},
+  {id:'end',icon:'🌙',title:'الأمنية والنهاية',sub:'قسم الأمنية وآخر رسالة والمفاجأة.',fields:['wishHeading','wishIntro','finalHeading','finalText','finalSign','surpriseTitle','surpriseText']},
+  {id:'songs',icon:'🎵',title:'الموسيقى',sub:'أغاني الخلفية اللي بتشتغل لما الزائرة تضغط زر الموسيقى.',songs:true}
+];
+let adminSongs=[],pendingSongData={},activeAdminTab='home';
+function openAdmin(){
+  if(sessionStorage.getItem('maryamAdmin')!=='yes'){let pass=prompt('اكتبي كلمة مرور لوحة التحكم');if(pass!=='Maro'){if(pass!==null)showToast('كلمة المرور غير صحيحة');return}sessionStorage.setItem('maryamAdmin','yes')}
+  pendingSongData={};stopPreview();
+  $('admin').classList.add('open');$('admin').style.display='flex';document.body.style.overflow='hidden';
+  buildEditor();
+}
+function closeAdmin(){stopPreview();$('admin').classList.remove('open');$('admin').style.display='none';document.body.style.overflow='';}
+function autoGrow(el){el.style.height='auto';const min=el.classList.contains('big')?190:(el.classList.contains('md')?110:96);el.style.height=Math.max(min,el.scrollHeight+2)+'px';}
+$('adminBody').addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')autoGrow(e.target)});
+function fieldHtml(k){
+  const long=LONG_KEYS.includes(k),v=val(k);
+  return `<div class="field ${long?'full':''}"><label>${FIELD_LABELS[k]||k}</label>${long?`<textarea class="md" data-key="${k}" rows="4">${escapeHtml(v)}</textarea>`:`<input data-key="${k}" value="${escapeHtml(v)}">`}</div>`;
+}
+function pageCardHtml(text,i){return `<div class="letter-card"><div class="letter-card-head"><span class="letter-num">الصفحة ${i+1}</span><button class="iconbtn danger" onclick="removeLetterPage(this)">🗑 حذف الصفحة</button></div><div class="field"><textarea class="big letter-page" rows="6" placeholder="اكتبي كلامك هنا…">${escapeHtml(text)}</textarea></div></div>`}
+function renumberLetterPages(){const cards=[...document.querySelectorAll('#letterPages .letter-card')];cards.forEach((c,i)=>{c.querySelector('.letter-num').textContent='الصفحة '+(i+1);c.querySelector('.iconbtn').disabled=cards.length<=1});}
+function addLetterPage(){const w=$('letterPages');if(!w)return;w.insertAdjacentHTML('beforeend',pageCardHtml('',w.children.length));renumberLetterPages();const ta=w.lastElementChild.querySelector('textarea');autoGrow(ta);ta.focus();w.lastElementChild.scrollIntoView({behavior:'smooth',block:'center'});}
+function removeLetterPage(btn){const w=$('letterPages');if(w.children.length<=1){showToast('لازم تفضل صفحة واحدة على الأقل');return}btn.closest('.letter-card').remove();renumberLetterPages();}
+function lettersEditorHtml(){return `<div class="admin-section"><div class="admin-section-head"><h3>صفحات الرسالة 💌</h3><button class="admin-add" onclick="addLetterPage()">＋ إضافة صفحة جديدة</button></div><p class="hint" style="margin:0 0 12px">كل صفحة بتظهر لوحدها والكلمات بتظهر واحدة واحدة. اكتبي براحتك، الصفحة بتطول تلقائيًا مع الكلام.</p><div id="letterPages"></div></div>`}
+function reasonRowHtml(x,i){return `<div class="list-card reason-row"><div class="list-card-head"><span class="row-num">سبب ${i+1}</span><button class="iconbtn danger" onclick="removeListRow(this,'reasonRows','سبب')">🗑 حذف</button></div><div class="row-3"><div class="field"><label>الإيموجي</label><input class="r-emoji" value="${escapeHtml(x[0]||'✨')}" maxlength="6"></div><div class="field"><label>العنوان</label><input class="r-title" value="${escapeHtml(x[1]||'')}" placeholder="مثلاً: ضحكتك"></div></div><div class="field" style="margin-top:10px"><label>الوصف</label><textarea class="r-text md" rows="2" placeholder="وصف قصير…">${escapeHtml(x[2]||'')}</textarea></div></div>`}
+function addReasonRow(){const w=$('reasonRows');if(!w)return;w.insertAdjacentHTML('beforeend',reasonRowHtml(['✨','',''],w.children.length));renumberRows('reasonRows','سبب');const t=w.lastElementChild.querySelector('textarea');autoGrow(t);w.lastElementChild.querySelector('.r-title').focus();}
+function reasonsEditorHtml(){return `<div class="admin-section"><div class="admin-section-head"><h3>أسباب بحبها فيكي ✨</h3><button class="admin-add" onclick="addReasonRow()">＋ إضافة سبب</button></div><div id="reasonRows"></div></div>`}
+function noteRowHtml(x,i){return `<div class="list-card note-row"><div class="list-card-head"><span class="row-num">خطاب ${i+1}</span><button class="iconbtn danger" onclick="removeListRow(this,'noteRows','خطاب')">🗑 حذف</button></div><div class="row-3"><div class="field"><label>الإيموجي</label><input class="n-emoji" value="${escapeHtml(x[0]||'💌')}" maxlength="6"></div><div class="field"><label>العنوان (متى تفتحه؟)</label><input class="n-title" value="${escapeHtml(x[1]||'')}" placeholder="مثلاً: لما تكوني زعلانة"></div></div><div class="field" style="margin-top:10px"><label>نص الخطاب</label><textarea class="n-text md" rows="4" placeholder="اكتبي خطابك هنا…">${escapeHtml(x[2]||'')}</textarea></div></div>`}
+function addNoteRow(){const w=$('noteRows');if(!w)return;w.insertAdjacentHTML('beforeend',noteRowHtml(['💌','',''],w.children.length));renumberRows('noteRows','خطاب');const t=w.lastElementChild.querySelector('textarea');autoGrow(t);w.lastElementChild.querySelector('.n-title').focus();}
+function notesEditorHtml(){return `<div class="admin-section"><div class="admin-section-head"><h3>الخطابات الصغيرة ✉️</h3><button class="admin-add" onclick="addNoteRow()">＋ إضافة خطاب</button></div><div id="noteRows"></div></div>`}
+function removeListRow(btn,wrapId,label){const w=$(wrapId);if(!w)return;if(w.children.length<=1){showToast('لازم يفضل عنصر واحد على الأقل');return}btn.closest('.list-card').remove();renumberRows(wrapId,label);}
+function renumberRows(wrapId,label){[...$(wrapId).children].forEach((c,i)=>{const n=c.querySelector('.row-num');if(n)n.textContent=label+' '+(i+1)})}
+function photosEditorHtml(){return `<div class="admin-section"><div class="admin-section-head"><h3>صور الذكريات 📸</h3></div><label class="uploadbox">📤 <span>اضغطي هنا لاختيار صور من جهازك (يمكن اختيار أكثر من صورة)</span><input type="file" id="photoUpload" accept="image/*" multiple></label><p class="hint" style="margin-top:8px">الصور تُضغط تلقائيًا وتُحفظ في Firebase وتظهر لكل الزوار بعد الضغط على «حفظ كل التعديلات».</p><div class="filelist" id="photoList"></div></div>`}
+function songsEditorHtml(){return `<div class="admin-section"><div class="admin-section-head"><h3>أغاني الخلفية 🎵</h3></div><p class="hint" style="margin:0 0 12px">أضيفي أغنية أو أكتر من جهازك (حجم الأغنية حتى 8 ميجا). الأغاني بتشتغل لما الزائرة تضغط زر «♫ الموسيقى»، وبالترتيب وبتتكرر لوحدها. لو مفيش أغاني هيشتغل لحن هادي افتراضي.</p><label class="uploadbox">🎧 <span>اضغطي هنا لاختيار ملف أغنية من جهازك (mp3 / m4a / wav / ogg)</span><input type="file" id="songUpload" accept="audio/*"></label><div class="url-add"><div class="field"><label>أو رابط أغنية مباشر (اختياري)</label><input id="songUrl" placeholder="https://example.com/song.mp3" dir="ltr"></div><div class="field"><label>اسم الأغنية</label><input id="songUrlName" placeholder="مثلاً: أغنيتنا المفضلة"></div><button class="btn ghost" style="align-self:end;height:44px" onclick="addSongFromUrl()">＋ إضافة الرابط</button></div><div id="songList" style="margin-top:16px"></div></div>`}
+function buildEditor(){
+  adminSongs=Array.isArray(songs)?songs.map(s=>({...s})):[];
+  Object.keys(pendingSongData).forEach(id=>{if(!adminSongs.some(s=>s.id===id))delete pendingSongData[id]});
+  let tabs='',panes='';
+  ADMIN_TABS.forEach(t=>{
+    tabs+=`<button class="admin-tab${t.id===activeAdminTab?' active':''}" data-tab="${t.id}" onclick="switchAdminTab('${t.id}')">${t.icon} ${t.title}</button>`;
+    let body='';
+    if(t.date)body+=`<div class="admin-grid"><div class="field"><label>تاريخ بداية العلاقة</label><input type="date" id="startDate" value="${escapeHtml(startDate)}"></div></div><p class="hint" style="margin-top:8px">العداد بيحسب من التاريخ ده لحد دلوقتي.</p>`;
+    if(t.fields)body+=`<div class="admin-grid" style="margin-top:${body?'16px':'0'}">`+t.fields.map(k=>fieldHtml(k)).join('')+`</div>`;
+    if(t.letters)body+=lettersEditorHtml();
+    if(t.photos)body+=photosEditorHtml();
+    if(t.reasons)body+=reasonsEditorHtml();
+    if(t.notes)body+=notesEditorHtml();
+    if(t.songs)body+=songsEditorHtml();
+    panes+=`<div class="admin-pane${t.id===activeAdminTab?' active':''}" id="pane-${t.id}"><h3 class="admin-pane-title">${t.icon} ${t.title}</h3><p class="admin-pane-sub">${t.sub}</p>${body}</div>`;
+  });
+  $('adminTabs').innerHTML=tabs;
+  $('adminBody').innerHTML=panes;
+  const lp=$('letterPages');if(lp){lp.innerHTML=LETTERS.map(pageCardHtml).join('');renumberLetterPages()}
+  const rr=$('reasonRows');if(rr)rr.innerHTML=REASONS.map(reasonRowHtml).join('');
+  const nr=$('noteRows');if(nr)nr.innerHTML=NOTES.map(noteRowHtml).join('');
+  const pu=$('photoUpload');if(pu)pu.addEventListener('change',onPhotoUpload);
+  const su=$('songUpload');if(su)su.addEventListener('change',onSongUpload);
+  renderPhotoAdmin();renderSongsAdmin();
+  const pane=document.querySelector('.admin-pane.active');if(pane)pane.querySelectorAll('textarea').forEach(autoGrow);
+}
+function switchAdminTab(id){
+  activeAdminTab=id;stopPreview();
+  document.querySelectorAll('#adminTabs .admin-tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));
+  document.querySelectorAll('.admin-pane').forEach(p=>p.classList.toggle('active',p.id==='pane-'+id));
+  const pane=$('pane-'+id);if(pane)pane.querySelectorAll('textarea').forEach(autoGrow);
+  $('adminBody').scrollTop=0;
+}
+
+async function saveAll(){
+  document.querySelectorAll('#adminBody [data-key]').forEach(el=>custom[el.dataset.key]=el.value);
+  const letterVals=[...document.querySelectorAll('#letterPages .letter-page')].map(t=>t.value.replace(/\r\n/g,'\n')).filter(v=>v.trim());
+  if(letterVals.length)custom.letters=letterVals;else delete custom.letters;
+  const reasonVals=[...document.querySelectorAll('#reasonRows .reason-row')].map(r=>[r.querySelector('.r-emoji').value.trim()||'✨',r.querySelector('.r-title').value.trim(),r.querySelector('.r-text').value.trim()]).filter(r=>r[1]||r[2]);
+  if(reasonVals.length)custom.reasons=reasonVals.map(r=>({e:r[0],t:r[1],x:r[2]}));else delete custom.reasons;
+  const noteVals=[...document.querySelectorAll('#noteRows .note-row')].map(r=>[r.querySelector('.n-emoji').value.trim()||'💌',r.querySelector('.n-title').value.trim(),r.querySelector('.n-text').value.trim()]).filter(r=>r[1]||r[2]);
+  if(noteVals.length)custom.notes=noteVals.map(r=>({e:r[0],t:r[1],x:r[2]}));else delete custom.notes;
+  const sd=$('startDate');if(sd&&sd.value)startDate=sd.value;
+  songs=adminSongs.map(s=>({...s}));
+  Object.keys(pendingSongData).forEach(id=>{if(!songs.some(s=>s.id===id))delete pendingSongData[id]});
+  const btn=$('saveBtn');
+  try{
+    try{localStorage.setItem('maryamTexts',JSON.stringify(custom));localStorage.setItem('maryamStart',startDate);localStorage.setItem('maryamPhotos',JSON.stringify(photos))}catch(e){}
+    apply();updateCounter();stopPreview();
+    if(btn){btn.disabled=true;btn.textContent='⏳ جاري الحفظ…'}
+    if(window.saveMaryamCloudState){await window.saveMaryamCloudState();showToast('اتحفظت كل التعديلات على السحابة ❤️')}
+    else showToast('اتحفظت محليًا فقط؛ فعّل Firebase لإظهارها لكل الناس');
+  }catch(e){console.error(e);showToast('حصلت مشكلة أثناء الحفظ — جرّبي تاني')}
+  finally{if(btn){btn.disabled=false;btn.textContent='💾 حفظ كل التعديلات'}}
+}
+async function resetAll(){
+  if(!confirm('ترجعي كل النصوص والرسالة والخطابات للنسخة الافتراضية؟ (الصور وتاريخ العداد والأغاني مش هيتغيروا)'))return;
+  custom={};try{localStorage.removeItem('maryamTexts')}catch(e){}
+  apply();buildEditor();
+  if(window.saveMaryamCloudState){try{await window.saveMaryamCloudState()}catch(e){console.error(e)}}
+  showToast('رجعنا النصوص الافتراضية');
+}
+function renderPhotoAdmin(){
+  const w=$('photoList');if(!w)return;
+  w.innerHTML=photos.map((p,i)=>`<div class="fileitem"><img src="${photoSrc(p)}" alt=""><input value="${escapeHtml(p.name||'')}" placeholder="اسم الذكرى" onchange="photos[${i}].name=this.value"><button class="iconbtn danger" onclick="removePhoto(${i})">🗑 حذف الصورة</button></div>`).join('');
+}
 function removePhoto(i){photos.splice(i,1);renderPhotoAdmin();renderGallery()}
 function newPhotoId(){return 'p_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
-$('photoUpload').addEventListener('change',async e=>{let files=[...e.target.files];for(let f of files){if(!f.type.startsWith('image/'))continue;try{let data=await compressImage(f);photos.push({id:newPhotoId(),data,name:f.name.replace(/\.[^.]+$/,'')});}catch(err){showToast('تعذر إضافة صورة؛ جرّبي صورة أصغر')}}renderPhotoAdmin();renderGallery();e.target.value=''});
+async function onPhotoUpload(e){
+  let files=[...e.target.files];
+  for(let f of files){if(!f.type.startsWith('image/'))continue;try{let data=await compressImage(f);photos.push({id:newPhotoId(),data,name:f.name.replace(/\.[^.]+$/,'')})}catch(err){showToast('تعذر إضافة صورة؛ جرّبي صورة أصغر')}}
+  renderPhotoAdmin();renderGallery();e.target.value='';
+  if(files.length)showToast('الصورة اتضافت — اضغطي «حفظ كل التعديلات»');
+}
 function compressImage(file){return new Promise((resolve,reject)=>{let reader=new FileReader();reader.onerror=reject;reader.onload=()=>{let im=new Image();im.onerror=reject;im.onload=()=>{let max=1100,scale=Math.min(1,max/Math.max(im.width,im.height)),c=document.createElement('canvas'),w=Math.round(im.width*scale),h=Math.round(im.height*scale),q=.76,data='';for(let k=0;k<8;k++){c.width=w;c.height=h;c.getContext('2d').drawImage(im,0,0,w,h);data=c.toDataURL('image/jpeg',q);if(data.length<=650000||w<200)break;w=Math.round(w*.8);h=Math.round(h*.8);q=Math.max(.5,q-.06)}resolve(data)};im.src=reader.result};reader.readAsDataURL(file)})}
-/* ambient synthesized pad, user initiated */
-let audio=null,master=null,on=false;function toggleMusic(){if(!audio){let AC=window.AudioContext||window.webkitAudioContext;if(!AC){showToast('المتصفح لا يدعم الصوت');return}audio=new AC();master=audio.createGain();master.gain.value=.0001;master.connect(audio.destination);[196,246.94,293.66,392].forEach((f,i)=>{let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.value=[.16,.1,.075,.045][i];o.connect(g);g.connect(master);o.start()});on=true;master.gain.setTargetAtTime(.035,audio.currentTime,1)}else{on=!on;if(on){audio.resume();master.gain.setTargetAtTime(.035,audio.currentTime,1)}else master.gain.setTargetAtTime(.0001,audio.currentTime,.5)}$('musicBtn').textContent=on?'♫ إيقاف':'♫ الموسيقى'}$('musicBtn').addEventListener('click',toggleMusic);
+/* ===== Songs admin ===== */
+let previewEl=null,previewId=null;
+function newSongId(){return 's_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,7)}
+function fmtSize(b){return b>=1048576?(b/1048576).toFixed(1)+' م.ب':Math.max(1,Math.round(b/1024))+' ك.ب'}
+function renderSongsAdmin(){
+  const w=$('songList');if(!w)return;
+  if(!adminSongs.length){w.innerHTML='<p class="hint">لسه مفيش أغاني مضافة — الموقع هيشتغل باللحن الهادي الافتراضي.</p>';return}
+  w.innerHTML=adminSongs.map((s,i)=>{
+    const meta=(s.url?'🔗 رابط مباشر':'📁 ملف مرفوع')+(s.size?' · '+fmtSize(s.size):'');
+    return `<div class="song-item"><div class="song-ico">🎵</div><div class="song-info"><input value="${escapeHtml(s.name||'')}" placeholder="اسم الأغنية" oninput="adminSongs[${i}].name=this.value"><span class="song-meta">${meta}</span></div><div class="song-actions"><button class="iconbtn" data-act="preview" onclick="previewSong(${i},this)">▶ سماع</button><button class="iconbtn danger" onclick="removeSong(${i})">🗑 حذف</button></div></div>`;
+  }).join('');
+}
+function stopPreview(){
+  if(previewEl){try{previewEl.pause()}catch(e){};previewEl=null}
+  previewId=null;
+  document.querySelectorAll('#songList [data-act="preview"]').forEach(b=>b.textContent='▶ سماع');
+}
+function chunksToBlobUrl(chunks,mime){
+  const parts=chunks.map(b64=>{const bin=atob(b64),a=new Uint8Array(bin.length);for(let k=0;k<bin.length;k++)a[k]=bin.charCodeAt(k);return a});
+  return URL.createObjectURL(new Blob(parts,{type:mime||'audio/mpeg'}));
+}
+function fileToBase64Chunks(file,chunkSize=368640){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();reader.onerror=reject;
+    reader.onload=()=>{try{
+      const bytes=new Uint8Array(reader.result),chunks=[];
+      for(let off=0;off<bytes.length;off+=chunkSize){
+        const sub=bytes.subarray(off,Math.min(off+chunkSize,bytes.length));let bin='';
+        for(let i=0;i<sub.length;i+=0x8000)bin+=String.fromCharCode.apply(null,sub.subarray(i,i+0x8000));
+        chunks.push(btoa(bin));
+      }
+      resolve(chunks);
+    }catch(err){reject(err)}};
+    reader.readAsArrayBuffer(file);
+  });
+}
+async function onSongUpload(e){
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  if(!f.type.startsWith('audio/')&&!/\.(mp3|m4a|ogg|wav|aac|opus|flac)$/i.test(f.name)){showToast('اختاري ملف صوتي');return}
+  if(f.size>8*1024*1024){showToast('الأغنية أكبر من 8 ميجا، اختاري ملف أصغر');return}
+  showToast('جاري تجهيز الأغنية…');
+  try{
+    const chunks=await fileToBase64Chunks(f),id=newSongId();
+    pendingSongData[id]={mime:f.type||'audio/mpeg',size:f.size,chunks};
+    adminSongs.push({id,name:f.name.replace(/\.[^.]+$/,''),mime:f.type||'audio/mpeg',size:f.size,chunks:chunks.length});
+    renderSongsAdmin();showToast('الأغنية جاهزة — اضغطي «حفظ كل التعديلات»');
+  }catch(err){console.error(err);showToast('تعذر قراءة ملف الأغنية')}
+}
+function addSongFromUrl(){
+  const u=$('songUrl'),n=$('songUrlName');if(!u)return;
+  const url=u.value.trim();
+  if(!/^https?:\/\//i.test(url)){showToast('اكتبي رابط مباشر صحيح يبدأ بـ http أو https');return}
+  let name=n.value.trim();
+  if(!name){try{name=decodeURIComponent(url.split('?')[0].split('/').pop()||'')}catch(e){}}
+  adminSongs.push({id:newSongId(),name:name||'أغنية',url});
+  u.value='';n.value='';renderSongsAdmin();showToast('الرابط اتضاف — اضغطي «حفظ كل التعديلات»');
+}
+function removeSong(i){stopPreview();const s=adminSongs[i];if(s&&pendingSongData[s.id])delete pendingSongData[s.id];adminSongs.splice(i,1);renderSongsAdmin();}
+async function previewSong(i,btn){
+  const s=adminSongs[i];if(!s)return;
+  if(previewId===s.id){stopPreview();return}
+  stopPreview();
+  let src='',tmpUrl='';
+  try{
+    if(s.url)src=s.url;
+    else if(pendingSongData[s.id]){src=tmpUrl=chunksToBlobUrl(pendingSongData[s.id].chunks,pendingSongData[s.id].mime)}
+    else if(window.loadMaryamSongUrl)src=await window.loadMaryamSongUrl(s);
+    else throw new Error('no loader');
+    if(!src)return;
+    previewEl=new Audio(src);previewId=s.id;
+    previewEl.addEventListener('ended',()=>{if(previewId===s.id)stopPreview()});
+    await previewEl.play();btn.textContent='⏸ إيقاف';
+  }catch(err){console.error(err);showToast('تعذر تشغيل المعاينة')}
+}
+
+/* ===== Music: playlist from Firebase, fallback to ambient pad ===== */
+let playerEl=null,currentSongId=null,musicOn=false,musicLoading=false,synth=null,synthMaster=null,synthOn=false;
+function playableSongs(){return (Array.isArray(songs)?songs:[]).filter(s=>s&&(s.url||(s.chunks&&s.chunks>0)))}
+function updateMusicBtn(){const b=$('musicBtn');if(!b)return;b.textContent=musicLoading?'⏳ جاري التحميل…':(musicOn||synthOn)?'♫ إيقاف':'♫ الموسيقى';b.classList.toggle('playing',musicOn||synthOn)}
+function ensurePlayer(){
+  if(playerEl)return playerEl;
+  playerEl=new Audio();playerEl.preload='auto';
+  playerEl.addEventListener('ended',()=>{const list=playableSongs();if(!list.length){musicOn=false;updateMusicBtn();return}const cur=list.findIndex(s=>s.id===currentSongId);playSongAt((cur+1)%list.length)});
+  playerEl.addEventListener('error',()=>{if(musicOn||musicLoading){musicOn=false;musicLoading=false;updateMusicBtn();showToast('تعذر تشغيل الأغنية')}});
+  return playerEl;
+}
+async function playSongAt(i){
+  const list=playableSongs(),s=list[i];if(!s)return;
+  musicLoading=true;updateMusicBtn();
+  try{
+    let src=s.url;
+    if(!src){if(!window.loadMaryamSongUrl)throw new Error('audio loader unavailable');src=await window.loadMaryamSongUrl(s)}
+    const el=ensurePlayer();
+    if(currentSongId!==s.id||!el.getAttribute('src')){el.src=src;currentSongId=s.id}
+    el.currentTime=0;
+    await el.play();
+    musicOn=true;showToast('♫ بتشتغل دلوقتي: '+(s.name||'أغنية'));
+  }catch(e){console.error(e);musicOn=false;showToast('تعذر تشغيل الأغنية، جرّبي تاني')}
+  musicLoading=false;updateMusicBtn();
+}
+async function toggleMusic(){
+  if(musicLoading)return;
+  const list=playableSongs();
+  if(list.length){
+    const el=ensurePlayer();
+    if(musicOn){el.pause();musicOn=false;updateMusicBtn();return}
+    const cur=list.findIndex(s=>s.id===currentSongId);
+    if(cur>=0&&el.getAttribute('src')){try{await el.play();musicOn=true}catch(e){showToast('تعذر تشغيل الأغنية')}updateMusicBtn();return}
+    await playSongAt(0);return;
+  }
+  if(!synth){
+    const AC=window.AudioContext||window.webkitAudioContext;if(!AC){showToast('المتصفح لا يدعم الصوت');return}
+    synth=new AC();synthMaster=synth.createGain();synthMaster.gain.value=.0001;synthMaster.connect(synth.destination);
+    [196,246.94,293.66,392].forEach((f,i)=>{const o=synth.createOscillator(),g=synth.createGain();o.type='sine';o.frequency.value=f;g.gain.value=[.16,.1,.075,.045][i];o.connect(g);g.connect(synthMaster);o.start()});
+    synthOn=true;synthMaster.gain.setTargetAtTime(.035,synth.currentTime,1);
+  }else{synthOn=!synthOn;if(synthOn){synth.resume();synthMaster.gain.setTargetAtTime(.035,synth.currentTime,1)}else synthMaster.gain.setTargetAtTime(.0001,synth.currentTime,.5)}
+  updateMusicBtn();
+}
+function syncSongsPlayer(){
+  const list=playableSongs();
+  if(playerEl&&currentSongId&&!list.some(s=>s.id===currentSongId)){
+    try{playerEl.pause()}catch(e){}
+    musicOn=false;currentSongId=null;
+    try{playerEl.removeAttribute('src');playerEl.load()}catch(e){}
+  }
+  updateMusicBtn();
+}
+$('musicBtn').addEventListener('click',toggleMusic);
+
 /* starfield */
 const cv=$('stars'),cx=cv.getContext('2d');let pts=[];function resize(){cv.width=innerWidth*devicePixelRatio;cv.height=innerHeight*devicePixelRatio;cx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);pts=Array.from({length:Math.min(180,Math.floor(innerWidth/7))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.4+.3,p:Math.random()*6,s:.004+Math.random()*.012,a:.2+Math.random()*.7}))}function draw(){cx.clearRect(0,0,innerWidth,innerHeight);pts.forEach(p=>{p.p+=p.s;cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fillStyle=`rgba(255,235,249,${p.a*(.65+.35*Math.sin(p.p))})`;cx.fill()});requestAnimationFrame(draw)}addEventListener('resize',resize);resize();draw();
-load();apply();updateCounter();$('startDate').value=startDate;
+load();apply();updateCounter();
 </script>
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-import { getFirestore, doc, collection, onSnapshot, setDoc, deleteDoc } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
+import { getFirestore, doc, collection, onSnapshot, setDoc, deleteDoc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
 const firebaseConfig = {
   apiKey: "AIzaSyB8np56YgLf9Z_ieEGC9C8Dbme55j1BgBo",
   authDomain: "maryam-love-gift-2026.firebaseapp.com",
@@ -173,17 +505,35 @@ const firebaseConfig = {
   appId: "1:20635051694:web:8ee3c2d4b872835aaa2f3f"
 };
 const statusEl = document.getElementById('cloudStatus');
-const OK_MSG = 'متصل بـ Firebase ✓ التعديلات والصور بتتزامن لكل الزوار.';
+const OK_MSG = 'متصل بـ Firebase ✓ التعديلات والصور والأغاني بتتزامن لكل الزوار.';
+const chunkId = (songId, i) => `${songId}_${String(i).padStart(3, '0')}`;
 try {
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   const siteRef = doc(db, 'maryamSite', 'content');
   const photosCol = collection(db, 'maryamSitePhotos');
   let cloudReady = false;
-  let pendingAdmin = false;
+  let prevCloudSongs = [];
+  const songUrlCache = {};
+  window.loadMaryamSongUrl = async (song) => {
+    if (songUrlCache[song.id]) return songUrlCache[song.id];
+    const parts = [];
+    for (let i = 0; i < (song.chunks || 0); i++) {
+      const snap = await getDoc(doc(db, 'maryamSiteAudio', chunkId(song.id, i)));
+      if (!snap.exists()) throw new Error('missing audio chunk ' + i);
+      const b64 = snap.data().data || '';
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let k = 0; k < bin.length; k++) arr[k] = bin.charCodeAt(k);
+      parts.push(arr);
+    }
+    const url = URL.createObjectURL(new Blob(parts, { type: song.mime || 'audio/mpeg' }));
+    songUrlCache[song.id] = url;
+    return url;
+  };
   window.saveMaryamCloudState = async () => {
     if (!cloudReady) throw new Error('cloud not ready');
-    const state = { custom: JSON.parse(JSON.stringify(custom)), startDate, photos: photos.slice() };
+    const state = { custom: JSON.parse(JSON.stringify(custom)), startDate, photos: photos.slice(), songs: songs.map(s => ({ ...s })) };
     const cloudPhotos = [];
     const keepIds = [];
     for (const photo of state.photos) {
@@ -200,13 +550,38 @@ try {
     for (const id of Object.keys(cloudPhotoData)) {
       if (!keepIds.includes(id)) { try { await deleteDoc(doc(db, 'maryamSitePhotos', id)); } catch (e) { console.warn(e); } }
     }
-    await setDoc(siteRef, { custom: state.custom, startDate: state.startDate, photos: cloudPhotos, updatedAt: Date.now() });
+    const cloudSongs = [];
+    const keepSongIds = [];
+    for (const song of state.songs) {
+      if (!song.id) song.id = newSongId();
+      if (song.url) { cloudSongs.push({ id: song.id, name: song.name || '', url: song.url }); keepSongIds.push(song.id); continue; }
+      const pending = pendingSongData[song.id];
+      if (pending) {
+        const total = pending.chunks.length;
+        for (let i = 0; i < total; i++) {
+          await setDoc(doc(db, 'maryamSiteAudio', chunkId(song.id, i)), { songId: song.id, idx: i, data: pending.chunks[i] });
+        }
+        delete pendingSongData[song.id];
+        cloudSongs.push({ id: song.id, name: song.name || '', mime: pending.mime || song.mime || 'audio/mpeg', size: pending.size || song.size || 0, chunks: total });
+        keepSongIds.push(song.id);
+        continue;
+      }
+      if (song.chunks) { cloudSongs.push({ id: song.id, name: song.name || '', mime: song.mime || 'audio/mpeg', size: song.size || 0, chunks: song.chunks }); keepSongIds.push(song.id); }
+    }
+    for (const old of prevCloudSongs) {
+      if (old && old.chunks && !keepSongIds.includes(old.id)) {
+        for (let i = 0; i < old.chunks; i++) { try { await deleteDoc(doc(db, 'maryamSiteAudio', chunkId(old.id, i))); } catch (e) {} }
+      }
+    }
+    try { localStorage.removeItem('maryamSongs'); } catch (e) {}
+    await setDoc(siteRef, { custom: state.custom, startDate: state.startDate, photos: cloudPhotos, songs: cloudSongs, updatedAt: Date.now() });
     photos = cloudPhotos.map(cp => {
       const local = state.photos.find(sp => sp.id === cp.id);
       return local && local.data ? { id: cp.id, name: cp.name, data: local.data } : { id: cp.id, name: cp.name };
     });
     try { localStorage.setItem('maryamPhotos', JSON.stringify(photos)); } catch (e) {}
     renderPhotoAdmin(); renderGallery();
+    if (typeof renderSongsAdmin === 'function' && document.getElementById('admin').classList.contains('open')) { adminSongs = cloudSongs.map(s => ({ ...s })); renderSongsAdmin(); }
     if (statusEl) statusEl.textContent = OK_MSG;
   };
   onSnapshot(photosCol, snap => {
@@ -214,7 +589,6 @@ try {
     snap.forEach(d => { const v = d.data(); if (v && typeof v.data === 'string' && v.data.startsWith('data:image/')) next[d.id] = v.data; });
     cloudPhotoData = next;
     renderPhotoAdmin(); renderGallery();
-    if (cloudReady && pendingAdmin && statusEl) statusEl.textContent = OK_MSG;
   }, err => {
     console.error(err);
     if (statusEl) statusEl.textContent = 'تعذر الاتصال بـ Firebase. راجع إعدادات Firestore.';
@@ -229,10 +603,11 @@ try {
     custom = data.custom || {};
     startDate = data.startDate || '2023-12-28';
     photos = Array.isArray(data.photos) ? data.photos : [];
+    songs = Array.isArray(data.songs) ? data.songs : [];
+    prevCloudSongs = songs.map(s => ({ ...s }));
     try { localStorage.setItem('maryamTexts', JSON.stringify(custom)); localStorage.setItem('maryamStart', startDate); localStorage.setItem('maryamPhotos', JSON.stringify(photos)); } catch (e) {}
     apply(); updateCounter();
-    if (document.getElementById('startDate') && document.getElementById('admin').style.display !== 'block') document.getElementById('startDate').value = startDate;
-    renderPhotoAdmin(); renderGallery();
+    if (document.getElementById('startDate') && !document.getElementById('admin').classList.contains('open')) document.getElementById('startDate').value = startDate;
     if (statusEl) statusEl.textContent = OK_MSG;
   }, err => {
     console.error(err);
@@ -243,5 +618,6 @@ try {
   if (statusEl) statusEl.textContent = 'تعذر تشغيل Firebase. تأكد من إعدادات المشروع.';
 }
 </script>
+
 
 </body></html>
