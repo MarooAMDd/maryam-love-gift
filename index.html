@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090817">
+<title>إلى مريم، يا قلبي ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap');
+:root{--pink:#ff9fc8;--rose:#ff5e9d;--gold:#f6d99b;--ink:#090817}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#fff;font-family:Cairo, sans-serif;overflow-x:hidden}
+#sky{position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 110%,#4c1e55 0,transparent 48%),radial-gradient(ellipse at 15% 15%,#1d2350 0,transparent 40%),linear-gradient(160deg,#080817,#15112d 55%,#090817)}
+#stars{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.star{position:absolute;background:#fff;border-radius:50%;animation:twinkle var(--d) ease-in-out infinite alternate;opacity:.6}
+@keyframes twinkle{to{opacity:.12;transform:scale(.55)}}
+header{position:fixed;top:0;left:0;right:0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:15px 6%;background:linear-gradient(#090817cc,transparent);backdrop-filter:blur(7px)}
+.brand{font-family:Amiri,serif;color:var(--gold);font-size:22px}.music{border:1px solid #ffffff35;background:#ffffff10;color:#fff;border-radius:30px;padding:9px 15px;cursor:pointer}
+section{min-height:100vh;padding:100px 7% 70px;display:flex;align-items:center;justify-content:center;position:relative}
+.hero{text-align:center;flex-direction:column}.eyebrow{color:var(--gold);letter-spacing:3px;font-size:12px}
+h1{font:700 clamp(48px,10vw,100px) Amiri,serif;margin:12px 0;color:#ffe0ed;text-shadow:0 0 35px #ff6ba977}
+.hero p{max-width:650px;line-height:2.2;color:#e8ddea;font-size:17px}
+.btn{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(110deg,#ff8fbd,#e84c91);color:#2b1024;border:0;border-radius:40px;padding:14px 27px;font:700 15px Cairo;cursor:pointer;box-shadow:0 8px 35px #ef5b9b45;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 12px 40px #ef5b9b70}
+.scroll{position:absolute;bottom:25px;color:#c8b6d5;font-size:12px;opacity:.7}
+.heart{font-size:36px;display:inline-block;animation:pulse 1.8s infinite;filter:drop-shadow(0 0 16px #ff579d)}
+@keyframes pulse{50%{transform:scale(1.18)}}
+.wrap{width:min(900px,100%);text-align:center}.section-title{font:700 clamp(32px,6vw,55px) Amiri,serif;color:#ffe1ed;margin:0 0 15px}.sub{color:#cdbdd2;line-height:2;margin:0 auto 32px;max-width:650px}
+.glass{background:linear-gradient(135deg,#ffffff12,#ffffff05);border:1px solid #ffffff20;border-radius:28px;padding:clamp(24px,5vw,48px);box-shadow:0 25px 80px #0005;backdrop-filter:blur(12px)}
+.letter{font:400 clamp(21px,3.5vw,30px)/2 Amiri,serif;color:#fff0f6;white-space:pre-line}
+.signature{color:var(--gold);font:700 24px Amiri;margin-top:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin-top:28px}
+.tile{padding:25px 20px;border-radius:22px;background:#ffffff0d;border:1px solid #ffffff1a;transition:.3s;cursor:pointer}
+.tile:hover{transform:translateY(-6px);background:#ffffff16;border-color:#ff9fc866}
+.tile .emoji{font-size:32px}.tile h3{color:#ffd8e8;font:700 22px Amiri;margin:10px 0}.tile p{color:#d6c9dc;line-height:1.9;font-size:14px;margin:0}
+.envelopes .tile{min-height:180px}.hidden-note{display:none;color:#ffe9f2!important;margin-top:12px!important}
+.photo-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:28px}
+.photo{height:240px;border-radius:22px;overflow:hidden;position:relative;background:linear-gradient(145deg,#4a315d,#e28caf 55%,#f7d7ad);display:flex;align-items:center;justify-content:center;font-size:62px;box-shadow:inset 0 0 50px #1b0d2b88}
+.photo:nth-child(2){background:linear-gradient(145deg,#142c54,#8c76b8 55%,#f2b8d0)}.photo:nth-child(3){background:linear-gradient(145deg,#48203f,#dc8c9c 55%,#f6d99b)}
+.photo span{filter:drop-shadow(0 5px 15px #260d2a)}
+.final{font:400 clamp(25px,4vw,38px)/2 Amiri,serif;color:#fff0f6}.small{font-size:12px;color:#bbaec6;margin-top:24px}
+.modal{position:fixed;inset:0;background:#05040ddd;z-index:10;display:none;align-items:center;justify-content:center;padding:20px}.modal.show{display:flex}.modal .glass{max-width:560px;text-align:center}.close{float:left;background:none;border:0;color:white;font-size:24px;cursor:pointer}
+.float-heart{position:fixed;bottom:-40px;pointer-events:none;z-index:2;animation:floatUp 7s linear forwards;opacity:.7}
+@keyframes floatUp{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+footer{text-align:center;padding:30px;color:#a99bb4;font-size:12px}
+@media(max-width:600px){section{padding:95px 6% 65px}.photo-strip{grid-template-columns:1fr}.photo{height:190px}.hero p{font-size:15px}}
+</style></head>
+<body>
+<div id="sky"></div><div id="stars"></div>
+<header><div class="brand">حكاية قلبين ✦</div><button class="music" id="musicBtn">♫ شغّلي موسيقى هادية</button></header>
+<section class="hero" id="home">
+<div class="eyebrow">A LITTLE UNIVERSE, JUST FOR YOU</div><div class="heart">♡</div>
+<h1>مريم</h1><p>يا قلبي… عملتلك عالم صغير وسط النجوم، فيه كلام يمكن ميتقالش كل يوم، بس حقيقي موجود جوايا طول الوقت.</p>
+<button class="btn" onclick="document.querySelector('#letter').scrollIntoView({behavior:'smooth'})">افتحي حكايتنا <span>♥</span></button>
+<div class="scroll">انزلي براحتك… لسه في مفاجآت ↓</div>
+</section>
+<section id="letter"><div class="wrap"><div class="eyebrow">FROM MY HEART TO YOURS</div><h2 class="section-title">رسالة ليكي يا قلبي</h2><div class="glass"><div class="letter">يا مريم…
+
+يمكن مش بعرف أرتّب الكلام كل مرة، بس في حاجة واحدة متأكد منها: إنك غالية عندي بطريقة أكبر من أي وصف.
+
+بحب ضحكتك، وتفاصيلك الصغيرة، والطريقة اللي وجودك بيخلّي بيها اليوم ألطف. 
+مش لازم يكون في مناسبة عشان أقولك إنك مميزة… أنا بس حبيت أفكّرك إنك تستاهلي كلام حلو، واهتمام، وفرحة من القلب.
+
+أتمنى أفضل سبب صغير في ابتسامتك، وأكون دايمًا جنبك بالحب والصدق والحنية.</div><div class="signature">من قلبي ليكي، بكل الحب ❤️</div></div></div></section>
+<section id="reasons"><div class="wrap"><div class="eyebrow">LITTLE THINGS, BIG FEELINGS</div><h2 class="section-title">حاجات بحبها فيكي</h2><p class="sub">مش محتاج سبب واحد… دي شوية تفاصيل من حاجات كتير بتخلّيكي مميزة.</p><div class="grid">
+<div class="tile"><div class="emoji">✨</div><h3>روحك الحلوة</h3><p>الطاقة الجميلة اللي بتسيبيها في أي مكان.</p></div>
+<div class="tile"><div class="emoji">🌷</div><h3>طيبة قلبك</h3><p>الحنية اللي فيكي والاهتمام بالتفاصيل.</p></div>
+<div class="tile"><div class="emoji">🌙</div><h3>وجودك</h3><p>مجرد إنك موجودة بيخلّي حاجات كتير أهدى.</p></div>
+<div class="tile"><div class="emoji">💗</div><h3>ضحكتك</h3><p>تفصيلة صغيرة، بس قادرة تغيّر يوم كامل.</p></div>
+</div></div></section>
+<section id="memories"><div class="wrap"><div class="eyebrow">A DREAMY LITTLE GALLERY</div><h2 class="section-title">عالم شبهك</h2><p class="sub">حتى من غير صور، حبيت أسيبلك شوية مشاهد كأنها من حكاية خيالية.</p><div class="photo-strip"><div class="photo"><span>🌌</span></div><div class="photo"><span>🌙</span></div><div class="photo"><span>🌹</span></div></div></div></section>
+<section id="letters"><div class="wrap"><div class="eyebrow">OPEN WHEN YOU NEED IT</div><h2 class="section-title">ظروف صغيرة… جواها كلام كبير</h2><p class="sub">اختاري ظرف وافتحيه، يمكن تلاقي جواه الكلمة اللي محتاجاها في اللحظة دي.</p><div class="grid envelopes">
+<div class="tile" onclick="openNote(0)"><div class="emoji">💌</div><h3>لما تكوني زعلانة</h3><p>افتحي رسالتك</p></div>
+<div class="tile" onclick="openNote(1)"><div class="emoji">💕</div><h3>لما تشتاقيلي</h3><p>افتحي رسالتك</p></div>
+<div class="tile" onclick="openNote(2)"><div class="emoji">🌸</div><h3>لما تنسي إنك جميلة</h3><p>افتحي رسالتك</p></div>
+<div class="tile" onclick="openNote(3)"><div class="emoji">⭐</div><h3>لما تحتاجي تبتسمي</h3><p>افتحي رسالتك</p></div>
+</div></div></section>
+<section id="forever"><div class="wrap"><div class="heart">♥</div><div class="eyebrow">ONE LAST THING</div><h2 class="section-title">وعد صغير</h2><div class="glass"><div class="final">يا مريم، أتمنى دايمًا تفضلي شايفة نفسك بعيني… جميلة، غالية، وتستاهلي كل حاجة حلوة في الدنيا.</div><div class="signature">إنتِ حكاية حلوة يا قلبي ✨</div><p class="small">اتعمل العالم ده مخصوص عشانك، مريم.</p></div><button class="btn" style="margin-top:25px" onclick="sprinkle()">ابعتي للسماء أمنية ✨</button></div></section>
+<footer>صُنع بحب خصيصًا لمريم ♡</footer>
+<div class="modal" id="modal" onclick="if(event.target===this)closeNote()"><div class="glass"><button class="close" onclick="closeNote()">×</button><div class="heart">♡</div><h2 class="section-title" id="noteTitle"></h2><p class="letter" id="noteText"></p><button class="btn" onclick="closeNote()">وصلت لقلبي ❤️</button></div></div>
+<script>
+const stars=document.getElementById('stars');for(let i=0;i<125;i++){let s=document.createElement('i');s.className='star';let z=Math.random()*2.8+1;s.style.cssText=`left:${Math.random()*100}%;top:${Math.random()*100}%;width:${z}px;height:${z}px;--d:${1.5+Math.random()*4}s`;stars.appendChild(s)}
+const notes=[
+['لما تكوني زعلانة','خدي نفس يا قلبي… ومهما كان اليوم تقيل، افتكري إنك مش مطالبة تكوني قوية طول الوقت. من حقك ترتاحي وتزعلي وتاخدي وقتك. أتمنى أكون دايمًا مساحة أمان وراحة ليكي.'],
+['لما تشتاقيلي','بصي للسما… يمكن إحنا بعيد عن بعض في اللحظة دي، بس في نفس السما نجوم كتير بتفكّرني إن المسافات مش بتغيّر مكانة حد في القلب. وأنا ببعتلك حضن كبير من هنا.'],
+['لما تنسي إنك جميلة','إنتِ مش جميلة بس في شكلك؛ إنتِ جميلة في روحك، في طريقتك، في قلبك، وفي التفاصيل اللي يمكن إنتِ مش واخدة بالك منها. متقلليش أبدًا من نفسك يا مريم.'],
+['لما تحتاجي تبتسمي','مهمتك دلوقتي بسيطة: ابتسمي ولو ابتسامة صغيرة 😊 لأن في حد بيتمنى يشوفك مبسوطة، وبيحب يشوف النور اللي في عينيكي.']
+];
+function openNote(i){document.getElementById('noteTitle').textContent=notes[i][0];document.getElementById('noteText').textContent=notes[i][1];document.getElementById('modal').classList.add('show')}
+function closeNote(){document.getElementById('modal').classList.remove('show')}
+function sprinkle(){for(let i=0;i<28;i++){let h=document.createElement('div');h.className='float-heart';h.textContent=['♡','♥','✦','✨'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.fontSize=(15+Math.random()*24)+'px';h.style.color=['#ff9fc8','#f6d99b','#fff'][i%3];document.body.appendChild(h);setTimeout(()=>h.remove(),7200)}}
+let audioCtx=null,oscillators=[],playing=false;
+function toggleMusic(){const b=document.getElementById('musicBtn');if(!audioCtx){audioCtx=new(window.AudioContext||window.webkitAudioContext)();let master=audioCtx.createGain();master.gain.value=.035;master.connect(audioCtx.destination);[261.63,329.63,392,493.88].forEach((f,i)=>{let o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='sine';o.frequency.value=f/2;g.gain.value=[.5,.25,.18,.12][i];o.connect(g);g.connect(master);o.start();oscillators.push(o)});playing=true;b.textContent='♫ الموسيقى تعمل — إيقاف'}else if(playing){audioCtx.suspend();playing=false;b.textContent='♫ شغّلي الموسيقى'}else{audioCtx.resume();playing=true;b.textContent='♫ الموسيقى تعمل — إيقاف'}}
+document.getElementById('musicBtn').addEventListener('click',toggleMusic);
+</script></body></html>
