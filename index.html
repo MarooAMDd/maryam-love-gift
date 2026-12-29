@@ -10,8 +10,9 @@
 <style>
 :root{--ink:#0f0a18;--plum:#22132e;--wine:#4c1736;--rose:#e8608f;--blush:#ffd6e0;--pink:#f4a8c2;--gold:#e9c98c;--gold-deep:#c8965c;--lav:#cbb4ff;--text:#fdf2ee;--cream:#fdf2ee;--muted:#c9b2c2;--glass:rgba(255,255,255,.045);--line:rgba(233,201,140,.24)}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden;overflow-x:clip}
+html{scroll-behavior:smooth;scroll-padding-top:84px;overflow-x:hidden;overflow-x:clip;scrollbar-gutter:stable}
 body{margin:0;background:var(--ink);color:var(--text);font-family:Tajawal,system-ui,sans-serif;font-size:15px;line-height:1.7;overflow-x:hidden;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html.modal-open,body.modal-open{overflow-y:hidden}
 button,input,textarea{font:inherit}
 ::selection{background:rgba(232,96,143,.4);color:#fff}
 #space{position:fixed;inset:0;z-index:-5;background:radial-gradient(ellipse 75% 58% at 50% 110%,#6a2047 0%,transparent 62%),radial-gradient(ellipse 46% 42% at 88% 18%,#341a4a 0%,transparent 62%),radial-gradient(ellipse 50% 44% at 6% 32%,#131f3d 0%,transparent 64%),linear-gradient(165deg,#0a0612 0%,#1a0f2b 55%,#0d0817 100%)}
@@ -78,15 +79,26 @@ section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:n
 .sub{max-width:640px;margin:0 auto;color:var(--muted);line-height:2;font-size:14.5px}
 .glass{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 45%,rgba(232,96,143,.05)),rgba(26,15,42,.82);border:1px solid rgba(233,201,140,.24);border-radius:28px;padding:clamp(24px,5vw,52px);box-shadow:0 30px 90px rgba(4,2,10,.55),inset 0 1px 0 rgba(255,255,255,.12)}
 .glass::before{content:"";position:absolute;inset:7px;border:1px solid rgba(233,201,140,.13);border-radius:21px;pointer-events:none}
-#letter .glass,#final .glass{background:linear-gradient(165deg,rgba(60,28,58,.92),rgba(31,17,44,.94) 55%,rgba(48,22,48,.94))}
+#letterModal .glass,#final .glass{background:linear-gradient(165deg,rgba(60,28,58,.96),rgba(31,17,44,.97) 55%,rgba(48,22,48,.97))}
 .letter{font:400 clamp(21px,2.9vw,27px)/1.95 Amiri,serif;color:#fff4ef;text-align:right;min-height:140px}
 .letter .lp{margin:0 0 .78em}
 .letter .lp:last-child{margin-bottom:0}
 .signature{font:700 26px/1.6 'Aref Ruqaa',Amiri,serif;color:var(--gold);margin-top:18px}
-.letter .lw{display:inline-block;opacity:0;transform:translateY(12px);transition:opacity .9s ease,transform .95s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms)}
+.letter .lw{display:inline-block;opacity:0;transform:translateY(10px);transition:opacity 1s ease,transform 1.05s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0ms)}
 .letter.reveal .lw{opacity:1;transform:none}
 .letter.instant .lw{transition:none!important;transition-delay:0ms!important;opacity:1!important;transform:none!important}
 @media (prefers-reduced-motion:reduce){.letter .lw{transition:none;opacity:1;transform:none}}
+.letter-teaser{display:flex;justify-content:center}
+.letter-open{position:relative;display:flex;align-items:center;gap:16px;padding:18px 26px 18px 30px;border-radius:22px;border:1px solid rgba(233,201,140,.34);background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02) 45%,rgba(232,96,143,.08)),rgba(26,15,42,.82);color:var(--cream);cursor:pointer;text-align:right;box-shadow:0 24px 60px rgba(4,2,10,.5),inset 0 1px 0 rgba(255,255,255,.1);transition:transform .3s,border-color .3s,box-shadow .3s}
+.letter-open::before{content:"";position:absolute;inset:6px;border:1px dashed rgba(233,201,140,.2);border-radius:16px;pointer-events:none}
+.letter-open:hover{transform:translateY(-4px);border-color:rgba(233,201,140,.62);box-shadow:0 28px 70px rgba(4,2,10,.6),0 0 42px rgba(232,96,143,.16)}
+.letter-open:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.letter-seal{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;flex:none;background:radial-gradient(circle at 35% 30%,#ffd9e2 0%,#e8608f 48%,#8f2748 100%);box-shadow:0 8px 22px rgba(232,96,143,.4),inset 0 1px 2px rgba(255,255,255,.5);color:#fff4ef;animation:sealPulse 3.6s ease-in-out infinite}
+.letter-seal svg{width:30px;height:30px;display:block}
+@keyframes sealPulse{50%{box-shadow:0 8px 30px rgba(232,96,143,.6),inset 0 1px 2px rgba(255,255,255,.5)}}
+.letter-open-text{display:flex;flex-direction:column;gap:2px}
+.letter-open-text strong{font:700 28px/1.4 'Aref Ruqaa',Amiri,serif;color:#ffe9c4;letter-spacing:.2px}
+.letter-open-text small{font:500 12.5px/1.7 Tajawal,sans-serif;color:var(--muted)}
 .dots{display:flex;justify-content:center;align-items:center;gap:8px;margin:24px 0 18px}
 .dot{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.25);transition:width .35s,background .35s}
 .dot.active{width:26px;background:linear-gradient(90deg,var(--gold),var(--blush));box-shadow:0 0 12px rgba(233,201,140,.5)}
@@ -142,8 +154,22 @@ footer{text-align:center;color:#9c8799;padding:44px 20px 56px;font-size:12.5px;l
 .modalbox .letter{font-size:clamp(20px,3vw,25px);text-align:center;white-space:pre-line}
 .close{position:absolute;top:14px;left:14px;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.06);border:1px solid rgba(233,201,140,.32);color:var(--gold);font-size:20px;line-height:1;cursor:pointer;transition:.2s}
 .close:hover{background:rgba(232,96,143,.22);border-color:var(--rose)}
+.letter-modal .letter-window{width:min(760px,100%);max-height:88vh;max-height:88dvh;display:flex;flex-direction:column;overflow:hidden;text-align:center;padding:0;animation:letterWinIn .55s cubic-bezier(.2,.7,.25,1) both}
+.letter-window-scroll{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:34px clamp(20px,4vw,44px) 28px;scrollbar-width:thin;scrollbar-color:rgba(233,201,140,.35) transparent}
+.letter-window-head{margin-bottom:16px}
+.letter-window-head h3{font:700 clamp(28px,4.4vw,38px)/1.5 'Aref Ruqaa',Amiri,serif;color:var(--gold);margin:6px 0 0;padding-bottom:2px;text-shadow:0 2px 24px rgba(232,96,143,.22)}
+.letter-window .letter{min-height:150px}
+.letter-window>.close{z-index:5;background:#241530;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+.letter-nav{display:flex;justify-content:center;gap:10px;margin-top:20px;flex-wrap:wrap}
+.letter-modal.show{animation:modalFade .35s ease both}
+.letter-modal.closing{animation:modalFadeOut .26s ease forwards}
+.letter-modal.closing .letter-window{animation:letterWinOut .26s ease forwards}
+@keyframes modalFade{from{opacity:0}to{opacity:1}}
+@keyframes modalFadeOut{to{opacity:0}}
+@keyframes letterWinIn{from{opacity:0;transform:translateY(26px) scale(.95)}to{opacity:1;transform:none}}
+@keyframes letterWinOut{to{opacity:0;transform:translateY(14px) scale(.96)}}
 #musicBtn.playing{border-color:rgba(233,201,140,.65);background:rgba(233,201,140,.14);color:#ffe9c4;box-shadow:0 0 22px rgba(233,201,140,.18)}
-@media (prefers-reduced-motion:reduce){.hero-inner>*{animation:none}.orbit,.scrollhint::after,.final-heart{animation:none}}
+@media (prefers-reduced-motion:reduce){.hero-inner>*{animation:none}.orbit,.scrollhint::after,.final-heart,.letter-seal,.letter-modal.show,.letter-modal.closing,.letter-modal.closing .letter-window,.letter-window{animation:none}}
 /* ===== Admin panel ===== */
 #admin{display:none;position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 15% 0%,#2d1b4a 0,transparent 50%),radial-gradient(ellipse at 90% 100%,#3d1838 0,transparent 45%),rgba(8,6,15,.97);padding:16px}
 #admin.open{display:flex;align-items:stretch;justify-content:center}
@@ -221,7 +247,14 @@ footer{text-align:center;color:#9c8799;padding:44px 20px 56px;font-size:12.5px;l
   html{scroll-padding-top:70px}
   .letter{font-size:19.5px;line-height:1.95}
   .letter .lp{margin-bottom:.72em}
-  .head h2{font-size:clamp(30px,8.6vw,40px);line-height:1.6}
+  .letter-open{padding:15px 18px 15px 22px;gap:13px}
+  .letter-seal{width:50px;height:50px}
+  .letter-seal svg{width:26px;height:26px}
+  .letter-open-text strong{font-size:23px}
+  .letter-modal{padding:12px}
+  .letter-window-scroll{padding:28px 16px 22px}
+  .letter-window .close{top:10px;left:10px;width:34px;height:34px;font-size:18px}
+  .head h2{font-size:clamp(30px,8.6vw,41px);line-height:1.6}
   .counter{grid-template-columns:repeat(2,1fr);row-gap:16px}
   .unit:nth-child(3)::before{display:none}
   .unit:nth-child(n+3){border-top:1px solid rgba(233,201,140,.14);padding-top:18px}
@@ -245,7 +278,7 @@ footer{text-align:center;color:#9c8799;padding:44px 20px 56px;font-size:12.5px;l
 <div id="space"></div><canvas id="stars"></canvas><div class="progress" id="progress"></div>
 <header><div class="brand" id="brand">حكاية مريم ✦</div><nav><a href="#letter">رسالتنا</a><a href="#counter">عدادنا</a><a href="#gallery">صورنا</a><a href="#reasons">تفاصيلك</a><a href="#letters">خطابات</a></nav><div class="tools"><button class="smallbtn" id="musicBtn">♫ الموسيقى</button><button class="smallbtn" onclick="openAdmin()">⚙️</button></div></header>
 <section class="hero" id="home"><div class="orbit"></div><div class="hero-inner"><div class="eyebrow">هدية صغيرة من القلب</div><svg class="hero-mark" viewBox="0 0 200 110" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0cf"/><stop offset=".5" stop-color="#e9c98c"/><stop offset="1" stop-color="#c8965c"/></linearGradient></defs><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" transform="translate(54 8) scale(4.3)" fill="url(#goldGrad)" fill-opacity=".92"/><path d="M60 35Q60 46 71 46Q60 46 60 57Q60 46 49 46Q60 46 60 35Z" fill="#fff0cf"/><path d="M164 51Q164 58 171 58Q164 58 164 65Q164 58 157 58Q164 58 164 51Z" fill="#ffd6e0"/><circle cx="44" cy="74" r="1.7" fill="#e9c98c"/><circle cx="176" cy="34" r="1.7" fill="#ffd6e0"/><circle cx="86" cy="94" r="1.2" fill="#e9c98c"/></svg><h1 id="heroName">مريم</h1><p id="heroText">يا قلبي… عملتلك عالم صغير وسط النجوم، فيه كلام يمكن ميتقالش كل يوم بس حقيقي موجود جوايا طول اليوم</p><div class="hero-actions"><button class="btn primary" onclick="go('letter')">ابدئي الحكاية ♡</button><button class="btn ghost" onclick="heartRain()">مطر قلوب ✨</button></div></div><div class="scrollhint">كل نجمة هنا شايلة كلمة حلوة ليكي ↓</div></section>
-<section id="letter"><div class="wrap"><div class="head"><div class="eyebrow">من قلبي ليكي</div><h2 id="letterHeading">رسالة ليكي يا قلبي</h2><p class="sub" id="letterIntro">كل صفحة فيها كلمة من قلبي… اضغطي التالي عشان تكملي.</p></div><div class="glass"><div class="letter" id="letterBody"></div><div class="dots" id="letterDots"></div><div class="signature" id="letterSign">من قلبي ليكي، بكل الحب ❤️</div><div style="margin-top:20px;display:flex;justify-content:center;gap:10px"><button class="btn ghost" id="prevLetter" onclick="prevPage()">السابق</button><button class="btn primary" id="nextLetter" onclick="nextPage()">التالي ♥</button></div></div></div></section>
+<section id="letter"><div class="wrap"><div class="head"><div class="eyebrow">من قلبي ليكي</div><h2 id="letterHeading">رسالة ليكي يا قلبي</h2><p class="sub" id="letterIntro">كل صفحة فيها كلمة من قلبي… اضغطي التالي عشان تكملي.</p></div><div class="letter-teaser"><button class="letter-open" id="openLetterBtn" type="button" onclick="openLetter()" aria-haspopup="dialog" aria-controls="letterModal"><span class="letter-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2C7.2 16.9 4.2 14.2 4.2 10.7a4.1 4.1 0 0 1 7.8-1.6 4.1 4.1 0 0 1 7.8 1.6c0 3.5-3 6.2-7.8 9.5z" fill="currentColor"/></svg></span><span class="letter-open-text"><strong>رسالة ليكي</strong><small>اضغطي عشان تفتحيها 💌</small></span></button></div></div></section>
 <section id="counter"><div class="wrap"><div class="head"><div class="eyebrow">كل يوم ليه حكاية</div><h2 id="counterHeading">3 سنين من الحكاية ❤️</h2><p class="sub" id="counterIntro">وكل يوم فيهم ليه مكانه في قلبي.</p></div><div class="glass"><div class="counter"><div class="unit"><div class="num" id="days">000</div><label>يوم</label></div><div class="unit"><div class="num" id="hours">00</div><label>ساعة</label></div><div class="unit"><div class="num" id="minutes">00</div><label>دقيقة</label></div><div class="unit"><div class="num" id="seconds">00</div><label>ثانية</label></div></div><p class="sub" style="margin-top:22px" id="counterFoot">وكل ثانية جاية… أتمنى تكون أحلى من اللي قبلها ✨</p></div></div></section>
 <section id="gallery"><div class="wrap"><div class="head"><div class="eyebrow">ذكرياتنا</div><h2 id="galleryHeading">لحظات تستاهل تتعلّق</h2><p class="sub" id="galleryIntro">ضيف صوركم من لوحة التحكم، وخلي كل صورة تحكي ذكرى.</p></div><div class="gallery" id="galleryGrid"><div class="photo"><span class="placeholder">🌌</span><span class="caption">حكايتنا</span></div><div class="photo"><span class="placeholder">🌙</span><span class="caption">ليالينا</span></div><div class="photo"><span class="placeholder">🌹</span><span class="caption">أجمل تفاصيلنا</span></div></div></div></section>
 <section id="reasons"><div class="wrap"><div class="head"><div class="eyebrow">تفاصيل صغيرة</div><h2 id="reasonsHeading">تفاصيلك اللي بتنور</h2><p class="sub" id="reasonsIntro">حاجات صغيرة، بس عندي بالدنيا كلها.</p></div><div class="grid" id="reasonGrid"></div></div></section>
@@ -253,6 +286,7 @@ footer{text-align:center;color:#9c8799;padding:44px 20px 56px;font-size:12.5px;l
 <section id="wish"><div class="wrap"><div class="head"><div class="eyebrow">اطلبي أمنية</div><h2 id="wishHeading">أمنية بين النجوم</h2><p class="sub" id="wishIntro">اكتبي أمنية نفسك فيها وخليها تطير للسما ✨</p></div><div class="glass wish"><input id="wishInput" maxlength="120" placeholder="أمنيتك إيه يا مريم؟"><button class="btn primary" style="margin-top:15px" onclick="sendWish()">ابعتيها للنجوم ✨</button><div class="wish-result" id="wishResult"></div></div></div></section>
 <section id="final"><div class="wrap"><div class="final-heart">♥</div><div class="eyebrow">آخر حاجة</div><h2 id="finalHeading">وعد صغير</h2><div class="glass"><div class="final-text" id="finalText">يا مريم، أتمنى دايمًا تفضلي شايفة نفسك بعيني… جميلة، غالية، وتستاهلي كل حاجة حلوة في الدنيا.</div><div class="signature" id="finalSign">إنتِ حكاية حلوة يا قلبي ✨</div></div><button class="btn primary" style="margin-top:24px" onclick="heartRain()">اضغطي هنا عشان الدنيا تمطر قلوب ❤️</button><div style="margin-top:18px"><button class="smallbtn" onclick="secretSurprise()">♡ اضغطي على قلبي لوحدك ♡</button></div></div></section>
 <footer id="footer">صُنع بحب مخصوص لمريم ♡</footer>
+<div class="modal letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle" aria-hidden="true" onclick="if(event.target===this)closeLetter()"><div class="glass letter-window" role="document"><button class="close" type="button" onclick="closeLetter()" title="إغلاق" aria-label="إغلاق الرسالة">✕</button><div class="letter-window-scroll" id="letterScroll"><div class="letter-window-head"><div class="eyebrow">من قلبي ليكي</div><h3 id="letterModalTitle">رسالة ليكي</h3></div><div class="letter" id="letterBody"></div><div class="dots" id="letterDots"></div><div class="signature" id="letterSign">من قلبي ليكي، بكل الحب ❤️</div><div class="letter-nav"><button class="btn ghost" id="prevLetter" type="button" onclick="prevPage()">السابق</button><button class="btn primary" id="nextLetter" type="button" onclick="nextPage()">التالي ♥</button></div></div></div></div>
 <div class="modal" id="surpriseModal" onclick="if(event.target===this)closeSurprise()"><div class="glass modalbox"><button class="close" onclick="closeSurprise()">×</button><div class="final-heart">💗</div><h2 id="surpriseTitle">سر صغير ليكي</h2><p class="letter" id="surpriseText">لو وصلتي لحد هنا، فعايزك تعرفي إنك غالية عندي أكتر من أي كلام… ودي هدية صغيرة من قلبي لقلبك.</p></div></div>
 <div id="admin" aria-hidden="true">
   <div class="admin-shell">
@@ -312,15 +346,15 @@ function apply(){
 }
 function go(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
 let scrollTick=false;window.addEventListener('scroll',()=>{if(scrollTick)return;scrollTick=true;requestAnimationFrame(()=>{scrollTick=false;const m=document.documentElement.scrollHeight-innerHeight;$('progress').style.width=(m?scrollY/m*100:0)+'%'})},{passive:true});
-let letterInView=false,letterStarted=false,revealDone=false,revealTimer=null,revealTotal=0,letterRendered=null;
-const letterObserver=new IntersectionObserver(entries=>{entries.forEach(en=>{letterInView=en.isIntersecting;if(letterInView&&!letterStarted&&letterRendered!==null)startLetterReveal()})},{threshold:.25});
+let letterInView=false,letterStarted=false,revealDone=false,revealTimer=null,revealTotal=0,letterRendered=null,letterModalOpen=false,letterStartTimer=null;
+const letterObserver=new IntersectionObserver(entries=>{entries.forEach(en=>{letterInView=en.isIntersecting})},{threshold:.25});
 letterObserver.observe(document.getElementById('letter'));
 function updateLetterNav(){
   $('letterDots').innerHTML=LETTERS.map((_,i)=>`<span class="dot ${i===letterPage?'active':''}"></span>`).join('');
   $('prevLetter').disabled=letterPage===0;$('prevLetter').style.opacity=letterPage===0?.35:1;
   $('nextLetter').textContent=(letterStarted&&!revealDone)?'تخطي النص ⏩':(letterPage===LETTERS.length-1?'إعادة من الأول ↺':'التالي ♥');
 }
-function renderLetter(){
+function renderLetter(opts){
   const key=letterPage+'\u0001'+LETTERS[letterPage];
   if(letterRendered===key)return;
   letterRendered=key;
@@ -337,18 +371,19 @@ function renderLetter(){
         if(!part)return;
         if(/^\s+$/.test(part)){html+=' ';return}
         html+=`<span class="lw" style="--d:${delay}ms">${escapeHtml(part)}</span>`;
-        delay+=130+(/[.!?؟…]$/.test(part)?400:/[،,؛;:]$/.test(part)?230:0);
+        delay+=160+(/[.!?؟…]$/.test(part)?450:/[،,؛;:]$/.test(part)?240:0);
       });
     });
     html+='</p>';
   });
   body.innerHTML=html;
-  revealTotal=delay+950;
+  revealTotal=delay+1000;
   updateLetterNav();
-  if(letterInView)startLetterReveal();
+  if(letterModalOpen&&!(opts&&opts.delayReveal))startLetterReveal();
 }
 function startLetterReveal(){
-  if(letterStarted)return;
+  if(letterStarted||!letterModalOpen)return;
+  clearTimeout(letterStartTimer);letterStartTimer=null;
   letterStarted=true;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){finishReveal();return}
   const body=$('letterBody');
@@ -362,12 +397,35 @@ function finishReveal(){
   const body=$('letterBody');body.classList.remove('reveal');body.classList.add('instant');
   revealDone=true;letterStarted=true;updateLetterNav();
 }
+function scrollLetterTop(){const s=$('letterScroll');if(s&&letterModalOpen)s.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
 function nextPage(){
   if(!revealDone){if(!letterStarted)startLetterReveal();finishReveal();return}
   if(letterPage<LETTERS.length-1){letterPage++;renderLetter();}
   else{letterPage=0;renderLetter();showToast('كل كلمة في الرسالة ليكي ❤️')}
+  scrollLetterTop();
 }
-function prevPage(){if(letterPage>0){letterPage--;renderLetter()}}
+function prevPage(){if(letterPage>0){letterPage--;renderLetter();scrollLetterTop()}}
+function openLetter(){
+  const m=$('letterModal');if(!m||letterModalOpen)return;
+  letterModalOpen=true;clearTimeout(letterStartTimer);letterStartTimer=null;clearTimeout(revealTimer);revealTimer=null;
+  m.classList.remove('closing');m.classList.add('show');m.setAttribute('aria-hidden','false');
+  document.documentElement.classList.add('modal-open');document.body.classList.add('modal-open');
+  const s=$('letterScroll');if(s)s.scrollTop=0;
+  const cb=m.querySelector('.close');if(cb)try{cb.focus({preventScroll:true})}catch(e){}
+  letterRendered=null;renderLetter({delayReveal:true});
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  letterStartTimer=setTimeout(()=>{letterStartTimer=null;if(letterModalOpen)startLetterReveal()},reduce?0:480);
+}
+function closeLetter(){
+  if(!letterModalOpen)return;
+  const m=$('letterModal');letterModalOpen=false;
+  clearTimeout(letterStartTimer);letterStartTimer=null;clearTimeout(revealTimer);revealTimer=null;
+  document.documentElement.classList.remove('modal-open');document.body.classList.remove('modal-open');
+  m.classList.add('closing');m.setAttribute('aria-hidden','true');
+  const ob=$('openLetterBtn');if(ob)try{ob.focus({preventScroll:true})}catch(e){}
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(()=>{if(!letterModalOpen)m.classList.remove('show','closing')},reduce?0:260);
+}
 function renderReasons(){$('reasonGrid').innerHTML=REASONS.map((x,i)=>`<div class="card" onclick="showReason(${i})"><div class="emoji">${escapeHtml(x[0])}</div><h3>${escapeHtml(x[1])}</h3><p>${escapeHtml(x[2])}</p></div>`).join('')}
 function showReason(i){if(REASONS[i])showToast(REASONS[i][2])}
 function renderNotes(){$('envelopeGrid').innerHTML=NOTES.map((x,i)=>`<div class="card" onclick="openNote(${i})"><div class="emoji">${escapeHtml(x[0])}</div><h3>${escapeHtml(x[1])}</h3><p>افتحي رسالتك ♡</p></div>`).join('')}
@@ -385,6 +443,7 @@ setInterval(updateCounter,1000);
 function heartRain(){let symbols=['♡','♥','✦','✧','❀'];let colors=['#ffd6e0','#e9c98c','#e8608f','#fff5ef'];for(let i=0;i<30;i++){let e=document.createElement('span');e.className='float';e.textContent=symbols[Math.floor(Math.random()*symbols.length)];e.style.left=(5+Math.random()*85)+'vw';e.style.fontSize=(14+Math.random()*25)+'px';e.style.color=colors[i%4];e.style.animationDuration=(4+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),9500)}}
 function sendWish(){let v=$('wishInput').value.trim();if(!v){showToast('اكتبي أمنيتك الأول يا مريم 💗');return}$('wishResult').textContent='أمنيتك طلعت للسما… يا رب تلاقي طريقها للنور ✨';$('wishInput').value='';heartRain()}
 function secretSurprise(){$('surpriseModal').classList.add('show');heartRain()}function closeSurprise(){$('surpriseModal').classList.remove('show')}
+document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('letterModal').classList.contains('show'))closeLetter();if($('surpriseModal').classList.contains('show'))closeSurprise()});
 let toastTimer;function showToast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
 /* ===== Admin panel ===== */
 const FIELD_LABELS={heroName:'الاسم',heroText:'الجملة الرئيسية',letterHeading:'عنوان الرسالة',letterIntro:'مقدمة الرسالة',letterSign:'توقيع الرسالة',counterHeading:'عنوان العداد',counterIntro:'مقدمة العداد',counterFoot:'خاتمة العداد',galleryHeading:'عنوان الصور',galleryIntro:'وصف الصور',reasonsHeading:'عنوان التفاصيل',reasonsIntro:'وصف التفاصيل',secretHeading:'عنوان الخطابات',secretIntro:'وصف الخطابات',wishHeading:'عنوان الأمنية',wishIntro:'وصف الأمنية',finalHeading:'عنوان النهاية',finalText:'رسالة النهاية',finalSign:'توقيع النهاية',surpriseTitle:'عنوان المفاجأة',surpriseText:'نص المفاجأة'};
