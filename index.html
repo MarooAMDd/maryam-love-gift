@@ -116,15 +116,23 @@ section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:n
 .num{font:700 clamp(30px,5.6vw,56px)/1.1 Amiri,serif;direction:ltr;font-variant-numeric:tabular-nums;color:#f3d49c;background:linear-gradient(180deg,#fff2d8,#e9c98c 55%,#c8965c);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 2px 16px rgba(232,96,143,.25))}
 .unit label{display:block;margin-top:8px;font:500 12px/1.5 Tajawal,sans-serif;color:var(--muted);letter-spacing:.4px}
 #counterFoot{margin-top:24px!important}
-.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:34px}
-.photo{height:280px;border-radius:22px;overflow:hidden;border:1px solid rgba(233,201,140,.25);position:relative;background:radial-gradient(circle at 50% 38%,#8a2c55 0%,#3a1740 55%,#160c24 100%);display:grid;place-items:center;box-shadow:0 18px 50px rgba(4,2,10,.45)}
-.photo:nth-child(2){background:radial-gradient(circle at 50% 38%,#2c3a72 0%,#241a4a 55%,#100b20 100%)}
-.photo:nth-child(3){background:radial-gradient(circle at 50% 38%,#6e3a2c 0%,#3b1c36 55%,#150c1f 100%)}
-.photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 52%,rgba(8,5,16,.82));pointer-events:none}
-.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.22,.61,.36,1)}
-.photo:hover img{transform:scale(1.045)}
-.photo .placeholder{width:46%;max-width:150px;height:auto;opacity:.92;filter:drop-shadow(0 4px 18px rgba(0,0,0,.35))}
-.photo .caption{position:absolute;z-index:2;bottom:16px;right:16px;left:16px;text-shadow:0 2px 12px rgba(0,0,0,.6);font:700 21px/1.5 'Aref Ruqaa',Amiri,serif;color:#fff0e6}
+.gallery-marquee{position:relative;direction:ltr;width:100vw;margin:20px calc(50% - 50vw) 0;padding:22px 0 28px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);touch-action:pan-y}
+.gallery{display:flex;flex-wrap:nowrap;align-items:stretch;width:max-content;margin-top:0;direction:ltr;animation:galleryMarquee var(--gal-dur,42s) linear infinite;will-change:transform}
+.gallery.empty{width:100%;flex-wrap:wrap;justify-content:center;gap:16px;animation:none}
+.gallery-marquee:hover .gallery,.gallery-marquee.paused .gallery{animation-play-state:paused}
+@keyframes galleryMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
+.photo{flex:0 0 auto;width:clamp(250px,29vw,390px);height:clamp(240px,24vw,295px);margin-right:18px;padding:0;border-radius:22px;overflow:hidden;border:1px solid rgba(233,201,140,.25);position:relative;background:radial-gradient(circle at 50% 38%,#8a2c55 0%,#3a1740 55%,#160c24 100%);display:grid;place-items:center;box-shadow:0 18px 50px rgba(4,2,10,.45);cursor:zoom-in;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;transition:border-color .35s,box-shadow .35s,transform .2s}
+.gallery.empty .photo{margin-right:0}
+.photo:nth-child(3n+2){background:radial-gradient(circle at 50% 38%,#2c3a72 0%,#241a4a 55%,#100b20 100%)}
+.photo:nth-child(3n){background:radial-gradient(circle at 50% 38%,#6e3a2c 0%,#3b1c36 55%,#150c1f 100%)}
+.photo::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,transparent 58%,rgba(8,5,16,.38));pointer-events:none}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.22,.61,.36,1);user-select:none;-webkit-user-drag:none}
+.photo:hover{border-color:rgba(233,201,140,.62);box-shadow:0 22px 60px rgba(4,2,10,.62),0 0 44px rgba(232,96,143,.2)}
+.photo:hover img{transform:scale(1.065)}
+.photo:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.photo:active{transform:scale(.985)}
+.photo .placeholder{width:42%;max-width:130px;height:auto;opacity:.92;filter:drop-shadow(0 4px 18px rgba(0,0,0,.35));pointer-events:none}
+.gallery-tip{margin-top:4px;color:var(--muted);font:400 14px/1.8 Tajawal,sans-serif;letter-spacing:.2px;opacity:.85}
 .envelopes{grid-template-columns:repeat(4,1fr)}
 .envelopes .card{background:linear-gradient(170deg,rgba(233,201,140,.09),rgba(232,96,143,.06) 55%,rgba(255,255,255,.02))}
 .envelopes .card::after{content:"";position:absolute;inset:8px;border:1px dashed rgba(233,201,140,.22);border-radius:15px;pointer-events:none;transition:border-color .3s}
@@ -170,6 +178,19 @@ footer{text-align:center;color:#9c8799;padding:44px 20px 56px;font-size:12.5px;l
 @keyframes letterWinOut{to{opacity:0;transform:translateY(14px) scale(.96)}}
 #musicBtn.playing{border-color:rgba(233,201,140,.65);background:rgba(233,201,140,.14);color:#ffe9c4;box-shadow:0 0 22px rgba(233,201,140,.18)}
 @media (prefers-reduced-motion:reduce){.hero-inner>*{animation:none}.orbit,.scrollhint::after,.final-heart,.letter-seal,.letter-modal.show,.letter-modal.closing,.letter-modal.closing .letter-window,.letter-window{animation:none}}
+.photo-lightbox{z-index:70;background:rgba(5,3,10,.94);padding:clamp(16px,5vw,44px)}
+.photo-lightbox.show{animation:modalFade .28s ease both}
+.lightbox-frame{position:relative;display:flex;align-items:center;justify-content:center;max-width:min(1040px,100%);max-height:92vh;max-height:92dvh;animation:lightboxIn .42s cubic-bezier(.2,.7,.25,1) both}
+@keyframes lightboxIn{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:none}}
+.lightbox-frame img{display:block;width:auto;height:auto;max-width:100%;max-height:84vh;max-height:84dvh;border-radius:18px;border:1px solid rgba(233,201,140,.36);background:#160c24;box-shadow:0 32px 90px rgba(0,0,0,.7),0 0 80px rgba(232,96,143,.16);object-fit:contain;animation:lbImgIn .32s ease both;user-select:none;-webkit-user-drag:none}
+@keyframes lbImgIn{from{opacity:.25;transform:scale(.975)}to{opacity:1;transform:none}}
+.photo-lightbox .close{z-index:7;top:10px;left:10px;background:#241530;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+.lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;padding:0 0 4px;background:rgba(22,13,36,.78);border:1px solid rgba(233,201,140,.4);color:#ffe2b8;font:400 32px/1 Amiri,serif;cursor:pointer;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .25s,border-color .25s,transform .25s;user-select:none}
+.lb-nav:hover{background:rgba(232,96,143,.32);border-color:var(--rose);transform:translateY(-50%) scale(1.08)}
+.lb-prev{right:12px}
+.lb-next{left:12px}
+.photo-lightbox.single .lb-nav{display:none}
+@media (prefers-reduced-motion:reduce){.gallery{animation:none}.gallery-marquee{overflow-x:auto;-webkit-mask-image:none;mask-image:none;scrollbar-width:thin}.photo-lightbox.show,.lightbox-frame,.lightbox-frame img{animation:none}}
 /* ===== Admin panel ===== */
 #admin{display:none;position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 15% 0%,#2d1b4a 0,transparent 50%),radial-gradient(ellipse at 90% 100%,#3d1838 0,transparent 45%),rgba(8,6,15,.97);padding:16px}
 #admin.open{display:flex;align-items:stretch;justify-content:center}
@@ -260,10 +281,15 @@ footer{text-align:center;color:#9c8799;padding:44px 20px 56px;font-size:12.5px;l
   .counter{grid-template-columns:repeat(2,1fr);row-gap:16px}
   .unit:nth-child(3)::before{display:none}
   .unit:nth-child(n+3){border-top:1px solid rgba(233,201,140,.14);padding-top:18px}
-  .gallery{grid-template-columns:1fr 1fr;gap:11px}
-  .photo{height:190px}
-  .photo:first-child{grid-column:span 2;height:215px}
-  .photo .caption{font-size:18px;bottom:12px;right:12px;left:12px}
+  .gallery-marquee{margin-top:14px;padding:14px 0 20px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+  .photo{width:min(74vw,285px);height:clamp(185px,53vw,235px);margin-right:12px;border-radius:18px}
+  .gallery-tip{font-size:13px}
+  .photo-lightbox{padding:14px 10px}
+  .photo-lightbox .close{top:8px;left:8px;width:34px;height:34px;font-size:18px}
+  .lightbox-frame img{max-height:82vh;max-height:82dvh;border-radius:14px}
+  .lb-nav{width:38px;height:38px;font-size:26px}
+  .lb-prev{right:8px}
+  .lb-next{left:8px}
   .card{padding:22px 12px 20px}
   .card h3{font-size:20px}
   .emoji{width:50px;height:50px;font-size:23px}
@@ -282,13 +308,14 @@ footer{text-align:center;color:#9c8799;padding:44px 20px 56px;font-size:12.5px;l
 <section class="hero" id="home"><div class="orbit"></div><div class="hero-inner"><div class="eyebrow">هدية صغيرة من القلب</div><svg class="hero-mark" viewBox="0 0 200 110" aria-hidden="true"><defs><linearGradient id="goldGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0cf"/><stop offset=".5" stop-color="#e9c98c"/><stop offset="1" stop-color="#c8965c"/></linearGradient></defs><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" transform="translate(54 8) scale(4.3)" fill="url(#goldGrad)" fill-opacity=".92"/><path d="M60 35Q60 46 71 46Q60 46 60 57Q60 46 49 46Q60 46 60 35Z" fill="#fff0cf"/><path d="M164 51Q164 58 171 58Q164 58 164 65Q164 58 157 58Q164 58 164 51Z" fill="#ffd6e0"/><circle cx="44" cy="74" r="1.7" fill="#e9c98c"/><circle cx="176" cy="34" r="1.7" fill="#ffd6e0"/><circle cx="86" cy="94" r="1.2" fill="#e9c98c"/></svg><h1 id="heroName">مريم</h1><p id="heroText">يا قلبي… عملتلك عالم صغير وسط النجوم، فيه كلام يمكن ميتقالش كل يوم بس حقيقي موجود جوايا طول اليوم</p><div class="hero-actions"><button class="btn primary" onclick="go('letter')">ابدئي الحكاية ♡</button><button class="btn ghost" onclick="heartRain()">مطر قلوب ✨</button></div></div><div class="scrollhint">كل نجمة هنا شايلة كلمة حلوة ليكي ↓</div></section>
 <section id="letter"><div class="wrap"><div class="head"><div class="eyebrow">من قلبي ليكي</div><h2 id="letterHeading">رسالة ليكي يا قلبي</h2><p class="sub" id="letterIntro">كل صفحة فيها كلمة من قلبي… اضغطي التالي عشان تكملي.</p></div><div class="letter-teaser"><button class="letter-open" id="openLetterBtn" type="button" onclick="openLetter()" aria-haspopup="dialog" aria-controls="letterModal"><span class="letter-seal" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 20.2C7.2 16.9 4.2 14.2 4.2 10.7a4.1 4.1 0 0 1 7.8-1.6 4.1 4.1 0 0 1 7.8 1.6c0 3.5-3 6.2-7.8 9.5z" fill="currentColor"/></svg></span><span class="letter-open-text"><strong>رسالة ليكي</strong><small>اضغطي عشان تفتحيها 💌</small></span></button></div></div></section>
 <section id="counter"><div class="wrap"><div class="head"><div class="eyebrow">كل يوم ليه حكاية</div><h2 id="counterHeading">3 سنين من الحكاية ❤️</h2><p class="sub" id="counterIntro">وكل يوم فيهم ليه مكانه في قلبي.</p></div><div class="glass"><div class="counter"><div class="unit"><div class="num" id="days">000</div><label>يوم</label></div><div class="unit"><div class="num" id="hours">00</div><label>ساعة</label></div><div class="unit"><div class="num" id="minutes">00</div><label>دقيقة</label></div><div class="unit"><div class="num" id="seconds">00</div><label>ثانية</label></div></div><p class="sub" style="margin-top:22px" id="counterFoot">وكل ثانية جاية… أتمنى تكون أحلى من اللي قبلها ✨</p></div></div></section>
-<section id="gallery"><div class="wrap"><div class="head"><div class="eyebrow">ذكرياتنا</div><h2 id="galleryHeading">لحظات تستاهل تتعلّق</h2><p class="sub" id="galleryIntro">ضيف صوركم من لوحة التحكم، وخلي كل صورة تحكي ذكرى.</p></div><div class="gallery" id="galleryGrid"><div class="photo"><span class="placeholder">🌌</span><span class="caption">حكايتنا</span></div><div class="photo"><span class="placeholder">🌙</span><span class="caption">ليالينا</span></div><div class="photo"><span class="placeholder">🌹</span><span class="caption">أجمل تفاصيلنا</span></div></div></div></section>
+<section id="gallery"><div class="wrap"><div class="head"><div class="eyebrow">ذكرياتنا</div><h2 id="galleryHeading">لحظات تستاهل تتعلّق</h2><p class="sub" id="galleryIntro">ضيف صوركم من لوحة التحكم، وخلي كل صورة تحكي ذكرى.</p></div><div class="gallery-marquee" id="galleryMarquee"><div class="gallery empty" id="galleryGrid"><div class="photo"><span class="placeholder">🌌</span></div><div class="photo"><span class="placeholder">🌙</span></div><div class="photo"><span class="placeholder">🌹</span></div></div></div><div class="gallery-tip">اضغطي على أي صورة تكبّر ♡</div></div></section>
 <section id="reasons"><div class="wrap"><div class="head"><div class="eyebrow">تفاصيل صغيرة</div><h2 id="reasonsHeading">تفاصيلك اللي بتنور</h2><p class="sub" id="reasonsIntro">حاجات صغيرة، بس عندي بالدنيا كلها.</p></div><div class="grid" id="reasonGrid"></div></div></section>
 <section id="letters"><div class="wrap"><div class="head"><div class="eyebrow" id="secretEyebrow">افتحيها وقت ما تحتاجي</div><h2 id="secretHeading">ظروف صغيرة جواها كلام كبير</h2><p class="sub" id="secretIntro">اختاري الظرف اللي شبه إحساسك وافتحيه 💌</p></div><div class="grid envelopes" id="envelopeGrid"></div><div class="glass note-preview" id="notePreview"><h3 id="noteTitle"></h3><p id="noteText"></p></div></div></section>
 <section id="wish"><div class="wrap"><div class="head"><div class="eyebrow">اطلبي أمنية</div><h2 id="wishHeading">أمنية بين النجوم</h2><p class="sub" id="wishIntro">اكتبي أمنية نفسك فيها وخليها تطير للسما ✨</p></div><div class="glass wish"><input id="wishInput" maxlength="120" placeholder="اكتبي دعوتك"><button class="btn primary" style="margin-top:15px" onclick="sendWish()">ابعتيها للنجوم ✨</button><div class="wish-result" id="wishResult"></div></div></div></section>
 <section id="final"><div class="wrap"><div class="final-heart">♥</div><div class="eyebrow">آخر حاجة</div><h2 id="finalHeading">وعد صغير</h2><div class="glass"><div class="final-text" id="finalText">يا مريم، أتمنى دايمًا تفضلي شايفة نفسك بعيني… جميلة، غالية، وتستاهلي كل حاجة حلوة في الدنيا.</div><div class="signature" id="finalSign">إنتِ حكاية حلوة يا قلبي ✨</div></div><button class="btn primary" style="margin-top:24px" onclick="heartRain()">اضغطي هنا عشان الدنيا تمطر قلوب ❤️</button><div style="margin-top:18px"><button class="smallbtn" onclick="secretSurprise()">♡ اضغطي على قلبي لوحدك ♡</button></div></div></section>
 <footer id="footer">صُنع بحب مخصوص لمريم ♡</footer>
 <div class="modal letter-modal" id="letterModal" role="dialog" aria-modal="true" aria-labelledby="letterModalTitle" aria-hidden="true" onclick="if(event.target===this)closeLetter()"><div class="glass letter-window" role="document"><button class="close" type="button" onclick="closeLetter()" title="إغلاق" aria-label="إغلاق الرسالة">✕</button><div class="letter-window-scroll" id="letterScroll"><div class="letter-window-head"><div class="eyebrow">من قلبي ليكي</div><h3 id="letterModalTitle">رسالة ليكي</h3></div><div class="letter" id="letterBody"></div><div class="dots" id="letterDots"></div><div class="signature" id="letterSign">من قلبي ليكي، بكل الحب ❤️</div><div class="letter-nav"><button class="btn ghost" id="prevLetter" type="button" onclick="prevPage()">السابق</button><button class="btn primary" id="nextLetter" type="button" onclick="nextPage()">التالي ♥</button></div></div></div></div>
+<div class="modal photo-lightbox" id="photoLightbox" role="dialog" aria-modal="true" aria-label="تكبير الصورة" aria-hidden="true" onclick="if(event.target===this)closePhotoLightbox()"><div class="lightbox-frame" role="document"><button class="close" type="button" onclick="closePhotoLightbox()" title="إغلاق" aria-label="إغلاق الصورة">✕</button><button class="lb-nav lb-prev" type="button" onclick="stepPhoto(-1)" title="السابقة" aria-label="الصورة السابقة">‹</button><img id="lightboxImg" alt=""><button class="lb-nav lb-next" type="button" onclick="stepPhoto(1)" title="التالية" aria-label="الصورة التالية">›</button></div></div>
 <div class="modal" id="surpriseModal" onclick="if(event.target===this)closeSurprise()"><div class="glass modalbox"><button class="close" onclick="closeSurprise()">×</button><div class="final-heart">💗</div><h2 id="surpriseTitle">سر صغير ليكي</h2><p class="letter" id="surpriseText">لو وصلتي لحد هنا، فعايزك تعرفي إنك غالية عندي أكتر من أي كلام… ودي هدية صغيرة من قلبي لقلبك.</p></div></div>
 <div id="admin" aria-hidden="true">
   <div class="admin-shell">
@@ -438,14 +465,77 @@ const GALLERY_ICONS=[
 `<svg class="placeholder" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" transform="translate(28 12) scale(3.6)" fill="rgba(233,201,140,.14)" stroke="#e9c98c" stroke-width=".9" stroke-linejoin="round"/><path d="M24 26c.9 5.6 2 6.7 7.6 7.6-5.6.9-6.7 2-7.6 7.6-.9-5.6-2-6.7-7.6-7.6 5.6-.9 6.7-2 7.6-7.6z" fill="#ffd6e0"/><circle cx="96" cy="92" r="2.2" fill="#ffd6e0"/></svg>`,
 `<svg class="placeholder" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 98C28 76 16 58 16 42a21 21 0 0 1 44-10 21 21 0 0 1 44 10c0 16-12 34-44 56z" fill="rgba(232,96,143,.16)" stroke="#e9c98c" stroke-width="2" stroke-linejoin="round"/><path d="M38 44c0-6 4-10 10-10" fill="none" stroke="#ffd6e0" stroke-width="2" stroke-linecap="round" opacity=".7"/></svg>`
 ];
-function renderGallery(){let g=$('galleryGrid');let list=photos.map((p,i)=>({p,i})).filter(x=>photoSrc(x.p));if(!list.length){g.innerHTML=['حكايتنا','ليالينا','أجمل تفاصيلنا'].map((c,i)=>`<div class="photo">${GALLERY_ICONS[i]||GALLERY_ICONS[0]}<span class="caption">${c}</span></div>`).join('');return}g.innerHTML=list.map(({p,i})=>`<div class="photo"><img src="${photoSrc(p)}" alt="ذكرى ${i+1}"><span class="caption">${escapeHtml(p.name||'ذكرى حلوة')}</span></div>`).join('')}
+let galleryResizeTimer=null,galleryViewportW=0,lightboxOpen=false,lightboxList=[],lightboxPos=0,lightboxLastFocus=null;
+function galleryPhotoBtn(p,idx,clone){return `<button type="button" class="photo" onclick="openPhotoLightbox(${idx})" aria-label="تكبير الصورة"${clone?' aria-hidden="true" tabindex="-1"':''}><img src="${photoSrc(p)}" alt="${clone?'':'ذكرى'}"></button>`}
+function renderGallery(){
+  const g=$('galleryGrid');if(!g)return;
+  galleryViewportW=innerWidth;
+  const list=photos.map((p,i)=>({p,i})).filter(x=>photoSrc(x.p));
+  if(!list.length){
+    g.classList.add('empty');g.style.animation='none';g.style.removeProperty('--gal-dur');
+    g.innerHTML=GALLERY_ICONS.slice(0,3).map(svg=>`<div class="photo placeholder-photo">${svg}</div>`).join('');
+    return;
+  }
+  g.classList.remove('empty');
+  g.style.animation='none';
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const base=list.map(({p,i})=>galleryPhotoBtn(p,i,false)).join('');
+  g.innerHTML=base;
+  if(reduce){g.style.removeProperty('--gal-dur');return}
+  const setW=g.scrollWidth||1;
+  const repeats=Math.min(12,Math.max(1,Math.ceil((innerWidth+320)/setW)));
+  const half=list.map(({p,i})=>galleryPhotoBtn(p,i,false)).join('').repeat(repeats);
+  const copy=list.map(({p,i})=>galleryPhotoBtn(p,i,true)).join('').repeat(repeats);
+  g.innerHTML=half+copy;
+  const halfW=(g.scrollWidth/2)||1;
+  const dur=Math.max(20,Math.min(95,halfW/56));
+  g.style.setProperty('--gal-dur',dur.toFixed(1)+'s');
+  void g.offsetWidth;
+  g.style.animation='';
+}
+function fillLightbox(){
+  const cur=lightboxList[lightboxPos];if(!cur)return;
+  const img=$('lightboxImg');img.style.animation='none';img.src=photoSrc(cur.p);img.alt='ذكرى';void img.offsetWidth;img.style.animation='';
+  $('photoLightbox').classList.toggle('single',lightboxList.length<2);
+}
+function openPhotoLightbox(idx){
+  const list=photos.map((p,i)=>({p,i})).filter(x=>photoSrc(x.p));
+  const pos=list.findIndex(x=>x.i===idx);if(pos<0)return;
+  lightboxList=list;lightboxPos=pos;lightboxLastFocus=document.activeElement;
+  lightboxOpen=true;
+  const m=$('photoLightbox');m.classList.add('show');m.setAttribute('aria-hidden','false');
+  document.documentElement.classList.add('modal-open');document.body.classList.add('modal-open');
+  const gm=$('galleryMarquee');if(gm)gm.classList.add('paused');
+  fillLightbox();
+  const cb=m.querySelector('.close');if(cb)try{cb.focus({preventScroll:true})}catch(e){}
+}
+function closePhotoLightbox(){
+  if(!lightboxOpen)return;
+  lightboxOpen=false;
+  const m=$('photoLightbox');m.classList.remove('show');m.setAttribute('aria-hidden','true');
+  const gm=$('galleryMarquee');if(gm)gm.classList.remove('paused');
+  if(!letterModalOpen){document.documentElement.classList.remove('modal-open');document.body.classList.remove('modal-open')}
+  if(lightboxLastFocus&&lightboxLastFocus.focus)try{lightboxLastFocus.focus({preventScroll:true})}catch(e){}
+  const img=$('lightboxImg');img.removeAttribute('src');
+}
+function stepPhoto(dir){
+  if(!lightboxOpen||lightboxList.length<2)return;
+  lightboxPos=(lightboxPos+dir+lightboxList.length)%lightboxList.length;
+  fillLightbox();
+}
+addEventListener('resize',()=>{if(Math.abs(innerWidth-galleryViewportW)<40)return;clearTimeout(galleryResizeTimer);galleryResizeTimer=setTimeout(renderGallery,200)},{passive:true});
+(function(){
+  const gm=$('galleryMarquee');if(!gm)return;
+  gm.addEventListener('pointerdown',()=>gm.classList.add('paused'));
+  ['pointerup','pointercancel','pointerleave'].forEach(ev=>gm.addEventListener(ev,()=>{if(!lightboxOpen)gm.classList.remove('paused')}));
+})();
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function updateCounter(){let then=new Date(startDate+'T00:00:00'),now=new Date();let diff=Math.max(0,now-then),d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;$('days').textContent=String(d).padStart(3,'0');$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0')}
 setInterval(updateCounter,1000);
 function heartRain(){let symbols=['♡','♥','✦','✧','❀'];let colors=['#ffd6e0','#e9c98c','#e8608f','#fff5ef'];for(let i=0;i<30;i++){let e=document.createElement('span');e.className='float';e.textContent=symbols[Math.floor(Math.random()*symbols.length)];e.style.left=(5+Math.random()*85)+'vw';e.style.fontSize=(14+Math.random()*25)+'px';e.style.color=colors[i%4];e.style.animationDuration=(4+Math.random()*5)+'s';document.body.appendChild(e);setTimeout(()=>e.remove(),9500)}}
 function sendWish(){let v=$('wishInput').value.trim();if(!v){showToast('اكتبي دعوتك الأول يا مريم 💗');return}$('wishResult').textContent='ربنا يتقبل دعواتك يا حبيبتي 🤲💗';$('wishInput').value='';heartRain()}
 function secretSurprise(){$('surpriseModal').classList.add('show');heartRain()}function closeSurprise(){$('surpriseModal').classList.remove('show')}
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if($('letterModal').classList.contains('show'))closeLetter();if($('surpriseModal').classList.contains('show'))closeSurprise()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){if($('letterModal').classList.contains('show'))closeLetter();if($('photoLightbox').classList.contains('show'))closePhotoLightbox();if($('surpriseModal').classList.contains('show'))closeSurprise();return}if(lightboxOpen&&(e.key==='ArrowLeft'||e.key==='ArrowRight')){e.preventDefault();stepPhoto(e.key==='ArrowLeft'?1:-1)}});
 let toastTimer;function showToast(s){$('toast').textContent=s;$('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),2600)}
 /* ===== Admin panel ===== */
 const FIELD_LABELS={heroName:'الاسم',heroText:'الجملة الرئيسية',letterHeading:'عنوان الرسالة',letterIntro:'مقدمة الرسالة',letterSign:'توقيع الرسالة',counterHeading:'عنوان العداد',counterIntro:'مقدمة العداد',counterFoot:'خاتمة العداد',galleryHeading:'عنوان الصور',galleryIntro:'وصف الصور',reasonsHeading:'عنوان التفاصيل',reasonsIntro:'وصف التفاصيل',secretEyebrow:'العنوان الصغير فوق العنوان',secretHeading:'عنوان الظروف',secretIntro:'وصف الظروف',secretCardHint:'الجملة اللي تحت كل ظرف',wishHeading:'عنوان الأمنية',wishIntro:'وصف الأمنية',finalHeading:'عنوان النهاية',finalText:'رسالة النهاية',finalSign:'توقيع النهاية',surpriseTitle:'عنوان المفاجأة',surpriseText:'نص المفاجأة'};
