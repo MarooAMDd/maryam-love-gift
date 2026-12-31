@@ -907,7 +907,7 @@ async function previewSong(i,btn){
 
 /* ===== Music: playlist from Firebase, fallback to ambient pad ===== */
 let playerEl=null,currentSongId=null,musicOn=false,musicLoading=false,synth=null,synthMaster=null,synthOn=false;
-let musicAutoTried=false,musicAutoPending=false,musicAutoBound=false,musicAutoHandler=null,musicPolicyBlocked=false;
+let musicAutoTried=false,musicAutoPending=false,musicAutoBound=false,musicAutoHandler=null,musicPolicyBlocked=false,musicGestureQueued=false;
 const MUSIC_GESTURES=['pointerdown','touchstart','keydown'];
 function playableSongs(){return (Array.isArray(songs)?songs:[]).filter(s=>s&&(s.url||(s.chunks&&s.chunks>0)))}
 function updateMusicBtn(){const b=$('musicBtn');if(!b)return;b.textContent=musicLoading?'⏳ جاري التحميل…':(musicOn||synthOn)?'♫ إيقاف':'♫ الموسيقى';b.classList.toggle('playing',musicOn||synthOn)}
@@ -941,13 +941,21 @@ function scheduleAutoMusic(){
   setTimeout(()=>{tryAutoMusic(false)},80);
 }
 async function tryAutoMusic(fromGesture){
-  if(musicOn||synthOn){musicAutoPending=false;unbindAutoMusicGesture();return true}
+  const isGesture=fromGesture===true,isRetry=fromGesture==='retry';
+  if(isGesture)musicGestureQueued=true;
+  if(musicOn||synthOn){musicAutoPending=false;musicGestureQueued=false;unbindAutoMusicGesture();return true}
   if(musicLoading)return false;
-  if(!playableSongs().length)return false;
+  if(!playableSongs().length){musicGestureQueued=false;return false}
   const ok=await playSongAt(0,{auto:true});
-  if(ok){musicAutoPending=false;unbindAutoMusicGesture()}
-  else if(musicPolicyBlocked){musicAutoPending=true;bindAutoMusicGesture()}
-  else{musicAutoPending=false}
+  if(ok){musicAutoPending=false;musicGestureQueued=false;unbindAutoMusicGesture()}
+  else{
+    musicAutoPending=true;bindAutoMusicGesture();
+    if(musicGestureQueued&&!isRetry){
+      musicGestureQueued=false;
+      return await tryAutoMusic('retry');
+    }
+    musicGestureQueued=false;
+  }
   return ok;
 }
 async function playSongAt(i,opts){
@@ -978,7 +986,7 @@ async function playSongAt(i,opts){
   }
 }
 async function toggleMusic(){
-  musicAutoTried=true;musicAutoPending=false;unbindAutoMusicGesture();
+  musicAutoTried=true;musicAutoPending=false;musicGestureQueued=false;unbindAutoMusicGesture();
   if(musicLoading)return;
   const list=playableSongs();
   if(list.length){
@@ -1231,7 +1239,7 @@ load();apply();updateCounter();
   window.loadMaryamSongUrl=async(song)=>{
     if(songUrlCache[song.id])return songUrlCache[song.id];
     const total=song.chunks||0;
-    const docs=await Promise.all(Array.from({length:total},(_,i)=>restGet('maryamSiteAudio/'+chunkId(song.id,i),35000)));
+    const docs=await Promise.all(Array.from({length:total},(_,i)=>restGet('maryamSiteAudio/'+chunkId(song.id,i),60000)));
     const parts=docs.map((j,i)=>{
       const b64=(j&&j.fields&&j.fields.data&&j.fields.data.stringValue)||'';
       if(!b64)throw new Error('missing audio chunk '+i);
