@@ -5,8 +5,9 @@
 <meta name="theme-color" content="#0f0a18">
 <title>مريم | حكايتنا بين النجوم</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%97%3C/text%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@700&family=Tajawal:wght@400;500;700&display=swap"></noscript>
 <style>
 :root{--ink:#0f0a18;--plum:#22132e;--wine:#4c1736;--rose:#e8608f;--blush:#ffd6e0;--pink:#f4a8c2;--gold:#e9c98c;--gold-deep:#c8965c;--lav:#cbb4ff;--text:#fdf2ee;--cream:#fdf2ee;--muted:#c9b2c2;--glass:rgba(255,255,255,.045);--line:rgba(233,201,140,.24)}
 *{box-sizing:border-box}
@@ -121,12 +122,13 @@ section::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:n
 .gallery.empty{width:100%;flex-wrap:wrap;justify-content:center;gap:16px;animation:none}
 .gallery-marquee:hover .gallery,.gallery-marquee.paused .gallery{animation-play-state:paused}
 .gallery-marquee.resumed:hover .gallery{animation-play-state:running}
+.gallery-marquee.off .gallery,.gallery-marquee.off .photo{animation-play-state:paused}
 .gallery-marquee.dragging{cursor:grabbing}
 .gallery-marquee.dragging .photo{cursor:grabbing;animation-play-state:paused}
 .gallery-marquee.dragging .photo:hover{--ty:-4px;--sc:.99;--rx:0deg;--ry:0deg}
 @keyframes galleryMarquee{from{transform:translate3d(0,0,0)}to{transform:translate3d(-50%,0,0)}}
 @keyframes cardBob{0%,100%{translate:0 calc(var(--bob,4px) * -1)}50%{translate:0 var(--bob,4px)}}
-.photo{--oy:0px;--ty:0px;--tilt:0deg;--rx:0deg;--ry:0deg;--sc:1;flex:0 0 auto;width:clamp(250px,29vw,390px);height:clamp(240px,24vw,295px);margin-right:18px;padding:0;border-radius:22px;overflow:hidden;border:1px solid rgba(233,201,140,.28);position:relative;background:radial-gradient(circle at 50% 38%,#8a2c55 0%,#3a1740 55%,#160c24 100%);display:grid;place-items:center;box-shadow:0 18px 50px rgba(4,2,10,.45),7px 7px 0 -1px rgba(232,96,143,.22),13px 13px 0 -2px rgba(233,201,140,.17);cursor:zoom-in;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;transform:perspective(900px) translateY(calc(var(--oy) + var(--ty))) rotateZ(var(--tilt)) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sc));transform-origin:50% 55%;transition:transform .55s cubic-bezier(.22,.61,.36,1),border-color .35s,box-shadow .35s;animation:cardBob 5.2s ease-in-out infinite;animation-delay:var(--bd,0s);will-change:transform}
+.photo{--oy:0px;--ty:0px;--tilt:0deg;--rx:0deg;--ry:0deg;--sc:1;flex:0 0 auto;width:clamp(250px,29vw,390px);height:clamp(240px,24vw,295px);margin-right:18px;padding:0;border-radius:22px;overflow:hidden;border:1px solid rgba(233,201,140,.28);position:relative;background:radial-gradient(circle at 50% 38%,#8a2c55 0%,#3a1740 55%,#160c24 100%);display:grid;place-items:center;box-shadow:0 18px 50px rgba(4,2,10,.45),7px 7px 0 -1px rgba(232,96,143,.22),13px 13px 0 -2px rgba(233,201,140,.17);cursor:zoom-in;appearance:none;-webkit-appearance:none;-webkit-tap-highlight-color:transparent;transform:perspective(900px) translateY(calc(var(--oy) + var(--ty))) rotateZ(var(--tilt)) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--sc));transform-origin:50% 55%;transition:transform .55s cubic-bezier(.22,.61,.36,1),border-color .35s,box-shadow .35s;animation:cardBob 5.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
 .gallery-marquee.paused .photo,.photo:hover{animation-play-state:paused}
 .photo.alt-a{--oy:-4px;--tilt:-1.2deg}
 .photo.alt-b{--oy:8px;--tilt:1.2deg}
@@ -366,7 +368,7 @@ const DEFAULT_LETTERS=[
 const DEFAULT_REASONS=[['✨','روحك الحلوة','الطاقة الجميلة اللي بتسيبيها في أي مكان.'],['🌷','طيبة قلبك','الحنية اللي فيكي والاهتمام بالتفاصيل.'],['🌙','وجودك','مجرد إنك موجودة بيخلّي حاجات كتير أهدى.'],['💗','ضحكتك','تفصيلة صغيرة، بس قادرة تغيّر يوم كامل.']];
 const DEFAULT_NOTES=[['💌','لما تكوني زعلانة','خدي نفس يا قلبي… ومهما كان اليوم تقيل، افتكري إنك مش مطالبة تكوني قوية طول الوقت. من حقك ترتاحي وتاخدي وقتك. أتمنى أكون دايمًا مساحة أمان وراحة ليكي.'],['💕','لما تشتاقيلي','بصي للسما… يمكن نكون بعيد عن بعض في اللحظة دي، بس في نفس السما نجوم كتير بتفكّرني إن المسافات مش بتغيّر مكانة حد في القلب. ببعتلك حضن كبير من هنا.'],['🌸','لما تنسي إنك جميلة','إنتِ مش جميلة بس في شكلك؛ إنتِ جميلة في روحك، في طريقتك، في قلبك، وفي التفاصيل اللي يمكن إنتِ مش واخدة بالك منها. متقلليش أبدًا من نفسك يا مريم.'],['⭐','لما تحتاجي تبتسمي','مهمتك دلوقتي بسيطة: ابتسمي ولو ابتسامة صغيرة 😊 لأن في حد بيتمنى يشوفك مبسوطة وبيحب يشوف النور اللي في عينيكي.']];
 const TEXT_KEYS=Object.keys(DEFAULT);
-let custom={},photos=[],cloudPhotoData={},letterPage=0,startDate='2023-12-28';
+let custom={},photos=[],cloudPhotoData={},photoThumbData={},photoThumbUrls={},letterPage=0,startDate='2023-12-28';
 let LETTERS=DEFAULT_LETTERS.slice(),REASONS=DEFAULT_REASONS.map(x=>x.slice()),NOTES=DEFAULT_NOTES.map(x=>x.slice()),songs=[];
 function load(){try{custom=JSON.parse(localStorage.getItem('maryamTexts')||'{}');photos=JSON.parse(localStorage.getItem('maryamPhotos')||'[]');startDate=localStorage.getItem('maryamStart')||startDate}catch(e){custom={};photos=[]}}
 function val(k){return custom[k]??DEFAULT[k]}
@@ -470,7 +472,35 @@ function renderReasons(){$('reasonGrid').innerHTML=REASONS.map((x,i)=>`<div clas
 function showReason(i){if(REASONS[i])showToast(REASONS[i][2])}
 function renderNotes(){$('envelopeGrid').innerHTML=NOTES.map((x,i)=>`<div class="card" onclick="openNote(${i})"><div class="emoji">${escapeHtml(x[0])}</div><h3>${escapeHtml(x[1])}</h3><p>${escapeHtml(val('secretCardHint'))}</p></div>`).join('')}
 function openNote(i){const n=NOTES[i];if(!n)return;$('noteTitle').textContent=n[1];$('noteText').textContent=n[2];$('notePreview').classList.add('show');$('notePreview').scrollIntoView({behavior:'smooth',block:'nearest'})}
-function photoSrc(p){return p.url||p.data||cloudPhotoData[p.id]||''}
+function dataUrlToBlobUrl(dataUrl){
+  try{
+    const i=dataUrl.indexOf(',');if(i<0)return dataUrl;
+    const mime=(dataUrl.slice(0,i).match(/data:([^;]+)/)||[])[1]||'image/jpeg';
+    const bin=atob(dataUrl.slice(i+1)),arr=new Uint8Array(bin.length);
+    for(let k=0;k<bin.length;k++)arr[k]=bin.charCodeAt(k);
+    return URL.createObjectURL(new Blob([arr],{type:mime}));
+  }catch(e){return dataUrl}
+}
+function thumbSrc(p){
+  if(!p)return '';
+  if(p.url)return p.url;
+  if(p.data)return p.data;
+  if(p.id)return photoThumbUrls[p.id]||photoThumbData[p.id]||cloudPhotoData[p.id]||'';
+  return '';
+}
+function photoSrc(p){return thumbSrc(p)}
+function applyMaryamThumbData(map){
+  const old=photoThumbUrls;
+  photoThumbData=(map&&typeof map==='object')?map:{};
+  const next={};
+  Object.keys(photoThumbData).forEach(id=>{next[id]=dataUrlToBlobUrl(photoThumbData[id])});
+  photoThumbUrls=next;
+  renderGallery();renderPhotoAdmin();
+  Object.keys(old).forEach(id=>{
+    const u=old[id];
+    if(u&&u.startsWith('blob:')&&u!==photoThumbUrls[id]){try{URL.revokeObjectURL(u)}catch(e){}}
+  });
+}
 const GALLERY_ICONS=[
 `<svg class="placeholder" viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16c3 26 15 38 44 44-29 6-41 18-44 44-3-26-15-38-44-44 29-6 41-18 44-44z" fill="rgba(233,201,140,.12)" stroke="#e9c98c" stroke-width="2" stroke-linejoin="round"/><circle cx="98" cy="26" r="3" fill="#ffd6e0"/><circle cx="22" cy="94" r="2.4" fill="#ffd6e0"/></svg>`,
 `<svg class="placeholder" viewBox="0 0 120 120" aria-hidden="true"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" transform="translate(28 12) scale(3.6)" fill="rgba(233,201,140,.14)" stroke="#e9c98c" stroke-width=".9" stroke-linejoin="round"/><path d="M24 26c.9 5.6 2 6.7 7.6 7.6-5.6.9-6.7 2-7.6 7.6-.9-5.6-2-6.7-7.6-7.6 5.6-.9 6.7-2 7.6-7.6z" fill="#ffd6e0"/><circle cx="96" cy="92" r="2.2" fill="#ffd6e0"/></svg>`,
@@ -478,13 +508,13 @@ const GALLERY_ICONS=[
 ];
 let galleryResizeTimer=null,galleryViewportW=0,lightboxOpen=false,lightboxList=[],lightboxPos=0,lightboxLastFocus=null;
 let galleryHalfW=0,galleryDur=0,galleryCancelMotion=null;
-function galleryPhotoBtn(p,idx,clone,pos){const alt=pos%2?'alt-b':'alt-a',bd=(-((pos%4)*1.3)).toFixed(2);return `<button type="button" class="photo ${alt}" style="--bd:${bd}s" onclick="openPhotoLightbox(${idx})" aria-label="تكبير الصورة"${clone?' aria-hidden="true" tabindex="-1"':''}><img src="${photoSrc(p)}" alt="${clone?'':'ذكرى'}" draggable="false"></button>`}
+function galleryPhotoBtn(p,idx,clone,pos){const alt=pos%2?'alt-b':'alt-a',bd=(-((pos%4)*1.3)).toFixed(2);return `<button type="button" class="photo ${alt}" style="--bd:${bd}s" onclick="openPhotoLightbox(${idx})" aria-label="تكبير الصورة"${clone?' aria-hidden="true" tabindex="-1"':''}><img src="${thumbSrc(p)}" alt="${clone?'':'ذكرى'}" loading="lazy" decoding="async" draggable="false"></button>`}
 function renderGallery(){
   const g=$('galleryGrid');if(!g)return;
   if(galleryCancelMotion)galleryCancelMotion();
   galleryHalfW=0;galleryDur=0;
   galleryViewportW=innerWidth;
-  const list=photos.map((p,i)=>({p,i})).filter(x=>photoSrc(x.p));
+  const list=photos.map((p,i)=>({p,i})).filter(x=>thumbSrc(x.p));
   if(!list.length){
     g.classList.add('empty');g.style.animation='none';g.style.removeProperty('--gal-dur');g.style.removeProperty('animation-delay');g.style.removeProperty('transform');
     g.innerHTML=GALLERY_ICONS.slice(0,3).map(svg=>`<div class="photo placeholder-photo">${svg}</div>`).join('');
@@ -509,13 +539,29 @@ function renderGallery(){
   void g.offsetWidth;
   g.style.animation='';
 }
+let lightboxReqId=0;
 function fillLightbox(){
   const cur=lightboxList[lightboxPos];if(!cur)return;
-  const img=$('lightboxImg');img.style.animation='none';img.src=photoSrc(cur.p);img.alt='ذكرى';void img.offsetWidth;img.style.animation='';
+  const img=$('lightboxImg'),token=++lightboxReqId;
+  img.style.animation='none';img.src=thumbSrc(cur.p);img.alt='ذكرى';void img.offsetWidth;img.style.animation='';
   $('photoLightbox').classList.toggle('single',lightboxList.length<2);
+  upgradeLightboxPhoto(cur.p,token);
+}
+async function upgradeLightboxPhoto(p,token){
+  if(!p||p.url||p.data)return;
+  const cached=cloudPhotoData[p.id];
+  if(cached){if(token===lightboxReqId&&lightboxOpen){const img=$('lightboxImg');if(img&&img.getAttribute('src')!==cached)img.src=cached}return}
+  if(!p.id||typeof window.loadMaryamPhotoFull!=='function')return;
+  let data='';
+  try{data=await window.loadMaryamPhotoFull(p.id)}catch(e){return}
+  if(!data||token!==lightboxReqId||!lightboxOpen)return;
+  const probe=new Image();
+  try{await new Promise((res,rej)=>{probe.onload=res;probe.onerror=rej;probe.src=data})}catch(e){return}
+  if(token!==lightboxReqId||!lightboxOpen)return;
+  const img=$('lightboxImg');if(img)img.src=data;
 }
 function openPhotoLightbox(idx){
-  const list=photos.map((p,i)=>({p,i})).filter(x=>photoSrc(x.p));
+  const list=photos.map((p,i)=>({p,i})).filter(x=>thumbSrc(x.p));
   const pos=list.findIndex(x=>x.i===idx);if(pos<0)return;
   lightboxList=list;lightboxPos=pos;lightboxLastFocus=document.activeElement;
   lightboxOpen=true;
@@ -527,7 +573,7 @@ function openPhotoLightbox(idx){
 }
 function closePhotoLightbox(){
   if(!lightboxOpen)return;
-  lightboxOpen=false;
+  lightboxOpen=false;lightboxReqId++;
   const m=$('photoLightbox');m.classList.remove('show');m.setAttribute('aria-hidden','true');
   const gm=$('galleryMarquee');if(gm)gm.classList.remove('paused');
   if(!letterModalOpen){document.documentElement.classList.remove('modal-open');document.body.classList.remove('modal-open')}
@@ -647,6 +693,14 @@ function galleryResumeFrom(off){
   gm.addEventListener('click',e=>{if(suppressClick){suppressClick=false;e.preventDefault();e.stopPropagation()}},true);
   gm.addEventListener('dragstart',e=>e.preventDefault());
 })();
+(function(){
+  const gm=$('galleryMarquee');if(!gm||!('IntersectionObserver' in window))return;
+  gm.classList.add('off');
+  const io=new IntersectionObserver(entries=>{
+    entries.forEach(en=>{if(en.target===gm)gm.classList.toggle('off',!en.isIntersecting)});
+  },{rootMargin:'240px 0px'});
+  io.observe(gm);
+})();
 function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function updateCounter(){let then=new Date(startDate+'T00:00:00'),now=new Date();let diff=Math.max(0,now-then),d=Math.floor(diff/86400000),h=Math.floor(diff/3600000)%24,m=Math.floor(diff/60000)%60,s=Math.floor(diff/1000)%60;$('days').textContent=String(d).padStart(3,'0');$('hours').textContent=String(h).padStart(2,'0');$('minutes').textContent=String(m).padStart(2,'0');$('seconds').textContent=String(s).padStart(2,'0')}
 setInterval(updateCounter,1000);
@@ -674,8 +728,10 @@ function openAdmin(){
   pendingSongData={};stopPreview();
   $('admin').classList.add('open');$('admin').style.display='flex';document.body.style.overflow='hidden';
   buildEditor();
+  window.maryamPhotosNeeded=true;
+  if(typeof window.startMaryamPhotosWatch==='function'){try{window.startMaryamPhotosWatch()}catch(e){}}
 }
-function closeAdmin(){stopPreview();$('admin').classList.remove('open');$('admin').style.display='none';document.body.style.overflow='';}
+function closeAdmin(){stopPreview();$('admin').classList.remove('open');$('admin').style.display='none';document.body.style.overflow='';syncSongsPlayer();}
 function autoGrow(el){el.style.height='auto';const min=el.classList.contains('big')?190:(el.classList.contains('md')?110:96);el.style.height=Math.max(min,el.scrollHeight+2)+'px';}
 $('adminBody').addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')autoGrow(e.target)});
 function fieldHtml(k){
@@ -763,7 +819,7 @@ async function resetAll(){
 }
 function renderPhotoAdmin(){
   const w=$('photoList');if(!w)return;
-  w.innerHTML=photos.map((p,i)=>`<div class="fileitem"><img src="${photoSrc(p)}" alt=""><input value="${escapeHtml(p.name||'')}" placeholder="اسم الذكرى" onchange="photos[${i}].name=this.value"><button class="iconbtn danger" onclick="removePhoto(${i})">🗑 حذف الصورة</button></div>`).join('');
+  w.innerHTML=photos.map((p,i)=>`<div class="fileitem"><img src="${thumbSrc(p)}" alt="" loading="lazy" decoding="async"><input value="${escapeHtml(p.name||'')}" placeholder="اسم الذكرى" onchange="photos[${i}].name=this.value"><button class="iconbtn danger" onclick="removePhoto(${i})">🗑 حذف الصورة</button></div>`).join('');
 }
 function removePhoto(i){photos.splice(i,1);renderPhotoAdmin();renderGallery()}
 function newPhotoId(){return 'p_'+Date.now().toString(36)+'_'+Math.random().toString(36).slice(2,8)}
@@ -851,17 +907,53 @@ async function previewSong(i,btn){
 
 /* ===== Music: playlist from Firebase, fallback to ambient pad ===== */
 let playerEl=null,currentSongId=null,musicOn=false,musicLoading=false,synth=null,synthMaster=null,synthOn=false;
+let musicAutoTried=false,musicAutoPending=false,musicAutoBound=false,musicAutoHandler=null,musicPolicyBlocked=false;
+const MUSIC_GESTURES=['pointerdown','touchstart','keydown'];
 function playableSongs(){return (Array.isArray(songs)?songs:[]).filter(s=>s&&(s.url||(s.chunks&&s.chunks>0)))}
 function updateMusicBtn(){const b=$('musicBtn');if(!b)return;b.textContent=musicLoading?'⏳ جاري التحميل…':(musicOn||synthOn)?'♫ إيقاف':'♫ الموسيقى';b.classList.toggle('playing',musicOn||synthOn)}
 function ensurePlayer(){
   if(playerEl)return playerEl;
   playerEl=new Audio();playerEl.preload='auto';
   playerEl.addEventListener('ended',()=>{const list=playableSongs();if(!list.length){musicOn=false;updateMusicBtn();return}const cur=list.findIndex(s=>s.id===currentSongId);playSongAt((cur+1)%list.length)});
-  playerEl.addEventListener('error',()=>{if(musicOn||musicLoading){musicOn=false;musicLoading=false;updateMusicBtn();showToast('تعذر تشغيل الأغنية')}});
+  playerEl.addEventListener('error',()=>{if(musicOn||musicLoading||musicAutoPending){musicOn=false;musicLoading=false;musicPolicyBlocked=false;updateMusicBtn();showToast('تعذر تشغيل الأغنية')}});
   return playerEl;
 }
-async function playSongAt(i){
-  const list=playableSongs(),s=list[i];if(!s)return;
+function bindAutoMusicGesture(){
+  if(musicAutoBound)return;musicAutoBound=true;
+  musicAutoHandler=e=>{
+    if(!musicAutoPending)return;
+    if(e.target&&e.target.closest&&e.target.closest('#musicBtn,#admin'))return;
+    tryAutoMusic(true);
+  };
+  MUSIC_GESTURES.forEach(ev=>document.addEventListener(ev,musicAutoHandler,{capture:true,passive:true}));
+}
+function unbindAutoMusicGesture(){
+  if(!musicAutoHandler)return;
+  MUSIC_GESTURES.forEach(ev=>document.removeEventListener(ev,musicAutoHandler,true));
+  musicAutoHandler=null;musicAutoBound=false;
+}
+function scheduleAutoMusic(){
+  if(musicAutoTried||musicOn||synthOn||musicLoading)return;
+  if($('admin')&&$('admin').classList.contains('open'))return;
+  if(!playableSongs().length)return;
+  musicAutoTried=true;musicAutoPending=true;
+  bindAutoMusicGesture();
+  setTimeout(()=>{tryAutoMusic(false)},80);
+}
+async function tryAutoMusic(fromGesture){
+  if(musicOn||synthOn){musicAutoPending=false;unbindAutoMusicGesture();return true}
+  if(musicLoading)return false;
+  if(!playableSongs().length)return false;
+  const ok=await playSongAt(0,{auto:true});
+  if(ok){musicAutoPending=false;unbindAutoMusicGesture()}
+  else if(musicPolicyBlocked){musicAutoPending=true;bindAutoMusicGesture()}
+  else{musicAutoPending=false}
+  return ok;
+}
+async function playSongAt(i,opts){
+  const auto=!!(opts&&opts.auto);
+  const list=playableSongs(),s=list[i];if(!s)return false;
+  if(musicLoading)return false;
   musicLoading=true;updateMusicBtn();
   try{
     let src=s.url;
@@ -870,18 +962,30 @@ async function playSongAt(i){
     if(currentSongId!==s.id||!el.getAttribute('src')){el.src=src;currentSongId=s.id}
     el.currentTime=0;
     await el.play();
-    musicOn=true;showToast('♫ بتشتغل دلوقتي: '+(s.name||'أغنية'));
-  }catch(e){console.error(e);musicOn=false;showToast('تعذر تشغيل الأغنية، جرّبي تاني')}
-  musicLoading=false;updateMusicBtn();
+    musicOn=true;musicPolicyBlocked=false;musicAutoPending=false;
+    showToast('♫ بتشتغل دلوقتي: '+(s.name||'أغنية'));
+    musicLoading=false;updateMusicBtn();
+    return true;
+  }catch(e){
+    const blocked=auto&&!!e&&(e.name==='NotAllowedError'||/not allowed|user gesture|autoplay/i.test(String(e.message||'')));
+    musicPolicyBlocked=blocked;musicOn=false;
+    if(!blocked){
+      if(auto)console.warn('autoplay unavailable:',e);
+      else{console.error(e);showToast('تعذر تشغيل الأغنية، جرّبي تاني')}
+    }
+    musicLoading=false;updateMusicBtn();
+    return false;
+  }
 }
 async function toggleMusic(){
+  musicAutoTried=true;musicAutoPending=false;unbindAutoMusicGesture();
   if(musicLoading)return;
   const list=playableSongs();
   if(list.length){
     const el=ensurePlayer();
     if(musicOn){el.pause();musicOn=false;updateMusicBtn();return}
     const cur=list.findIndex(s=>s.id===currentSongId);
-    if(cur>=0&&el.getAttribute('src')){try{await el.play();musicOn=true}catch(e){showToast('تعذر تشغيل الأغنية')}updateMusicBtn();return}
+    if(cur>=0&&el.getAttribute('src')){try{await el.play();musicOn=true;musicPolicyBlocked=false}catch(e){showToast('تعذر تشغيل الأغنية')}updateMusicBtn();return}
     await playSongAt(0);return;
   }
   if(!synth){
@@ -900,6 +1004,7 @@ function syncSongsPlayer(){
     try{playerEl.removeAttribute('src');playerEl.load()}catch(e){}
   }
   updateMusicBtn();
+  if(list.length&&!musicAutoTried&&!musicOn)scheduleAutoMusic();
 }
 $('musicBtn').addEventListener('click',toggleMusic);
 
@@ -908,18 +1013,20 @@ const cv=$('stars'),cx=cv.getContext('2d');
 const mobileMQ=matchMedia('(max-width:700px)'),reduceMQ=matchMedia('(prefers-reduced-motion: reduce)');
 let pts=[],drawRaf=0,drawLast=0,drawW=0,drawH=0;
 function seedStars(){
-  const w=innerWidth,h=innerHeight,mob=mobileMQ.matches,dpr=Math.min(devicePixelRatio||1,mob?1.5:2);
+  const w=innerWidth,h=innerHeight,mob=mobileMQ.matches,dpr=Math.min(devicePixelRatio||1,mob?1.35:1.75);
   drawW=w;drawH=h;cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr);cx.setTransform(dpr,0,0,dpr,0,0);
-  const count=Math.min(mob?46:120,Math.floor(w/(mob?15:11)));
+  const count=Math.min(mob?34:84,Math.floor(w/(mob?18:14)));
   pts=Array.from({length:count},()=>({x:Math.random()*w,y:Math.random()*h,r:Math.random()*1.3+.3,p:Math.random()*6,s:.004+Math.random()*.012,a:.2+Math.random()*.7}));
 }
 function paintStars(advance){
   cx.clearRect(0,0,drawW,drawH);
+  cx.fillStyle='#fff0e2';
   for(const p of pts){
     if(advance)p.p+=p.s;
-    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);
-    cx.fillStyle=`rgba(255,240,226,${p.a*(.65+.35*Math.sin(p.p))})`;cx.fill();
+    cx.globalAlpha=Math.max(0,Math.min(1,p.a*(.65+.35*Math.sin(p.p))));
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,Math.PI*2);cx.fill();
   }
+  cx.globalAlpha=1;
 }
 function starLoop(t){
   drawRaf=requestAnimationFrame(starLoop);
@@ -936,130 +1043,294 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(drawRaf
 seedStars();startStars();
 load();apply();updateCounter();
 </script>
-<script type="module">
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js';
-import { getFirestore, doc, collection, onSnapshot, setDoc, deleteDoc, getDoc } from 'https://www.gstatic.com/firebasejs/10.12.5/firebase-firestore.js';
-const firebaseConfig = {
-  apiKey: "AIzaSyB8np56YgLf9Z_ieEGC9C8Dbme55j1BgBo",
-  authDomain: "maryam-love-gift-2026.firebaseapp.com",
-  projectId: "maryam-love-gift-2026",
-  storageBucket: "maryam-love-gift-2026.firebasestorage.app",
-  messagingSenderId: "20635051694",
-  appId: "1:20635051694:web:8ee3c2d4b872835aaa2f3f"
-};
-const statusEl = document.getElementById('cloudStatus');
-const OK_MSG = 'متصل بـ Firebase ✓ التعديلات والصور والأغاني بتتزامن لكل الزوار.';
-const chunkId = (songId, i) => `${songId}_${String(i).padStart(3, '0')}`;
-try {
-  const app = initializeApp(firebaseConfig);
-  const db = getFirestore(app);
-  const siteRef = doc(db, 'maryamSite', 'content');
-  const photosCol = collection(db, 'maryamSitePhotos');
-  let cloudReady = false;
-  let prevCloudSongs = [];
-  const songUrlCache = {};
-  window.loadMaryamSongUrl = async (song) => {
-    if (songUrlCache[song.id]) return songUrlCache[song.id];
-    const parts = [];
-    for (let i = 0; i < (song.chunks || 0); i++) {
-      const snap = await getDoc(doc(db, 'maryamSiteAudio', chunkId(song.id, i)));
-      if (!snap.exists()) throw new Error('missing audio chunk ' + i);
-      const b64 = snap.data().data || '';
-      const bin = atob(b64);
-      const arr = new Uint8Array(bin.length);
-      for (let k = 0; k < bin.length; k++) arr[k] = bin.charCodeAt(k);
-      parts.push(arr);
+<script>
+(function(){
+  const API_KEY="AIzaSyB8np56YgLf9Z_ieEGC9C8Dbme55j1BgBo";
+  const REST_BASE="https://firestore.googleapis.com/v1/projects/maryam-love-gift-2026/databases/(default)/documents/";
+  const statusEl=document.getElementById('cloudStatus');
+  const OK_MSG='متصل بـ Firebase ✓ التعديلات والصور والأغاني بتتزامن لكل الزوار.';
+  const chunkId=(songId,i)=>`${songId}_${String(i).padStart(3,'0')}`;
+  function encVal(v){
+    if(v===null||v===undefined)return {nullValue:null};
+    if(typeof v==='string')return {stringValue:v};
+    if(typeof v==='boolean')return {booleanValue:v};
+    if(typeof v==='number')return Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v};
+    if(Array.isArray(v))return {arrayValue:{values:v.map(encVal)}};
+    if(typeof v==='object'){const f={};Object.keys(v).forEach(k=>{if(v[k]!==undefined)f[k]=encVal(v[k])});return {mapValue:{fields:f}};}
+    return {nullValue:null};
+  }
+  function decVal(v){
+    if(!v||typeof v!=='object')return null;
+    if('stringValue' in v)return v.stringValue;
+    if('integerValue' in v)return Number(v.integerValue);
+    if('doubleValue' in v)return Number(v.doubleValue);
+    if('booleanValue' in v)return v.booleanValue;
+    if('nullValue' in v)return null;
+    if('arrayValue' in v)return (v.arrayValue.values||[]).map(decVal);
+    if('mapValue' in v){const o={},f=v.mapValue.fields||{};Object.keys(f).forEach(k=>{o[k]=decVal(f[k])});return o;}
+    return null;
+  }
+  function encFields(o){const f={};Object.keys(o).forEach(k=>{if(o[k]!==undefined)f[k]=encVal(o[k])});return f;}
+  function decodeDoc(j){return (j&&j.fields)?decVal({mapValue:{fields:j.fields}}):null;}
+  async function restFetch(path,options,ms){
+    const ctrl=(typeof AbortController!=='undefined')?new AbortController():null;
+    const timer=ctrl?setTimeout(()=>{try{ctrl.abort()}catch(e){}},ms||25000):null;
+    try{
+      const opts=Object.assign({cache:'no-store'},options||{});
+      if(ctrl)opts.signal=ctrl.signal;
+      return await fetch(REST_BASE+path+'?key='+API_KEY,opts);
+    }finally{if(timer)clearTimeout(timer)}
+  }
+  async function restGet(path,ms){
+    const r=await restFetch(path,{method:'GET'},ms||25000);
+    if(r.status===404)return null;
+    if(!r.ok)throw new Error('Firestore GET '+r.status);
+    return r.json();
+  }
+  async function restSet(path,fields){
+    const r=await restFetch(path,{method:'PATCH',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:encFields(fields)})},35000);
+    if(!r.ok){let t='';try{t=await r.text()}catch(e){}throw new Error('Firestore save '+r.status+' '+t.slice(0,160));}
+    return r.json();
+  }
+  async function restDelete(path){
+    const r=await restFetch(path,{method:'DELETE'},20000);
+    if(r.status===404)return;
+    if(!r.ok)throw new Error('Firestore delete '+r.status);
+  }
+
+  let cloudReady=false,lastSiteStamp=null,prevCloudSongs=[],knownCloudPhotoIds=new Set();
+  let thumbMap={},thumbChunkCount=0,thumbReloadToken=0,pollBusy=false,initialSiteDone=null,thumbsInitialDone=null;
+  const songUrlCache={};
+
+  function parseThumbChunk(text){
+    try{const m=JSON.parse(text||'{}');return m&&typeof m==='object'?m:{}}catch(e){return {}}
+  }
+  async function loadAlbumThumbs(){
+    const token=++thumbReloadToken;
+    try{
+      const first=await restGet('maryamSitePhotos/thumbs_0',30000);
+      if(!first||!first.fields){
+        if(token===thumbReloadToken){thumbMap={};thumbChunkCount=0;if(typeof window.applyMaryamThumbData==='function')window.applyMaryamThumbData({});}
+        return;
+      }
+      const count=Math.max(1,Number((first.fields.count||{}).integerValue)||1);
+      const maps=[parseThumbChunk((first.fields.data||{}).stringValue)];
+      if(count>1){
+        const rest=await Promise.all(Array.from({length:count-1},(_,i)=>restGet('maryamSitePhotos/thumbs_'+(i+1),30000).catch(()=>null)));
+        rest.forEach(j=>{if(j&&j.fields)maps.push(parseThumbChunk((j.fields.data||{}).stringValue))});
+      }
+      if(token!==thumbReloadToken)return;
+      thumbChunkCount=count;
+      thumbMap=Object.assign({},...maps);
+      if(typeof window.applyMaryamThumbData==='function')window.applyMaryamThumbData(thumbMap);
+    }catch(e){console.warn('thumbs load failed',e)}
+  }
+  function buildThumbChunks(map){
+    const chunks=[];let cur={},len=0;
+    Object.keys(map).forEach(id=>{
+      const th=map[id];if(!th)return;
+      const add=id.length+th.length+8;
+      if(len+add>700000&&Object.keys(cur).length){chunks.push(JSON.stringify(cur));cur={};len=0;}
+      cur[id]=th;len+=add;
+    });
+    if(Object.keys(cur).length||!chunks.length)chunks.push(JSON.stringify(cur));
+    return chunks;
+  }
+  async function writeAlbumThumbs(map){
+    const chunks=buildThumbChunks(map);
+    const oldCount=Math.max(thumbChunkCount,chunks.length);
+    for(let i=0;i<chunks.length;i++){
+      await restSet('maryamSitePhotos/thumbs_'+i,{kind:'thumbs',idx:i,count:chunks.length,data:chunks[i]});
     }
-    const url = URL.createObjectURL(new Blob(parts, { type: song.mime || 'audio/mpeg' }));
-    songUrlCache[song.id] = url;
+    for(let i=chunks.length;i<oldCount;i++){try{await restDelete('maryamSitePhotos/thumbs_'+i)}catch(e){console.warn(e)}}
+    thumbChunkCount=chunks.length;thumbMap=map;
+    if(typeof window.applyMaryamThumbData==='function')window.applyMaryamThumbData(map);
+  }
+  function makePhotoThumb(dataUrl){
+    return new Promise((resolve,reject)=>{
+      const im=new Image();
+      im.onerror=()=>reject(new Error('thumb decode failed'));
+      im.onload=()=>{
+        try{
+          let max=640,q=0.72,out='';
+          for(let k=0;k<12;k++){
+            const scale=Math.min(1,max/Math.max(im.width,im.height));
+            const w=Math.max(1,Math.round(im.width*scale)),h=Math.max(1,Math.round(im.height*scale));
+            const c=document.createElement('canvas');c.width=w;c.height=h;
+            const ctx=c.getContext('2d');ctx.fillStyle='#160c24';ctx.fillRect(0,0,w,h);ctx.drawImage(im,0,0,w,h);
+            out=c.toDataURL('image/webp',q);
+            if(!out.startsWith('data:image/webp'))out=c.toDataURL('image/jpeg',q);
+            if(out.length<=26000)break;
+            if(q>0.5)q-=0.06;else{max=Math.round(max*0.86);q=0.6}
+          }
+          resolve(out);
+        }catch(e){reject(e)}
+      };
+      im.src=dataUrl;
+    });
+  }
+
+  function applySiteData(data,checkPhotos){
+    const stamp=Number(data.updatedAt||0);
+    if(lastSiteStamp!==null&&stamp===lastSiteStamp)return false;
+    const prevPhotosKey=JSON.stringify(photos);
+    lastSiteStamp=stamp;cloudReady=true;
+    custom=data.custom||{};
+    startDate=data.startDate||'2023-12-28';
+    photos=Array.isArray(data.photos)?data.photos:[];
+    songs=Array.isArray(data.songs)?data.songs:[];
+    knownCloudPhotoIds=new Set(photos.filter(p=>p&&p.id&&!p.url).map(p=>p.id));
+    prevCloudSongs=songs.map(s=>({...s}));
+    try{localStorage.setItem('maryamTexts',JSON.stringify(custom));localStorage.setItem('maryamStart',startDate);localStorage.setItem('maryamPhotos',JSON.stringify(photos))}catch(e){}
+    apply();updateCounter();
+    const sd=document.getElementById('startDate');
+    if(sd&&!(document.getElementById('admin')&&document.getElementById('admin').classList.contains('open')))sd.value=startDate;
+    if(statusEl)statusEl.textContent=OK_MSG;
+    if(checkPhotos&&prevPhotosKey!==JSON.stringify(photos))thumbsInitialDone=loadAlbumThumbs();
+    return true;
+  }
+  async function loadSiteInitial(){
+    for(let attempt=0;attempt<2;attempt++){
+      try{
+        const j=await restGet('maryamSite/content',10000);
+        if(!j||!j.fields){
+          cloudReady=true;
+          if(statusEl)statusEl.textContent='Firebase متصل ✓ أول حفظ من لوحة التحكم هيبدأ مزامنة الموقع لكل الزوار.';
+          return;
+        }
+        applySiteData(decodeDoc(j),false);
+        return;
+      }catch(e){
+        if(attempt===0){await new Promise(r=>setTimeout(r,700));continue}
+        console.warn('initial site load failed',e);
+        if(statusEl)statusEl.textContent='تعذر الاتصال بـ Firebase. راجع إعدادات Firestore.';
+      }
+    }
+  }
+  async function pollSite(){
+    if(pollBusy||document.hidden)return;
+    pollBusy=true;
+    try{
+      const j=await restGet('maryamSite/content',10000);
+      if(j&&j.fields){
+        const data=decodeDoc(j),stamp=Number(data.updatedAt||0);
+        if(lastSiteStamp===null||stamp!==lastSiteStamp)applySiteData(data,true);
+      }
+    }catch(e){}
+    finally{pollBusy=false}
+  }
+  window.startMaryamPhotosWatch=()=>Promise.resolve();
+  window.loadMaryamPhotoFull=async(id)=>{
+    if(!id)return '';
+    if(cloudPhotoData[id])return cloudPhotoData[id];
+    const j=await restGet('maryamSitePhotos/'+encodeURIComponent(id),25000);
+    const data=(j&&j.fields&&j.fields.data&&typeof j.fields.data.stringValue==='string')?j.fields.data.stringValue:'';
+    if(data.startsWith('data:image/')){cloudPhotoData[id]=data;return data}
+    return '';
+  };
+  window.loadMaryamSongUrl=async(song)=>{
+    if(songUrlCache[song.id])return songUrlCache[song.id];
+    const total=song.chunks||0;
+    const docs=await Promise.all(Array.from({length:total},(_,i)=>restGet('maryamSiteAudio/'+chunkId(song.id,i),35000)));
+    const parts=docs.map((j,i)=>{
+      const b64=(j&&j.fields&&j.fields.data&&j.fields.data.stringValue)||'';
+      if(!b64)throw new Error('missing audio chunk '+i);
+      const bin=atob(b64),arr=new Uint8Array(bin.length);
+      for(let k=0;k<bin.length;k++)arr[k]=bin.charCodeAt(k);
+      return arr;
+    });
+    const url=URL.createObjectURL(new Blob(parts,{type:song.mime||'audio/mpeg'}));
+    songUrlCache[song.id]=url;
     return url;
   };
-  window.saveMaryamCloudState = async () => {
-    if (!cloudReady) throw new Error('cloud not ready');
-    const state = { custom: JSON.parse(JSON.stringify(custom)), startDate, photos: photos.slice(), songs: songs.map(s => ({ ...s })) };
-    const cloudPhotos = [];
-    const keepIds = [];
-    for (const photo of state.photos) {
-      if (photo.url) { cloudPhotos.push({ url: photo.url, name: photo.name || '' }); continue; }
-      if (!photo.id) photo.id = newPhotoId();
-      const data = photo.data || cloudPhotoData[photo.id];
-      if (!data || !data.startsWith('data:image/')) continue;
-      if (data.length > 900000) throw new Error('photo too large');
-      await setDoc(doc(db, 'maryamSitePhotos', photo.id), { data, name: photo.name || '', createdAt: Date.now() });
-      cloudPhotoData[photo.id] = data;
-      keepIds.push(photo.id);
-      cloudPhotos.push({ id: photo.id, name: photo.name || '' });
-    }
-    for (const id of Object.keys(cloudPhotoData)) {
-      if (!keepIds.includes(id)) { try { await deleteDoc(doc(db, 'maryamSitePhotos', id)); } catch (e) { console.warn(e); } }
-    }
-    const cloudSongs = [];
-    const keepSongIds = [];
-    for (const song of state.songs) {
-      if (!song.id) song.id = newSongId();
-      if (song.url) { cloudSongs.push({ id: song.id, name: song.name || '', url: song.url }); keepSongIds.push(song.id); continue; }
-      const pending = pendingSongData[song.id];
-      if (pending) {
-        const total = pending.chunks.length;
-        for (let i = 0; i < total; i++) {
-          await setDoc(doc(db, 'maryamSiteAudio', chunkId(song.id, i)), { songId: song.id, idx: i, data: pending.chunks[i] });
+  function sameThumbMap(a,b){
+    const ka=Object.keys(a||{}),kb=Object.keys(b||{});
+    if(ka.length!==kb.length)return false;
+    return ka.every(k=>a[k]===b[k]);
+  }
+  window.saveMaryamCloudState=async()=>{
+    if(!cloudReady&&initialSiteDone){try{await initialSiteDone}catch(e){}}
+    if(!cloudReady)throw new Error('cloud not ready');
+    const state={custom:JSON.parse(JSON.stringify(custom)),startDate,photos:photos.slice(),songs:songs.map(s=>({...s}))};
+    const cloudIds=new Set(state.photos.filter(p=>p&&!p.url&&p.id).map(p=>p.id));
+    let photosNeedWork=state.photos.some(p=>p&&!p.url&&(!p.id||p.data||!knownCloudPhotoIds.has(p.id)));
+    if(!photosNeedWork){for(const id of knownCloudPhotoIds){if(!cloudIds.has(id)){photosNeedWork=true;break}}}
+    if(photosNeedWork&&thumbsInitialDone){try{await Promise.race([thumbsInitialDone,new Promise(r=>setTimeout(r,20000))])}catch(e){}}
+    const cloudPhotos=[],savedPhotos=[],keepIds=[],nextThumbMap={};
+    const deletionIds=[];
+    for(const photo of state.photos){
+      if(!photo)continue;
+      if(photo.url){const o={url:photo.url,name:photo.name||''};cloudPhotos.push(o);savedPhotos.push(o);continue}
+      if(!photo.id)photo.id=newPhotoId();
+      const unchanged=knownCloudPhotoIds.has(photo.id)&&!photo.data;
+      if(unchanged){
+        const o={id:photo.id,name:photo.name||''};
+        cloudPhotos.push(o);savedPhotos.push(o);keepIds.push(photo.id);
+        if(photosNeedWork){
+          let th=thumbMap[photo.id];
+          if(!th){
+            try{const full=await window.loadMaryamPhotoFull(photo.id);if(full)th=await makePhotoThumb(full)}catch(e){}
+          }
+          if(th)nextThumbMap[photo.id]=th;
         }
-        delete pendingSongData[song.id];
-        cloudSongs.push({ id: song.id, name: song.name || '', mime: pending.mime || song.mime || 'audio/mpeg', size: pending.size || song.size || 0, chunks: total });
-        keepSongIds.push(song.id);
         continue;
       }
-      if (song.chunks) { cloudSongs.push({ id: song.id, name: song.name || '', mime: song.mime || 'audio/mpeg', size: song.size || 0, chunks: song.chunks }); keepSongIds.push(song.id); }
+      const data=photo.data||cloudPhotoData[photo.id];
+      if(!data||!data.startsWith('data:image/'))continue;
+      if(data.length>900000)throw new Error('photo too large');
+      await restSet('maryamSitePhotos/'+photo.id,{data,name:photo.name||'',createdAt:Date.now()});
+      cloudPhotoData[photo.id]=data;
+      keepIds.push(photo.id);
+      cloudPhotos.push({id:photo.id,name:photo.name||''});
+      savedPhotos.push(photo.data?{id:photo.id,name:photo.name||'',data:photo.data}:{id:photo.id,name:photo.name||''});
+      let thumb='';
+      try{thumb=await makePhotoThumb(data)}catch(e){console.warn('thumb failed',e);thumb=data}
+      nextThumbMap[photo.id]=thumb;
     }
-    for (const old of prevCloudSongs) {
-      if (old && old.chunks && !keepSongIds.includes(old.id)) {
-        for (let i = 0; i < old.chunks; i++) { try { await deleteDoc(doc(db, 'maryamSiteAudio', chunkId(old.id, i))); } catch (e) {} }
+    if(photosNeedWork){
+      for(const id of Array.from(knownCloudPhotoIds)){if(!keepIds.includes(id))deletionIds.push(id)}
+      if(!sameThumbMap(nextThumbMap,thumbMap))await writeAlbumThumbs(nextThumbMap);
+    }
+    const cloudSongs=[],keepSongIds=[];
+    for(const song of state.songs){
+      if(!song.id)song.id=newSongId();
+      if(song.url){cloudSongs.push({id:song.id,name:song.name||'',url:song.url});keepSongIds.push(song.id);continue}
+      const pending=pendingSongData[song.id];
+      if(pending){
+        const total=pending.chunks.length;
+        await Promise.all(pending.chunks.map((data,i)=>restSet('maryamSiteAudio/'+chunkId(song.id,i),{songId:song.id,idx:i,data})));
+        delete pendingSongData[song.id];
+        cloudSongs.push({id:song.id,name:song.name||'',mime:pending.mime||song.mime||'audio/mpeg',size:pending.size||song.size||0,chunks:total});
+        keepSongIds.push(song.id);continue;
       }
+      if(song.chunks){cloudSongs.push({id:song.id,name:song.name||'',mime:song.mime||'audio/mpeg',size:song.size||0,chunks:song.chunks});keepSongIds.push(song.id)}
     }
-    try { localStorage.removeItem('maryamSongs'); } catch (e) {}
-    await setDoc(siteRef, { custom: state.custom, startDate: state.startDate, photos: cloudPhotos, songs: cloudSongs, updatedAt: Date.now() });
-    photos = cloudPhotos.map(cp => {
-      const local = state.photos.find(sp => sp.id === cp.id);
-      return local && local.data ? { id: cp.id, name: cp.name, data: local.data } : { id: cp.id, name: cp.name };
-    });
-    try { localStorage.setItem('maryamPhotos', JSON.stringify(photos)); } catch (e) {}
-    renderPhotoAdmin(); renderGallery();
-    if (typeof renderSongsAdmin === 'function' && document.getElementById('admin').classList.contains('open')) { adminSongs = cloudSongs.map(s => ({ ...s })); renderSongsAdmin(); }
-    if (statusEl) statusEl.textContent = OK_MSG;
+    const oldSongsToDelete=prevCloudSongs.filter(old=>old&&old.chunks&&!keepSongIds.includes(old.id)).map(s=>({...s}));
+    try{localStorage.removeItem('maryamSongs')}catch(e){}
+    const updatedAt=Date.now();
+    await restSet('maryamSite/content',{custom:state.custom,startDate:state.startDate,photos:cloudPhotos,songs:cloudSongs,updatedAt});
+    for(const id of deletionIds){try{await restDelete('maryamSitePhotos/'+id)}catch(e){console.warn(e)}}
+    for(const old of oldSongsToDelete){
+      for(let i=0;i<old.chunks;i++){try{await restDelete('maryamSiteAudio/'+chunkId(old.id,i))}catch(e){}}
+    }
+    lastSiteStamp=updatedAt;cloudReady=true;knownCloudPhotoIds=new Set(keepIds);prevCloudSongs=cloudSongs.map(s=>({...s}));
+    custom=state.custom;startDate=state.startDate;songs=cloudSongs.map(s=>({...s}));
+    photos=savedPhotos;
+    try{localStorage.setItem('maryamPhotos',JSON.stringify(photos));localStorage.setItem('maryamTexts',JSON.stringify(custom));localStorage.setItem('maryamStart',startDate)}catch(e){}
+    apply();updateCounter();
+    const sd=document.getElementById('startDate');
+    if(sd&&!(document.getElementById('admin')&&document.getElementById('admin').classList.contains('open')))sd.value=startDate;
+    renderPhotoAdmin();renderGallery();syncSongsPlayer();
+    if(typeof renderSongsAdmin==='function'&&document.getElementById('admin').classList.contains('open')){adminSongs=cloudSongs.map(s=>({...s}));renderSongsAdmin()}
+    if(statusEl)statusEl.textContent=OK_MSG;
   };
-  onSnapshot(photosCol, snap => {
-    const next = {};
-    snap.forEach(d => { const v = d.data(); if (v && typeof v.data === 'string' && v.data.startsWith('data:image/')) next[d.id] = v.data; });
-    cloudPhotoData = next;
-    renderPhotoAdmin(); renderGallery();
-  }, err => {
-    console.error(err);
-    if (statusEl) statusEl.textContent = 'تعذر الاتصال بـ Firebase. راجع إعدادات Firestore.';
-  });
-  onSnapshot(siteRef, snap => {
-    cloudReady = true;
-    if (!snap.exists()) {
-      if (statusEl) statusEl.textContent = 'Firebase متصل ✓ أول حفظ من لوحة التحكم هيبدأ مزامنة الموقع لكل الزوار.';
-      return;
-    }
-    const data = snap.data();
-    custom = data.custom || {};
-    startDate = data.startDate || '2023-12-28';
-    photos = Array.isArray(data.photos) ? data.photos : [];
-    songs = Array.isArray(data.songs) ? data.songs : [];
-    prevCloudSongs = songs.map(s => ({ ...s }));
-    try { localStorage.setItem('maryamTexts', JSON.stringify(custom)); localStorage.setItem('maryamStart', startDate); localStorage.setItem('maryamPhotos', JSON.stringify(photos)); } catch (e) {}
-    apply(); updateCounter();
-    if (document.getElementById('startDate') && !document.getElementById('admin').classList.contains('open')) document.getElementById('startDate').value = startDate;
-    if (statusEl) statusEl.textContent = OK_MSG;
-  }, err => {
-    console.error(err);
-    if (statusEl) statusEl.textContent = 'تعذر الاتصال بـ Firebase. راجع إعدادات Firestore.';
-  });
-} catch (err) {
-  console.error(err);
-  if (statusEl) statusEl.textContent = 'تعذر تشغيل Firebase. تأكد من إعدادات المشروع.';
-}
+
+  thumbsInitialDone=loadAlbumThumbs();
+  initialSiteDone=loadSiteInitial();
+  setInterval(pollSite,15000);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)pollSite()});
+  window.addEventListener('focus',pollSite);
+})();
 </script>
 
 
